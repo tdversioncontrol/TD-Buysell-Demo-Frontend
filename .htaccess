@@ -1,0 +1,31 @@
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Allow SSL certificate verification
+    RewriteRule ^\.well-known/acme-challenge/ - [L]
+
+    # Exclude Laravel admin
+    RewriteRule ^admin(/.*)?$ - [L]
+
+    # Handle frontend index.php requests
+    RewriteRule ^index\.php$ http://127.0.0.1:8004/ [P,L]
+
+    # Proxy homepage to Next.js
+    RewriteRule ^$ http://127.0.0.1:8004/ [P,L]
+
+    # Forward Next.js assets
+    RewriteRule ^_next/(.*)$ http://127.0.0.1:8004/_next/$1 [P,L]
+
+    # Proxy everything else. Never serve files from this folder directly:
+    # it holds .env, .git and source code. Next.js serves public/ itself.
+    RewriteRule ^(.*)$ http://127.0.0.1:8004/$1 [P,L]
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php83” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php83 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit

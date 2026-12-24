@@ -1,0 +1,24 @@
+[
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "com.tdbysell.com",
+            "sha256_cert_fingerprints": ["39:3E:45:AB:B6:B8:4B:E1:22:AA:D1:70:BA:B0:78:AB:FC:76:5A:C1:AE:09:78:6A:55:FE:A2:21:95:D4:A1:02",
+            "39:3E:45:AB:B6:B8:4B:E1:22:AA:D1:70:BA:B0:78:AB:FC:76:5A:C1:AE:09:78:6A:55:FE:A2:21:95:D4:A1:02"]
+        }
+    },
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "com.tdbysell.com",
+            "sha256_cert_fingerprints": ["39:3E:45:AB:B6:B8:4B:E1:22:AA:D1:70:BA:B0:78:AB:FC:76:5A:C1:AE:09:78:6A:55:FE:A2:21:95:D4:A1:02",
+            "39:3E:45:AB:B6:B8:4B:E1:22:AA:D1:70:BA:B0:78:AB:FC:76:5A:C1:AE:09:78:6A:55:FE:A2:21:95:D4:A1:02"]
+        }
+    }
+]
