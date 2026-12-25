@@ -41,7 +41,7 @@ const ProfileDropdown = ({ IsLogout, setIsLogout }) => {
 
   return (
     <DropdownMenu key={IsLogout} {...dropdownProps}>
-      <DropdownMenuTrigger className="flex items-center gap-1">
+      <DropdownMenuTrigger className="flex items-center gap-2 h-11 ps-1.5 pe-3 rounded-full border text-sm font-medium whitespace-nowrap transition-colors hover:border-primary/50 hover:bg-primary/5">
         <div className="relative">
           <UserAvatar
             src={UserData?.profile}

@@ -30,7 +30,7 @@ const LandingMobileMenu = ({ isOpen, setIsOpen, activeSection }) => {
       <SheetTrigger asChild className="lg:hidden">
         <button
           id="hamburg"
-          className="text-2xl cursor-pointer border rounded-lg p-1"
+          className="flex items-center justify-center size-11 shrink-0 cursor-pointer rounded-full bg-primary/10 transition-colors hover:bg-primary/20"
         >
           <ListIcon size={25} className="text-primary" weight="bold" />
         </button>
@@ -48,10 +48,10 @@ const LandingMobileMenu = ({ isOpen, setIsOpen, activeSection }) => {
           </SheetTitle>
         </SheetHeader>
         <div className="p-6">
-          <div className="flex flex-col list-none">
+          <div className="flex flex-col gap-1 list-none">
             <li
-              className={`cursor-pointer py-3 border-b border-dashed transition-all duration-200 ${activeSection === "anythingYouWant"
-                ? "text-primary"
+              className={`cursor-pointer px-4 py-3 rounded-xl font-medium transition-all duration-200 ${activeSection === "anythingYouWant"
+                ? "text-primary font-semibold bg-primary/10"
                 : "hover:text-primary"
                 }`}
               onClick={() => scrollToSection("anythingYouWant")}
@@ -59,8 +59,8 @@ const LandingMobileMenu = ({ isOpen, setIsOpen, activeSection }) => {
               {t("home")}
             </li>
             <li
-              className={`cursor-pointer py-3 border-b border-dashed transition-all duration-200 ${activeSection === "work_process"
-                ? "text-primary"
+              className={`cursor-pointer px-4 py-3 rounded-xl font-medium transition-all duration-200 ${activeSection === "work_process"
+                ? "text-primary font-semibold bg-primary/10"
                 : "hover:text-primary"
                 }`}
               onClick={() => scrollToSection("work_process")}
@@ -68,8 +68,8 @@ const LandingMobileMenu = ({ isOpen, setIsOpen, activeSection }) => {
               {t("whyChooseUs")}
             </li>
             <li
-              className={`cursor-pointer py-3 border-b border-dashed transition-all duration-200 ${activeSection === "faq"
-                ? "text-primary font-semibold bg-primary/5"
+              className={`cursor-pointer px-4 py-3 rounded-xl font-medium transition-all duration-200 ${activeSection === "faq"
+                ? "text-primary font-semibold bg-primary/10"
                 : "hover:text-primary"
                 }`}
               onClick={() => scrollToSection("faq")}
@@ -77,8 +77,8 @@ const LandingMobileMenu = ({ isOpen, setIsOpen, activeSection }) => {
               {t("faqs")}
             </li>
             <li
-              className={`cursor-pointer py-3 border-b border-dashed transition-all duration-200 ${activeSection === "ourBlogs"
-                ? "text-primary font-semibold bg-primary/5"
+              className={`cursor-pointer px-4 py-3 rounded-xl font-medium transition-all duration-200 ${activeSection === "ourBlogs"
+                ? "text-primary font-semibold bg-primary/10"
                 : "hover:text-primary"
                 }`}
               onClick={() => scrollToSection("ourBlogs")}

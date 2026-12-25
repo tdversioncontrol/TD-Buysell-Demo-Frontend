@@ -78,12 +78,12 @@ const HomeMobileMenu = ({
   ];
 
   const navItems = (
-    <div className="flex flex-col px-4 pb-4">
+    <div className="flex flex-col px-2 pb-4">
       {menuNavItems.map(({ id, href, icon: Icon, label, badge }) => (
         <CustomLink
           key={id}
           href={href}
-          className="flex items-center gap-1 py-4"
+          className="flex items-center gap-3 px-3 py-3 rounded-xl font-medium transition-colors hover:bg-primary/10 hover:text-primary"
           onClick={() => setIsOpen(false)}
         >
           <Icon size={24} weight="bold" />
@@ -95,13 +95,13 @@ const HomeMobileMenu = ({
           )}
         </CustomLink>
       ))}
-      <button onClick={handleSignOut} className="flex items-center gap-1 py-4">
+      <button onClick={handleSignOut} className="flex items-center gap-3 px-3 py-3 rounded-xl font-medium transition-colors hover:bg-primary/10 hover:text-primary">
         <SignOutIcon size={24} weight="bold" />
         <span>{t("signOut")}</span>
       </button>
       <button
         onClick={handleDeleteAccount}
-        className="flex items-center gap-1 text-destructive py-4"
+        className="flex items-center gap-3 px-3 py-3 rounded-xl font-medium text-destructive transition-colors hover:bg-destructive/10"
       >
         <TrashSimpleIcon size={24} weight="bold" />
         <span>{t("deleteAccount")}</span>
@@ -115,7 +115,7 @@ const HomeMobileMenu = ({
         <SheetTrigger asChild>
           <button
             id="hamburg"
-            className="text-2xl cursor-pointer border rounded-lg p-1"
+            className="flex items-center justify-center size-11 shrink-0 cursor-pointer rounded-full bg-primary/10 transition-colors hover:bg-primary/20"
           >
             <ListIcon size={25} className="text-primary" weight="bold" />
           </button>
@@ -154,9 +154,8 @@ const HomeMobileMenu = ({
                 </CustomLink>
               ) : (
                 <div className="flex items-center gap-2">
-                  <button onClick={handleLogin}>{t("login")}</button>
-                  <span className="border-l h-6 self-center"></span>
-                  <button onClick={handleRegister}>{t("register")}</button>
+                  <button onClick={handleLogin} className="h-10 px-4 rounded-full bg-primary/10 text-primary text-sm font-semibold">{t("login")}</button>
+                  <button onClick={handleRegister} className="h-10 px-4 rounded-full border border-primary/40 text-primary text-sm font-semibold">{t("register")}</button>
                 </div>
               )}
               <div className="shrink-0">
@@ -165,10 +164,10 @@ const HomeMobileMenu = ({
             </div>
 
             <div
-              className="flex items-center gap-1 cursor-pointer"
+              className="flex items-center gap-2 px-4 py-3 rounded-xl bg-muted text-sm font-medium cursor-pointer"
               onClick={openLocationEditModal}
             >
-              <MapPinIcon size={16} className="shrink-0" weight="bold" />
+              <MapPinIcon size={18} className="shrink-0 text-primary" weight="bold" />
               <p
                 className="line-clamp-2"
                 title={locationText ? locationText : t("addLocation")}
@@ -178,7 +177,7 @@ const HomeMobileMenu = ({
             </div>
 
             <button
-              className="flex items-center justify-center gap-2 bg-primary py-2 px-3 text-white rounded-md"
+              className="flex items-center justify-center gap-2 h-12 px-4 rounded-full bg-primary text-white font-semibold shadow-md shadow-primary/25"
               disabled={IsAdListingClicked}
               onClick={() => {
                 setIsOpen(false);

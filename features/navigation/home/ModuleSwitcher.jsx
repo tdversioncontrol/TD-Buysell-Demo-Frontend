@@ -57,8 +57,8 @@ const ModuleSwitcher = () => {
 
   return (
     <DropdownMenu {...dropdownProps}>
-      <DropdownMenuTrigger className="flex items-center gap-1 sm:gap-2 p-2 rounded border text-sm font-bold bg-muted shrink-0">
-        <CustomImage src={active.icon} width={32} height={32} className="size-5 lg:size-8 object-contain rounded" />
+      <DropdownMenuTrigger className="flex items-center gap-2 h-10 px-3 rounded-full bg-white text-foreground text-sm font-bold whitespace-nowrap shrink-0">
+        <CustomImage src={active.icon} width={32} height={32} className="size-5 lg:size-6 object-contain rounded" />
         <span>{active.name}</span>
         <CaretDownIcon size={12} weight="bold" />
       </DropdownMenuTrigger>

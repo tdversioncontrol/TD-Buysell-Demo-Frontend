@@ -56,8 +56,8 @@ const LanguageDropdown = () => {
 
   return (
     <DropdownMenu {...dropdownProps}>
-      <DropdownMenuTrigger disabled={isFetchingLanguage} className="border rounded-md py-2 px-4">
-        <div className="flex items-center gap-1">
+      <DropdownMenuTrigger disabled={isFetchingLanguage} className="h-11 px-4 rounded-full border text-sm font-medium whitespace-nowrap transition-colors hover:border-primary/50 hover:bg-primary/5">
+        <div className="flex items-center gap-2">
           <CustomImage
             key={CurrentLanguage?.id}
             src={CurrentLanguage?.image}

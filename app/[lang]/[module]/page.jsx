@@ -131,6 +131,17 @@ export default async function HomePage({ params }) {
   const hasSection = (type) => !sections || sections.some((s) => s.section_type === type);
   const bannerMap = buildBannerMap(sections, bannerAds);
 
+  // Rendered between the featured collections, or on its own when they are off.
+  const popularCategories = hasSection("popular_categories") && (
+    <>
+      <SectionBanners banners={bannerMap["popular_categories_above"]} className="mt-6 sm:mt-12" />
+      <Suspense fallback={<PopularCategoriesSkeleton />}>
+        <PopularCategoriesSection langCode={langCode} module={module} />
+      </Suspense>
+      <SectionBanners banners={bannerMap["popular_categories_below"]} className="mt-6 sm:mt-12" />
+    </>
+  );
+
   return (
     <>
       <StructuredData data={schema} />
@@ -145,33 +156,28 @@ export default async function HomePage({ params }) {
             />
           </Suspense>
         )}
-        {hasSection("popular_categories") && (
-          <>
-            <SectionBanners banners={bannerMap["popular_categories_above"]} className="container mb-6 sm:mb-12" />
-            <Suspense fallback={<PopularCategoriesSkeleton />}>
-              <PopularCategoriesSection langCode={langCode} module={module} />
-            </Suspense>
-            <SectionBanners banners={bannerMap["popular_categories_below"]} className="container mt-6 sm:mt-12" />
-          </>
-        )}
-        <Suspense fallback={<ExploreVideosSkeleton />}>
-          <ExploreVideosSection langCode={langCode} module={module} />
-        </Suspense>
         <div className="container">
           <AdUnit type="banner" className="mt-12" />
         </div>
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6">
             <div className="lg:col-span-12">
-              {hasSection("featured_section") && (
+              {hasSection("featured_section") ? (
                 <>
                   <SectionBanners banners={bannerMap["featured_section_above"]} className="mb-6 sm:mb-12" />
                   <Suspense fallback={<FeaturedSectionsSkeleton />}>
-                    <FeaturedSectionsSection langCode={langCode} module={module} bannerMap={bannerMap} />
+                    <FeaturedSectionsSection langCode={langCode} module={module} bannerMap={bannerMap}>
+                      {popularCategories}
+                    </FeaturedSectionsSection>
                   </Suspense>
                   <SectionBanners banners={bannerMap["featured_section_below"]} className="mt-6 sm:mt-12" />
                 </>
+              ) : (
+                popularCategories
               )}
+              <Suspense fallback={<ExploreVideosSkeleton />}>
+                <ExploreVideosSection langCode={langCode} module={module} />
+              </Suspense>
               {hasSection("all_ads") && (
                 <Suspense fallback={<AllItemsSkeleton />}>
                   <AllItemsSection

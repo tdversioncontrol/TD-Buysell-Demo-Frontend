@@ -56,9 +56,9 @@ const AllItemsSection = async ({ langCode, module, aboveBanners, belowBanners })
 };
 
 export const AllItemsSkeleton = () => (
-  <section className="mt-12">
-    <Skeleton className="h-8 w-56" />
-    <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 sm:gap-6 mt-6">
+  <section className="mt-10 sm:mt-14">
+    <Skeleton className="h-9 w-56" />
+    <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 sm:gap-5 mt-6">
       <AllItemsCardsSkeleton />
     </div>
   </section>

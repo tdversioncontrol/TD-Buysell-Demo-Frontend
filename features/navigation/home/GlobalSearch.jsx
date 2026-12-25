@@ -136,11 +136,11 @@ const GlobalSearch = () => {
       <button
         onClick={openSearch}
         title={t("search")}
-        className="flex items-center gap-2 p-2 rounded-md hover:bg-muted lg:w-56 xl:w-80 lg:px-3 lg:border lg:bg-background lg:text-muted-foreground lg:hover:text-foreground"
+        className="flex items-center justify-center lg:justify-start gap-3 size-11 lg:w-full lg:ps-4 lg:pe-3 rounded-full bg-muted border border-transparent transition-colors hover:border-primary/50 hover:bg-white lg:text-muted-foreground lg:hover:text-foreground"
       >
-        <MagnifyingGlassIcon size={20} className="shrink-0 lg:size-4" />
+        <MagnifyingGlassIcon size={20} weight="bold" className="shrink-0 text-primary" />
         <span className="hidden lg:inline text-sm truncate">{t("searchEmptyTitle")}...</span>
-        <Kbd className="hidden lg:inline-flex ms-auto shrink-0 border">⌘K</Kbd>
+        <Kbd className="hidden lg:inline-flex ms-auto shrink-0 h-6 px-2 rounded-full border bg-white">⌘K</Kbd>
       </button>
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent aria-describedby={undefined} className="p-0 sm:p-0 gap-0 overflow-hidden [&>button:last-child]:hidden">

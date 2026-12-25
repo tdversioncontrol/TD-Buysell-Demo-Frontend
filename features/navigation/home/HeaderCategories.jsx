@@ -19,8 +19,13 @@ import { useTranslation } from "@/lang/useTranslation";
 import { useDispatch, useSelector } from "react-redux";
 import { setActiveDropdownId } from "@/store/slices/globalStateSlice";
 import { CategoryData, getCatCurrentPage, getCatLastPage } from "@/store/slices/categorySlice";
+import { cn } from "@/lib/utils";
 import { getHasMultipleModules, getHomeScreenSections } from "@/store/slices/settingSlice";
 import ModuleSwitcher from "@/features/navigation/home/ModuleSwitcher.jsx";
+
+// White-on-brand look for the category bar; layered over the shared menu style.
+const categoryItemStyle =
+  "rounded-full bg-transparent text-white hover:bg-white/15 hover:text-white focus:bg-white/15 focus:text-white data-[state=open]:bg-white data-[state=open]:text-primary data-[state=open]:hover:bg-white data-[state=open]:focus:bg-white";
 
 const HeaderCategories = ({ cityData }) => {
   const containerRef = useRef(null);
@@ -101,7 +106,7 @@ const HeaderCategories = ({ cityData }) => {
   if (!showCategories || cateData.length === 0) {
     if (!hasModuleSwitcher) return null;
     return (
-      <div className="py-1.5 border-b">
+      <div className="py-1.5 bg-primary">
         <div className="flex items-center gap-3 container">
           <ModuleSwitcher />
         </div>
@@ -110,7 +115,7 @@ const HeaderCategories = ({ cityData }) => {
   }
 
   return (
-    <div className="py-1.5 border-b">
+    <div className="py-1.5 bg-primary">
       <div className="flex lg:hidden items-center gap-2 container w-full overflow-x-auto scrollbar-none">
         <ModuleSwitcher />
         {cateData.map((category) => (
@@ -118,7 +123,7 @@ const HeaderCategories = ({ cityData }) => {
             key={category.id}
             href={buildCategoryUrl(category.slug)}
             prefetch={false}
-            className="whitespace-nowrap text-sm font-medium shrink-0 bg-muted p-2 rounded-lg"
+            className="flex items-center h-9 px-3.5 rounded-full whitespace-nowrap text-sm font-medium shrink-0 bg-white/15 text-white transition-colors hover:bg-white/25"
           >
             {category.translated_name}
           </CustomLink>
@@ -126,7 +131,7 @@ const HeaderCategories = ({ cityData }) => {
         {(catCurrentPage < catLastPage) && (
           <CustomLink
             href="/categories"
-            className="flex items-center gap-1 whitespace-nowrap text-sm font-medium text-primary shrink-0 bg-muted p-2 rounded-lg"
+            className="flex items-center h-9 px-3.5 rounded-full whitespace-nowrap text-sm font-medium shrink-0 gap-1 bg-white text-primary"
           >
             {t("viewAll")}
             <ArrowRightIcon size={12} weight="bold" className="rtl:rotate-180" />
@@ -155,7 +160,7 @@ const HeaderCategories = ({ cityData }) => {
           {hasModuleSwitcher && (
             <div ref={leadingRef} className="flex items-center gap-3 shrink-0">
               <ModuleSwitcher />
-              <span className="w-px h-5 bg-border shrink-0" />
+              <span className="w-px h-5 bg-white/30 shrink-0" />
             </div>
           )}
           <NavigationMenuList className="rtl:flex-row-reverse">
@@ -166,6 +171,7 @@ const HeaderCategories = ({ cityData }) => {
                     <NavigationMenuTrigger
                       onClick={() => handleCategoryClick(category.slug)}
                       onMouseEnter={closeOpenDropdown}
+                      className={categoryItemStyle}
                     >
                       <span className="break-all">{category.translated_name}</span>
                     </NavigationMenuTrigger>
@@ -248,7 +254,7 @@ const HeaderCategories = ({ cityData }) => {
                   </>
                 ) : (
                   <NavigationMenuLink
-                    className={navigationMenuTriggerStyle()}
+                    className={cn(navigationMenuTriggerStyle(), categoryItemStyle)}
                     href={buildCategoryUrl(category?.slug)}
                     asChild
                   >
@@ -264,10 +270,10 @@ const HeaderCategories = ({ cityData }) => {
 
         {hasMoreCategories && (
           <div ref={trailingRef} className="flex items-center gap-3 shrink-0 ltr:ml-auto rtl:mr-auto">
-            <span className="w-px h-5 bg-border shrink-0" />
+            <span className="w-px h-5 bg-white/30 shrink-0" />
             <CustomLink
               href="/categories"
-              className="flex items-center gap-1 whitespace-nowrap text-sm font-medium text-primary shrink-0"
+              className="flex items-center gap-1 h-9 px-3 rounded-full whitespace-nowrap text-sm font-semibold text-white shrink-0 transition-colors hover:bg-white/15"
             >
               {t("viewAll")}
               <ArrowRightIcon size={12} weight="bold" className="rtl:rotate-180" />
