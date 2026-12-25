@@ -1,8 +1,8 @@
 module.exports = {
   apps: [{
-    name: 'buysell_web_client',
+    name: 'buysell-web',
     script: 'server.js',
-    cwd: '/home/tdcatalog/public_html/buysell/buysell_web_client',
+    cwd: '/home/tdcatalog/public_html/buysell/buysell_web_demo',
     instances: 1,
     exec_mode: 'fork',
     autorestart: true,
