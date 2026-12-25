@@ -110,12 +110,12 @@ const Favorites = () => {
 
   return (
     <div>
-      <div className="flex w-full items-center gap-1 rounded-2xl bg-muted p-4 text-muted-foreground">
+      <div className="mx-auto flex w-fit items-center gap-1 rounded-full bg-primary/5 p-1.5 text-muted-foreground">
         <button
           type="button"
           onClick={() => setActiveTab("regular")}
           className={cn(
-            "rounded-sm px-3 py-2 text-sm font-medium transition-all",
+            "rounded-full px-6 py-2.5 text-sm font-semibold transition-all",
             activeTab === "regular" && "bg-primary text-white shadow-xs"
           )}
         >
@@ -125,7 +125,7 @@ const Favorites = () => {
           type="button"
           onClick={() => setActiveTab("video")}
           className={cn(
-            "rounded-sm px-4 py-2 text-sm font-medium transition-all",
+            "rounded-full px-6 py-2.5 text-sm font-semibold transition-all",
             activeTab === "video" && "bg-primary text-white shadow-xs"
           )}
         >
@@ -134,8 +134,8 @@ const Favorites = () => {
       </div>
 
       {activeTab === "regular" ? (
-        <div className="mt-4">
-          <div className="grid grid-cols-2 xl:grid-cols-3 lg:grid-cols-2 gap-3 sm:gap-6">
+        <div className="mt-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
             {isLoading ? (
               [...Array(12)].map((_, index) => <AdCardSkeleton key={index} />)
             ) : favoritesData && favoritesData.length > 0 ? (
@@ -165,8 +165,8 @@ const Favorites = () => {
           )}
         </div>
       ) : (
-        <div className="mt-4">
-          <div className="grid grid-cols-2 xl:grid-cols-3 lg:grid-cols-2 gap-3 sm:gap-6">
+        <div className="mt-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
             {reelsState.isLoading ? (
               [...Array(12)].map((_, index) => (
                 <Skeleton key={index} className="w-full aspect-9/16 rounded-xl" />

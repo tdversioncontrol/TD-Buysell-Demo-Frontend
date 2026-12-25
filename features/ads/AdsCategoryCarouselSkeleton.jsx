@@ -5,23 +5,20 @@ const AdsCategoryCarouselSkeleton = () => {
   return (
     <>
       <div className="space-between">
-        <Skeleton className="w-1/4 h-7" />
+        <Skeleton className="w-1/4 h-10 bg-white/20" />
         <div className="flex gap-2">
-          <Skeleton className="w-8 h-8 rounded-full" />
-          <Skeleton className="w-8 h-8 rounded-full" />
+          <Skeleton className="size-9 sm:size-11 rounded-full bg-white/20" />
+          <Skeleton className="size-9 sm:size-11 rounded-full bg-white/20" />
         </div>
       </div>
       <Carousel className="w-full mt-6" opts={{ align: "start", containScroll: "trim" }}>
-        <CarouselContent className="-ml-3 md:-ml-7.5">
+        <CarouselContent className="-ml-3">
           {Array.from({ length: 8 }).map((_, index) => (
             <CarouselItem
               key={index}
-              className="basis-1/3 sm:basis-1/4 md:basis-1/5 lg:basis-1/4 xl:basis-[16.66%] 2xl:basis-[12.5%] md:pl-7.5"
+              className="basis-auto pl-3"
             >
-              <div className="flex flex-col gap-4">
-                <Skeleton className="w-full aspect-square rounded-2xl" />
-                <Skeleton className="w-full h-4" />
-              </div>
+              <Skeleton className="w-44 h-14 rounded-full bg-white/20" />
             </CarouselItem>
           ))}
         </CarouselContent>

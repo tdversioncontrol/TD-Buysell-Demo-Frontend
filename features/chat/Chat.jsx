@@ -57,7 +57,7 @@ const Chat = () => {
     <div className="grid grid-cols-1 xl:grid-cols-12">
       <div
         className={cn(
-          "col-span-5 lg:ltr:border-r lg:rtl:border-l",
+          "xl:col-span-4 xl:bg-primary/5",
           chatId ? "hidden xl:block" : "block"
         )}
       >
@@ -66,7 +66,7 @@ const Chat = () => {
 
       <div
         className={cn(
-          "col-span-12 xl:col-span-7",
+          "xl:col-span-8",
           chatId ? "block shadow-none" : "hidden xl:block"
         )}
       >

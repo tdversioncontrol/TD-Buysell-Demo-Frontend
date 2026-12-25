@@ -3,12 +3,13 @@ import { useState } from "react";
 import { useSelector } from "react-redux";
 import { categoryApi } from "@/lib/api";
 import { Button } from "@/components/ui/button";
+import PageHero from "@/components/common/PageHero";
 import CustomLink from "@/components/common/CustomLink";
 import NoData from "@/components/empty-states/NoData";
 import CategoryCard from "@/features/categories/CategoryCard";
 import { useTranslation } from "@/lang/useTranslation";
 import { getModuleBySlug } from "@/store/slices/settingSlice";
-import { ArrowRightIcon, SquaresFourIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon } from "@phosphor-icons/react";
 
 // Rendered outside the list <Suspense> so the <h1> doesn't wait on the categories fetch.
 export const CategoriesHeading = ({ module }) => {
@@ -16,20 +17,16 @@ export const CategoriesHeading = ({ module }) => {
   const moduleName = useSelector((state) => getModuleBySlug(state, module))?.name;
 
   return (
-    <div className="flex items-center justify-between gap-2 pb-4 border-b mb-6">
-      <div className="flex items-center gap-2">
-        <span className="size-8 bg-muted rounded-lg flex items-center justify-center shrink-0">
-          <SquaresFourIcon size={18} weight="bold" className="text-primary" />
-        </span>
-        <h1 className="text-xl font-bold">
-          {t("allModuleCategory").replace("{module}", moduleName ?? "")}
-        </h1>
-      </div>
-      <CustomLink href="/ads" className="flex items-center gap-1 text-primary text-xs sm:text-sm text-nowrap">
-        {t("viewAllAds")}
-        <ArrowRightIcon className="size-3 sm:size-3.5 rtl:rotate-180 text-black" />
-      </CustomLink>
-    </div>
+    <PageHero
+      items={[{ nameKey: "categories" }]}
+      title={t("allModuleCategory").replace("{module}", moduleName ?? "")}
+      action={
+        <CustomLink href="/ads" className="flex items-center gap-2 h-11 px-6 rounded-full bg-white text-primary text-sm font-semibold text-nowrap transition-colors hover:bg-white/90">
+          {t("viewAllAds")}
+          <ArrowRightIcon size={16} weight="bold" className="rtl:rotate-180" />
+        </CustomLink>
+      }
+    />
   );
 };
 
@@ -66,7 +63,7 @@ const CategoriesList = ({
 
   return (
     <>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
         {categories?.length > 0 ? (
           categories.map((category) => (
             <CategoryCard

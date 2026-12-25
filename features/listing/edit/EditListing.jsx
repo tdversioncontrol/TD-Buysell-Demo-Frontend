@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import BreadCrumb from "@/components/common/BreadCrumb";
+import PageHero from "@/components/common/PageHero";
+import StepRail from "@/features/listing/shared/StepRail";
 import { getCustomFieldsApi, getParentCategoriesApi, editItemApi, getMyItemsApi, uploadMediaApi, getMyReelsApi, getCurrenciesApi } from "@/lib/api";
 import useFFmpeg from "@/features/listing/hooks/useFFmpeg";
 import { useTranslation } from "@/lang/useTranslation";
@@ -344,15 +345,13 @@ const EditListing = () => {
         <PageLoader />
       ) : (
         <>
-          <BreadCrumb items={[{ name: t("editListing") }]} />
-          <div className="container">
-            <div className="flex flex-col gap-6 mt-8">
-
-              <div className="flex items-center gap-3 justify-between">
-                <h1 className="hidden sm:block text-2xl font-bold tracking-tight">{t("editListing")}</h1>
-
-                <h1 className="text-2xl font-bold tracking-tight sm:hidden">
-                  {isStep("details")
+          <PageHero
+        items={[{ name: t("editListing") }]}
+        title={
+          <>
+            <span className="hidden sm:inline">{t("editListing")}</span>
+            <span className="sm:hidden">
+              {isStep("details")
                     ? t("editDetails")
                     : isStep("extra")
                       ? t("editExtraDetails")
@@ -363,10 +362,15 @@ const EditListing = () => {
                           : isStep("location")
                             ? t("editLocation")
                             : t("editListing")}
-                </h1>
-
-                <div className="sm:hidden">
-                  {(isStep("details") || (isStep("extra") && hasTextbox) || isStep("media")) && (
+            </span>
+          </>
+        }
+      />
+      <div className="container">
+        <div className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-6 lg:gap-10 mt-6 lg:mt-10">
+          <aside className="hidden sm:flex flex-col gap-6 lg:sticky lg:top-32 self-start min-w-0">
+            <StepRail steps={steps} stepIndex={stepIndex} />
+            {(isStep("details") || (isStep("extra") && hasTextbox) || isStep("meta")) && (
                     <AdLanguageSelector
                       langId={langId}
                       setLangId={setLangId}
@@ -374,23 +378,10 @@ const EditListing = () => {
                       setTranslations={setTranslations}
                     />
                   )}
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-6 sm:border rounded-2xl sm:p-4">
-                <div className="hidden sm:flex items-center gap-3 justify-between bg-muted px-4 py-2 rounded-2xl flex-wrap">
-                  <div className="flex items-center gap-3 flex-wrap">
-                    {steps.map((s, i) => (
-                      <div
-                        key={s.key}
-                        className={`transition-all duration-300 py-2 px-4 font-semibold rounded-full ${i === stepIndex ? "bg-primary text-white" : ""
-                          }`}
-                      >
-                        {s.label}
-                      </div>
-                    ))}
-                  </div>
-                  {(isStep("details") || (isStep("extra") && hasTextbox) || isStep("meta")) && (
+          </aside>
+          <div className="flex flex-col gap-6 min-w-0 sm:rounded-3xl sm:border sm:border-primary/10 sm:bg-white sm:p-6 lg:p-8 sm:shadow-lg sm:shadow-primary/5">
+            <div className="sm:hidden empty:hidden">
+                  {(isStep("details") || (isStep("extra") && hasTextbox) || isStep("media")) && (
                     <AdLanguageSelector
                       langId={langId}
                       setLangId={setLangId}
@@ -493,11 +484,11 @@ const EditListing = () => {
                       isAdPlaced={isAdPlaced}
                     />
                   )}
-                </div>
-              </div>
             </div>
           </div>
-          <AdSuccessModal
+        </div>
+      </div>
+        <AdSuccessModal
             openSuccessModal={openSuccessModal}
             setOpenSuccessModal={setOpenSuccessModal}
             createdAdSlug={CreatedAdSlug}

@@ -20,7 +20,7 @@ const PurchasedItemCard = ({ item, onGiveReview }) => {
       : fullReview;
 
   return (
-    <div className="bg-white p-4 rounded-xl flex gap-4">
+    <div className="min-w-0 bg-white border border-primary/10 shadow-lg shadow-primary/5 p-5 rounded-2xl flex gap-4">
       <CustomImage
         src={item?.image}
         width={72}
@@ -78,7 +78,7 @@ const PurchasedItemCard = ({ item, onGiveReview }) => {
 };
 
 export const PurchasedItemCardSkeleton = () => (
-  <div className="p-2 sm:p-4 bg-muted rounded-2xl flex flex-col gap-4">
+  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
     {Array.from({ length: 6 }).map((_, index) => (
       <div
         className="bg-white p-4 rounded-xl flex gap-4"

@@ -1,7 +1,6 @@
 'use client'
 import { getReduxCurrentLangCode } from "@/store/slices/languageSlice";
 import { formatDateMonthYear } from "@/lib/format";
-import { cn } from "@/lib/utils";
 import { CalendarCheckIcon, HeartIcon } from "@phosphor-icons/react";
 import { manageFavouriteApi } from "@/lib/api";
 import { toast } from "sonner";
@@ -56,73 +55,47 @@ const AdDetailCard = ({ productDetails, setProductDetails }) => {
     }
   };
 
+  const actionClass =
+    "rounded-full size-11 flex items-center justify-center border border-primary/20 bg-white text-primary transition-colors hover:bg-primary hover:text-white";
+
   return (
-    <div className="flex flex-col gap-4 border p-4 sm:p-5 rounded-2xl">
-      <div className="flex justify-between gap-3 max-w-full">
-        <div className="flex flex-col gap-2">
-          <h1
-            className="text-xl sm:text-2xl font-bold wrap-anywhere line-clamp-2"
-            title={translation?.name || productDetails?.name}
-          >
-            {translation?.name || productDetails?.name}
-          </h1>
-          <div className="flex flex-wrap items-center gap-2">
-            {price && (
-              <h2
-                className="text-2xl sm:text-3xl text-primary font-bold wrap-anywhere text-balance line-clamp-2"
-                title={price}
-              >
-                {price}
-              </h2>
-            )}
-            {productDetails?.pricing_mode === "negotiable" && (
-              <Badge variant="secondary">{t("pricingNegotiable")}</Badge>
-            )}
-          </div>
-        </div>
-        {/* Tablet & Desktop only: like + share buttons (vertical, beside title/price) */}
-        <div className="hidden sm:flex flex-col gap-4">
-          <button
-            className="rounded-full size-8 sm:size-10 flex items-center justify-center border transition-colors hover:bg-primary/10 hover:text-primary"
-            onClick={handleLikeItem}
-          >
-            <HeartIcon
-              className={cn("size-4 sm:size-5", productDetails?.is_liked && "text-primary")}
-              weight={productDetails?.is_liked ? "fill" : "regular"}
-            />
-          </button>
-          <ShareDropdown
-            url={currentUrl}
-            title={FbTitle}
-            headline={headline}
-            companyName={CompanyName}
-            className="rounded-full size-8 sm:size-10 flex items-center justify-center border transition-colors hover:bg-primary/10 hover:text-primary bg-white"
-          />
-        </div>
-      </div>
-      <div className="flex items-center justify-between gap-1 text-xs sm:text-sm text-muted-foreground">
-        <div className="flex items-center gap-1">
-          <CalendarCheckIcon className="shrink-0 size-4" weight="bold" />
+    <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 lg:gap-10">
+      <div className="flex flex-col gap-3 min-w-0">
+        <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+          <CalendarCheckIcon className="shrink-0 size-4 text-primary" weight="bold" />
           <span>{t("postedOn")}: {formatDateMonthYear(productDetails?.created_at, langCode)}</span>
         </div>
-
-        {/* Mobile only: like + share buttons (horizontal, beside date) */}
-        <div className="flex gap-2 sm:hidden">
-          <button
-            className="rounded-full size-8 sm:size-10 flex items-center justify-center border transition-colors hover:bg-primary/10 hover:text-primary"
-            onClick={handleLikeItem}
-          >
-            <HeartIcon
-              className={cn("size-4 sm:size-5", productDetails?.is_liked && "text-primary")}
-              weight={productDetails?.is_liked ? "fill" : "regular"}
-            />
+        <h1
+          className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-balance wrap-anywhere line-clamp-2"
+          title={translation?.name || productDetails?.name}
+        >
+          {translation?.name || productDetails?.name}
+        </h1>
+      </div>
+      <div className="flex items-center justify-between lg:justify-end gap-5 shrink-0 lg:max-w-1/2">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          {productDetails?.pricing_mode === "negotiable" && (
+            <Badge variant="secondary">{t("pricingNegotiable")}</Badge>
+          )}
+          {price && (
+            <h2
+              className="text-3xl lg:text-4xl text-primary font-bold tracking-tight wrap-anywhere text-balance line-clamp-2"
+              title={price}
+            >
+              {price}
+            </h2>
+          )}
+        </div>
+        <div className="flex gap-2 shrink-0">
+          <button className={actionClass} onClick={handleLikeItem}>
+            <HeartIcon className="size-5" weight={productDetails?.is_liked ? "fill" : "regular"} />
           </button>
           <ShareDropdown
             url={currentUrl}
             title={FbTitle}
             headline={headline}
             companyName={CompanyName}
-            className="rounded-full size-8 sm:size-10 flex items-center justify-center border transition-colors hover:bg-primary/10 hover:text-primary bg-white"
+            className={actionClass}
           />
         </div>
       </div>

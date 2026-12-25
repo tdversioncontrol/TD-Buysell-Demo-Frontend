@@ -7,6 +7,7 @@ import { useTranslation } from "@/lang/useTranslation";
 import { getItemListApi } from "@/lib/api";
 import { useState } from "react";
 import SectionBanners from "@/components/custom-banners/SectionBanners";
+import { cn } from "@/lib/utils";
 import { sectionTitleClass } from "@/features/discovery/sectionStyles";
 import { InfoIcon } from "@phosphor-icons/react";
 
@@ -95,7 +96,7 @@ const AllItems = ({
   return (
     <section className="mt-10 sm:mt-14">
       <SectionBanners banners={aboveBanners} className="mb-6 sm:mb-12" />
-      <h5 className={sectionTitleClass}>
+      <h5 className={cn(sectionTitleClass, "ltr:border-l-4 rtl:border-r-4 border-primary ps-4")}>
         {t("allAdvertisements")}
       </h5>
 
@@ -108,7 +109,7 @@ const AllItems = ({
         </Alert>
       )}
 
-      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 sm:gap-5 mt-6">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mt-6">
         {AllItem && AllItem.length > 0 ? (
           AllItem?.map((item) => (
             <AdCard key={item?.id} item={item} handleLike={handleLikeAllData} />

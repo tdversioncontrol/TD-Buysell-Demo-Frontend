@@ -13,7 +13,10 @@ import { knownParams } from "@/lib/constants";
 import { useTranslation } from "@/lang/useTranslation";
 
 
-const BreadCrumb = ({ items = [] }) => {
+// variant "hero": white text for use inside PageHero's gradient panel.
+const BreadCrumb = ({ items = [], variant }) => {
+  const isHero = variant === "hero";
+  const textClass = isHero ? "text-white" : "text-black";
   const searchParams = useSearchParams();
   const { t } = useTranslation();
   const query = new URLSearchParams(
@@ -31,10 +34,9 @@ const BreadCrumb = ({ items = [] }) => {
   ];
 
   return (
-    <div className="bg-muted">
-      <div className="container py-5">
+    <div className={isHero ? "" : "container pt-5"}>
         <Breadcrumb>
-          <BreadcrumbList>
+          <BreadcrumbList className={isHero ? "text-white/60" : ""}>
             {crumbs.map((crumb, index) => {
               const isLast = index === crumbs.length - 1;
               const name = crumb.name ?? t(crumb.nameKey);
@@ -44,12 +46,12 @@ const BreadCrumb = ({ items = [] }) => {
                   <BreadcrumbItem>
                     {crumb.href && !isLast ? (
                       <CustomLink href={crumb.href} module={crumb.module} passHref>
-                        <BreadcrumbLink asChild className="text-black">
+                        <BreadcrumbLink asChild className={isHero ? "text-white/75 hover:text-white" : "text-muted-foreground hover:text-primary"}>
                           <span>{name}</span>
                         </BreadcrumbLink>
                       </CustomLink>
                     ) : (
-                      <p className="text-black">{name}</p>
+                      <p className={`${textClass} font-semibold`}>{name}</p>
                     )}
                   </BreadcrumbItem>
                   {!isLast && <BreadcrumbSeparator />}
@@ -58,7 +60,6 @@ const BreadCrumb = ({ items = [] }) => {
             })}
           </BreadcrumbList>
         </Breadcrumb>
-      </div>
     </div>
   );
 };

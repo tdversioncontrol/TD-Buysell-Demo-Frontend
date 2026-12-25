@@ -39,23 +39,21 @@ const BlogDetailPage = ({ langCode, blog, relatedArticles = [], popularCategorie
             : [{ nameKey: "ourBlogs" }]
         }
       />
-      <div className="container">
-        <div className="flex flex-col mt-8 gap-12">
-          <div className="grid md:grid-cols-12 grid-col-1 gap-6">
-            <BlogArticle blog={blog} />
-            <div className="col-span-1 md:col-span-4 flex flex-col gap-8">
-              <Suspense fallback={<PopularPostsSkeleton />}>
-                <PopularPostsSection langCode={langCode} />
-              </Suspense>
-              <PopularBlogCategories categories={popularCategories} />
-              <Suspense fallback={<TagsSkeleton />}>
-                <TagsSection langCode={langCode} />
-              </Suspense>
-              <AdUnit type='square' className="mt-8 aspect-square" />
-            </div>
-          </div>
-          <RelatedArticles blogs={relatedArticles} />
+      <div className="container flex flex-col mt-8 gap-12">
+        <BlogArticle blog={blog} />
+        <Suspense fallback={<PopularPostsSkeleton />}>
+          <PopularPostsSection langCode={langCode} />
+        </Suspense>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <PopularBlogCategories categories={popularCategories} />
+          <Suspense fallback={<TagsSkeleton />}>
+            <TagsSection langCode={langCode} />
+          </Suspense>
         </div>
+        <div className="w-full max-w-sm mx-auto empty:hidden">
+          <AdUnit type='square' className="aspect-square" />
+        </div>
+        <RelatedArticles blogs={relatedArticles} />
       </div>
       <OpenInApp />
     </>

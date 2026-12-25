@@ -84,34 +84,41 @@ const BlogArticle = ({ blog }) => {
 
   if (!blogData) {
     return (
-      <div className="col-span-1 md:col-span-8">
+      <div>
         <NoData title={t("noBlogFound")} />
       </div>
     );
   }
 
   return (
-    <div className="col-span-1 md:col-span-8 flex flex-col gap-8">
-      <div className="flex flex-col gap-2">
-        <span className="bg-primary/10 w-fit py-1 px-3 rounded-full font-semibold text-sm text-primary">{blogData?.category?.translated_name}</span>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-balance">
+    <article className="flex flex-col gap-8">
+      <header className="max-w-4xl mx-auto flex flex-col items-center gap-4 text-center">
+        <span className="bg-primary/10 w-fit py-1.5 px-4 rounded-full font-semibold text-sm text-primary">{blogData?.category?.translated_name}</span>
+        <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-balance">
           {blogData?.translated_title || blogData?.title}
         </h1>
-      </div>
-      <div className="flex items-center justify-between gap-3 flex-wrap">
-        <div className="flex items-center flex-wrap gap-2 opacity-60 text-sm">
-          <div className="flex items-center gap-1">
-            <EyeIcon size={16} weight="fill" />
-            {t("views")}: {blogData?.views}
-          </div>
-          <div className="border-r h-4"></div>
-          <div className="flex gap-2 items-center">
+        <div className="flex items-center justify-center flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+          <div className="flex gap-1.5 items-center">
             <CalendarCheckIcon size={16} weight="bold" />
             {t("postedOn")}: {formatDateMonthYear(blogData?.created_at, langCode)}
           </div>
+          <div className="flex items-center gap-1.5">
+            <EyeIcon size={16} weight="fill" />
+            {t("views")}: {blogData?.views}
+          </div>
         </div>
-        <div className="flex items-center gap-3 text-muted-foreground">
-          <span className="text-sm whitespace-nowrap">{t("shareThis")}</span>
+      </header>
+      <CustomImage
+        src={blogData?.image}
+        alt={blogData?.title || "Blog Image"}
+        height={838}
+        width={500}
+        className="w-full max-w-5xl mx-auto h-auto aspect-838/500 object-cover rounded-3xl"
+      />
+      <div className="w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-[72px_minmax(0,1fr)] gap-6 lg:gap-10">
+        {/* Share rail: beside the text on desktop, a row above it on phones */}
+        <div className="lg:sticky lg:top-32 self-start flex lg:flex-col items-center gap-4 rounded-2xl bg-primary/5 text-primary px-4 py-3 lg:px-2 lg:py-5 lg:text-center">
+          <span className="text-xs font-semibold">{t("shareThis")}</span>
           <button className="border-none" onClick={handleCopyUrl}>
             <LinkIcon size={24} />
           </button>
@@ -136,15 +143,7 @@ const BlogArticle = ({ blog }) => {
             <WhatsappLogoIcon size={24} />
           </WhatsappShareButton>
         </div>
-
-      </div>
-      <CustomImage
-        src={blogData?.image}
-        alt={blogData?.title || "Blog Image"}
-        height={838}
-        width={500}
-        className="w-full h-auto aspect-838/500 rounded-3xl"
-      />
+        <div className="flex flex-col gap-8 min-w-0">
       <div className="max-w-full prose lg:prose-lg">
         {parse(
           blogData?.translated_description ||
@@ -152,7 +151,7 @@ const BlogArticle = ({ blog }) => {
           ""
         )}
       </div>
-      <div className="border-t pt-4 flex items-center justify-between">
+      <div className="rounded-2xl bg-primary/5 p-4 sm:p-5 flex flex-wrap gap-4 items-center justify-between">
 
         <div className="flex items-center gap-2 text-muted-foreground text-sm">
           <p className="text-muted-foreground">
@@ -191,7 +190,9 @@ const BlogArticle = ({ blog }) => {
           )}
         </div>
       </div>
-    </div>
+        </div>
+      </div>
+    </article>
   );
 };
 

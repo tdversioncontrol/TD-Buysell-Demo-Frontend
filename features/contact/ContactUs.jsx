@@ -10,10 +10,14 @@ import { contactUsApi } from "@/lib/api";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { CircleNotchIcon, EnvelopeSimpleIcon, FacebookLogoIcon, InstagramLogoIcon, LinkedinLogoIcon, MapPinIcon, PhoneCallIcon, PinterestLogoIcon, XLogoIcon } from "@phosphor-icons/react";
-import BreadCrumb from "@/components/common/BreadCrumb";
+import PageHero from "@/components/common/PageHero";
+import { cn } from "@/lib/utils";
 import parse from "html-react-parser";
 import Link from "next/link";
 import CustomLink from "@/components/common/CustomLink";
+
+const infoCardClass = "flex items-center gap-4 rounded-2xl border border-primary/10 bg-white p-5 shadow-lg shadow-primary/5";
+const infoIconClass = "size-12 shrink-0 flex items-center justify-center rounded-full bg-primary/10 text-primary";
 
 const ContactUs = () => {
   const { t } = useTranslation();
@@ -116,19 +120,100 @@ const ContactUs = () => {
 
   return (
     <>
-      <BreadCrumb items={[{ name: t("contactUs") }]} />
+      <PageHero items={[{ name: t("contactUs") }]} title={t("contactUs")} className="pb-28 sm:pb-36">
+        <p className="max-w-2xl text-white/80">{t("contactIntro")}</p>
+      </PageHero>
       <div className="container">
-        <h1 className="sectionTitle mt-8">{t("contactUs")}</h1>
-        <div className="grid grid-cols-1 lg:grid-cols-3 mt-6 rounded-3xl border border-primary/10 bg-white p-2 sm:p-3 shadow-xl shadow-primary/5">
+        <div className="relative -mt-20 sm:-mt-24 mx-3 sm:mx-10 flex flex-col gap-6">
+          {/* Contact Information: one card per channel */}
+          <section aria-label={t("contactInfo")} className="grid grid-cols-1 sm:grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
+            {settings?.company_email && (
+              <div className={infoCardClass}>
+                <span className={infoIconClass}><EnvelopeSimpleIcon size={24} /></span>
+                <Link href={`mailto:${settings?.company_email}`} className="min-w-0 text-sm sm:text-base font-semibold wrap-anywhere hover:text-primary">
+                  {settings?.company_email}
+                </Link>
+              </div>
+            )}
+            {settings?.company_tel1 && settings?.company_tel2 && (
+              <div className={infoCardClass}>
+                <span className={infoIconClass}><PhoneCallIcon size={24} /></span>
+                <div className="flex flex-col gap-1">
+                  <Link href={`tel:${settings?.company_tel1}`} className="font-semibold hover:text-primary">
+                    {settings?.company_tel1}
+                  </Link>
+                  <Link href={`tel:${settings?.company_tel2}`} className="font-semibold hover:text-primary">
+                    {settings?.company_tel2}
+                  </Link>
+                </div>
+              </div>
+            )}
+            {settings?.company_address && (
+              <div className={infoCardClass}>
+                <span className={infoIconClass}><MapPinIcon size={24} /></span>
+                <p className="font-semibold">{settings?.company_address}</p>
+              </div>
+            )}
+            <div className={cn(infoCardClass, "has-[>div:empty]:hidden")}>
+              <h2 className="font-semibold">{t("socialMedia")}</h2>
+                <div className="flex flex-wrap gap-2">
+                  {settings?.facebook_link && (
+                    <Link
+                      href={settings?.facebook_link}
+                      className="size-10 flex items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-white"
+                    >
+                      <FacebookLogoIcon size={24} />
+                    </Link>
+                  )}
+                  {settings?.instagram_link && (
+                    <Link
+                      href={settings?.instagram_link}
+                      className="size-10 flex items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-white"
+                    >
+                      <InstagramLogoIcon size={24} />
+                    </Link>
+                  )}
+
+                  {settings?.x_link && (
+                    <Link
+                      href={settings?.x_link}
+                      className="size-10 flex items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-white"
+                    >
+                      <XLogoIcon size={24} />
+                    </Link>
+                  )}
+                  {settings?.linkedin_link && (
+                    <Link
+                      href={settings?.linkedin_link}
+                      className="size-10 flex items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-white"
+                    >
+                      <LinkedinLogoIcon size={22} />
+                    </Link>
+                  )}
+                  {settings?.pinterest_link && (
+                    <Link
+                      href={settings?.pinterest_link}
+                      className="size-10 flex items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-white"
+                    >
+                      <PinterestLogoIcon size={22} />
+                    </Link>
+                  )}
+                </div>
+            </div>
+          </section>
+
+          {contactUs && (
+            <div className="max-w-full prose lg:prose-lg">
+              {parse(contactUs || "")}
+            </div>
+          )}
+
           {/* Contact Form */}
-          <div className="lg:col-span-2 p-4 sm:p-6 rounded-lg">
-            <h2 className="text-lg sm:text-xl font-bold mb-2">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 rounded-3xl border border-primary/10 bg-white p-5 sm:p-10 shadow-xl shadow-primary/5">
+            <h2 className="lg:col-span-4 text-3xl sm:text-4xl font-bold tracking-tight text-balance">
               {t("sendMessage")}
             </h2>
-            <p className="text-sm sm:text-base text-muted-foreground mb-6">
-              {t("contactIntro")}
-            </p>
-
+            <div className="lg:col-span-8">
             <form onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 gap-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -250,124 +335,17 @@ const ContactUs = () => {
                 </div>
               </div>
             </form>
-          </div>
-
-          {/* Contact Information */}
-          <div className="bg-[color-mix(in_srgb,var(--primary)_30%,#020617)] text-white p-5 sm:p-8 rounded-2xl">
-            <h2 className="text-lg sm:text-xl font-bold mb-6">
-              {t("contactInfo")}
-            </h2>
-            <div className="space-y-6">
-              <div className="max-w-full prose lg:prose-lg prose-invert">
-                {parse(contactUs || "")}
-              </div>
-
-              {settings?.company_address && (
-                <div className="flex items-center gap-4">
-                  <div className="footerSocialLinks rounded-full">
-                    <MapPinIcon size={24} />
-                  </div>
-                  <p className="text-sm text-white/75 hover:text-white">
-                    {settings?.company_address}
-                  </p>
-                </div>
-              )}
-
-              {settings?.company_email && (
-                <div className="flex items-center gap-4">
-                  <div className="footerSocialLinks rounded-full">
-                    <EnvelopeSimpleIcon size={24} />
-                  </div>
-                  <Link
-                    href={`mailto:${settings?.company_email}`}
-                    className="text-sm text-white/75 hover:text-white"
-                  >
-                    {settings?.company_email}
-                  </Link>
-                </div>
-              )}
-
-              {settings?.company_tel1 && settings?.company_tel2 && (
-                <div className="flex items-center gap-4">
-                  <div className="footerSocialLinks rounded-full">
-                    <PhoneCallIcon size={24} />
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <Link
-                      href={`tel:${settings?.company_tel1}`}
-                      className="text-sm text-white/75 hover:text-white"
-                    >
-                      {settings?.company_tel1}
-                    </Link>
-                    <Link
-                      href={`tel:${settings?.company_tel2}`}
-                      className="text-sm text-white/75 hover:text-white"
-                    >
-                      {settings?.company_tel2}
-                    </Link>
-                  </div>
-                </div>
-              )}
-
-              <div>
-                <h3 className="text-lg sm:text-xl font-bold mb-6">
-                  {t("socialMedia")}
-                </h3>
-                <div className="flex flex-wrap gap-4">
-                  {settings?.facebook_link && (
-                    <Link
-                      href={settings?.facebook_link}
-                      className="footerSocialLinks rounded-full"
-                    >
-                      <FacebookLogoIcon size={24} />
-                    </Link>
-                  )}
-                  {settings?.instagram_link && (
-                    <Link
-                      href={settings?.instagram_link}
-                      className="footerSocialLinks rounded-full"
-                    >
-                      <InstagramLogoIcon size={24} />
-                    </Link>
-                  )}
-
-                  {settings?.x_link && (
-                    <Link
-                      href={settings?.x_link}
-                      className="footerSocialLinks rounded-full"
-                    >
-                      <XLogoIcon size={24} />
-                    </Link>
-                  )}
-                  {settings?.linkedin_link && (
-                    <Link
-                      href={settings?.linkedin_link}
-                      className="footerSocialLinks rounded-full"
-                    >
-                      <LinkedinLogoIcon size={22} />
-                    </Link>
-                  )}
-                  {settings?.pinterest_link && (
-                    <Link
-                      href={settings?.pinterest_link}
-                      className="footerSocialLinks rounded-full"
-                    >
-                      <PinterestLogoIcon size={22} />
-                    </Link>
-                  )}
-                </div>
-              </div>
-
-              {settings?.google_map_iframe_link && (
-                <iframe
-                  src={settings?.google_map_iframe_link}
-                  width="100%"
-                  height="200"
-                  className="aspect-432/189 w-full rounded-2xl mt-6"
-                />
-              )}
             </div>
           </div>
+
+          {settings?.google_map_iframe_link && (
+            <iframe
+              src={settings?.google_map_iframe_link}
+              width="100%"
+              height="360"
+              className="w-full rounded-3xl"
+            />
+          )}
         </div>
       </div>
     </>

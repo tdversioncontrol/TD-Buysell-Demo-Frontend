@@ -40,13 +40,13 @@ const SellerRating = ({ id, initialRatings, averageRating, ratings_count }) => {
         reviews?.length > 0 ?
             <>
                 <RatingsSummary averageRating={averageRating} ratings_count={ratings_count} />
-                <div className='flex flex-col gap-4 bg-muted p-4 rounded-lg'>
+                <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                     {reviews?.map((rating) => (
                         <SellerReviewCard key={rating.id} rating={rating} />
                     ))}
                     {
                         hasMore && (
-                            <div className="text-center">
+                            <div className="text-center col-span-full">
                                 <Button
                                     variant="outline"
                                     className="text-sm sm:text-base text-primary w-[256px]"

@@ -29,7 +29,7 @@ const GivenReviewsList = ({
 
   return (
     <>
-      <div className="p-2 sm:p-4 bg-muted rounded-2xl flex flex-col gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {items?.map((item) => (
           <PurchasedItemCard
             item={item}

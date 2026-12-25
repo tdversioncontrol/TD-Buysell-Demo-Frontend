@@ -16,32 +16,29 @@ const AdLocation = ({ productDetails }) => {
   };
 
   return (
-    <div className="flex flex-col border rounded-2xl ">
-      <div className="p-4">
-        <p className="font-bold">{t("postedIn")}</p>
-      </div>
-      <div className="border-b w-full"></div>
-      <div className="flex flex-col p-4 gap-4">
-        <div className="flex items-start gap-2">
-          <MapPinIcon size={22} />
-          <p className="w-full overflow-hidden text-ellipsis">
-            {address}
-          </p>
+    <div className="rounded-3xl border border-primary/10 bg-white overflow-hidden shadow-lg shadow-primary/5">
+      <Map
+        latitude={productDetails?.latitude}
+        longitude={productDetails?.longitude}
+      />
+      <div className="flex flex-col gap-4 p-5">
+        <div className="flex items-start gap-3">
+          <span className="size-10 shrink-0 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+            <MapPinIcon size={20} weight="fill" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm text-muted-foreground">{t("postedIn")}</p>
+            <p className="font-semibold w-full overflow-hidden text-ellipsis">
+              {address}
+            </p>
+          </div>
         </div>
-        <div className="rounded-lg overflow-hidden">
-          <Map
-            latitude={productDetails?.latitude}
-            longitude={productDetails?.longitude}
-          />
-        </div>
-        <div>
-          <button
-            className="border px-4 py-2 rounded-full w-full flex items-center gap-2 text-base  justify-center"
-            onClick={handleShowMapClick}
-          >
-            {t("showOnMap")}
-          </button>
-        </div>
+        <button
+          className="h-11 px-4 rounded-full w-full flex items-center gap-2 font-semibold justify-center bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-white"
+          onClick={handleShowMapClick}
+        >
+          {t("showOnMap")}
+        </button>
       </div>
     </div>
   );

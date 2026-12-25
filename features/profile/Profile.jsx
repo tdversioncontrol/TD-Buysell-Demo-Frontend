@@ -179,10 +179,10 @@ const Profile = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-      <div className="flex flex-col md:flex-row gap-4">
-        <div className="flex-1 flex flex-col md:flex-row md:items-center sm:justify-between gap-4 md:border md:p-6 md:rounded-2xl">
-          <div className="flex flex-col md:flex-row items-center gap-4 flex-1">
+    <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)] gap-6 lg:gap-8 items-start">
+      <div className="flex flex-col gap-6 rounded-3xl bg-primary/5 p-6 lg:sticky lg:top-32">
+        <div className="flex flex-col items-center gap-4">
+          <div className="flex flex-col items-center gap-4 w-full">
             <div className="relative">
               <UserAvatar
                 src={profileImage}
@@ -207,19 +207,19 @@ const Profile = () => {
                 </label>
               </div>
             </div>
-            <div className="flex flex-col gap-2 flex-1">
+            <div className="flex flex-col gap-1 w-full">
               <h1
-                className="text-xl text-center md:ltr:text-left md:rtl:text-right font-bold wrap-break-word line-clamp-2"
+                className="text-2xl tracking-tight text-center font-bold wrap-break-word line-clamp-2"
                 title={UserData?.name}
               >
                 {UserData?.name}
               </h1>
-              <p className="break-all text-center md:ltr:text-left md:rtl:text-right">
+              <p className="break-all text-center text-muted-foreground">
                 {UserData?.email}
               </p>
             </div>
           </div>
-          <div className="md:max-w-[50%] flex justify-center md:justify-end">
+          <div className="flex justify-center">
             {(() => {
               switch (VerificationStatus) {
                 case "approved":
@@ -254,14 +254,14 @@ const Profile = () => {
             })()}
           </div>
         </div>
-        <div className="flex flex-row md:flex-col justify-around md:justify-center gap-4 bg-white border p-4 rounded-2xl md:min-w-50">
-          <div className="flex flex-col items-center md:items-start gap-1">
+        <div className="flex justify-around gap-4 bg-white p-4 rounded-2xl">
+          <div className="flex flex-col-reverse items-center gap-1 text-sm">
             <span>
               {t("followers")}
             </span>
             <button
               type="button"
-              className="text-xl font-bold hover:underline"
+              className="text-2xl font-bold text-primary hover:underline"
               onClick={() => {
                 setModalInitialTab("followers");
                 setShowFollowersModal(true);
@@ -270,14 +270,14 @@ const Profile = () => {
               {UserData?.followers_count || 0}
             </button>
           </div>
-          <div className="w-px md:w-full h-auto md:h-px bg-border" />
-          <div className="flex flex-col items-center md:items-start gap-1">
+          <div className="w-px h-auto bg-border" />
+          <div className="flex flex-col-reverse items-center gap-1 text-sm">
             <span>
               {t("following")}
             </span>
             <button
               type="button"
-              className="text-xl font-bold hover:underline"
+              className="text-2xl font-bold text-primary hover:underline"
               onClick={() => {
                 setModalInitialTab("following");
                 setShowFollowersModal(true);
@@ -288,6 +288,7 @@ const Profile = () => {
           </div>
         </div>
       </div>
+      <div className="flex flex-col gap-6 min-w-0">
       {showFollowersModal && <FollowersFollowingModal
         isOpen={showFollowersModal}
         onClose={() => setShowFollowersModal(false)}
@@ -332,7 +333,7 @@ const Profile = () => {
       </CustomLink>}
 
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:border md:p-6 md:rounded-2xl">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:border md:border-primary/10 md:p-8 md:rounded-3xl md:shadow-lg md:shadow-primary/5">
         <h1 className="col-span-full text-xl font-bold">
           {t("personalInfo")}
         </h1>
@@ -411,7 +412,7 @@ const Profile = () => {
           {errors.phone && <span className="text-destructive text-sm">{errors.phone}</span>}
         </div>
       </div>
-      <div className="md:border md:p-6 md:rounded-2xl">
+      <div className="md:border md:border-primary/10 md:p-8 md:rounded-3xl md:shadow-lg md:shadow-primary/5">
         <h1 className="col-span-full mb-6 text-xl font-bold">
           {t("address")}
         </h1>
@@ -430,7 +431,7 @@ const Profile = () => {
         </div>
       </div>
 
-      <Button disabled={isLoading} className="ltr:ml-auto rtl:mr-auto w-fit">
+      <Button disabled={isLoading} className="ltr:ml-auto rtl:mr-auto h-12 px-8 max-sm:w-full">
         {isLoading ?
           <>
             <CircleNotchIcon className="size-4! animate-spin" weight="bold" />
@@ -439,6 +440,7 @@ const Profile = () => {
           :
           t("saveChanges")}
       </Button>
+      </div>
     </form>
   );
 };

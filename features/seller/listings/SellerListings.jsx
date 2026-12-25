@@ -59,21 +59,21 @@ const SellerListings = ({
 
   return (
     <>
-      <div className="grid grid-cols-12 gap-4">
+      <div className={view === "list" ? "grid grid-cols-1 xl:grid-cols-2 gap-4" : "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"}>
         {sellerItems && sellerItems.length > 0 ? (
           sellerItems?.map((item, index) =>
             view === "list" ? (
-              <div className="col-span-12" key={index}>
+              <div className="min-w-0" key={index}>
                 <AdHorizontalCard item={item} handleLike={handleLike} />
               </div>
             ) : (
-              <div className="col-span-6 lg:col-span-4" key={index}>
+              <div className="min-w-0" key={index}>
                 <AdCard item={item} handleLike={handleLike} />
               </div>
             )
           )
         ) : (
-          <div className="col-span-12">
+          <div className="col-span-full">
             <NoData title={t("noAdsFound")} />
           </div>
         )}

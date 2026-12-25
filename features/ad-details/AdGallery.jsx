@@ -14,6 +14,10 @@ import CustomImage from "@/components/common/CustomImage";
 import { ArrowLeftIcon, ArrowRightIcon, PlayCircleIcon } from "@phosphor-icons/react";
 import CustomLink from "@/components/common/CustomLink";
 import { useTranslation } from "@/lang/useTranslation";
+import { cn } from "@/lib/utils";
+
+const arrowClass =
+  "hidden lg:flex absolute top-1/2 -translate-y-1/2 z-10 size-11 items-center justify-center rounded-full bg-white/90 text-primary shadow-lg transition-colors hover:bg-primary hover:text-white";
 
 const AdGallery = ({ galleryImages, videoData, reelThumbnail, reelId, isOwner }) => {
   const { t } = useTranslation();
@@ -23,6 +27,8 @@ const AdGallery = ({ galleryImages, videoData, reelThumbnail, reelId, isOwner })
   const placeHolderImage = useSelector(getPlaceholderImage);
 
   const hasVideo = videoData?.url;
+  // a lone photo needs no thumbnail rail beside it
+  const hasThumbs = galleryImages?.length > 1 || !!hasVideo;
   const reelHref = isOwner ? `/reel/${reelId}?owner=1` : `/reel/${reelId}`;
 
   useEffect(() => {
@@ -92,6 +98,7 @@ const AdGallery = ({ galleryImages, videoData, reelThumbnail, reelId, isOwner })
 
   return (
     <PhotoProvider>
+      <div className={cn("grid grid-cols-1 gap-3 lg:gap-4", hasThumbs && "lg:grid-cols-[96px_minmax(0,1fr)]")}>
       <div className="bg-muted rounded-3xl overflow-hidden relative">
         {selectedIndex === -1 ? (
           <ReactPlayer
@@ -122,6 +129,16 @@ const AdGallery = ({ galleryImages, videoData, reelThumbnail, reelId, isOwner })
             />
           </PhotoView>
         )}
+        {galleryImages.length > 1 && (
+          <>
+            <button onClick={handlePrevImage} className={cn(arrowClass, "ltr:left-4 rtl:right-4")}>
+              <ArrowLeftIcon size={20} className={isRTL ? "rotate-180" : ""} weight="bold" />
+            </button>
+            <button onClick={handleNextImage} className={cn(arrowClass, "ltr:right-4 rtl:left-4")}>
+              <ArrowRightIcon size={20} className={isRTL ? "rotate-180" : ""} weight="bold" />
+            </button>
+          </>
+        )}
         {reelThumbnail && reelId && (
           <CustomLink
             href={reelHref}
@@ -144,38 +161,40 @@ const AdGallery = ({ galleryImages, videoData, reelThumbnail, reelId, isOwner })
           </CustomLink>
         )}
       </div>
-      <div className="relative">
+      {/* Thumbnails: a vertical rail beside the photo on desktop, a strip below it on phones */}
+      <div className={cn("relative lg:order-first", !hasThumbs && "hidden")}>
         <Carousel
           key={isRTL ? "rtl" : "ltr"}
           opts={{
             align: "start",
             containScroll: "trim",
             direction: isRTL ? "rtl" : "ltr",
+            breakpoints: { "(min-width: 992px)": { axis: "y" } },
           }}
-          className="w-full"
+          className="w-full lg:absolute lg:inset-0 lg:[&>div]:h-full"
           setApi={(api) => {
             carouselApi.current = api;
           }}
         >
-          <CarouselContent className="md:-ml-[20px]">
+          <CarouselContent className="-ml-3 lg:ml-0 lg:h-full lg:flex-col">
             {galleryImages?.map((item, index) => (
-              <CarouselItem key={index} className="basis-auto md:pl-[20px]">
+              <CarouselItem key={index} className="basis-auto pl-3 lg:pl-0 lg:pb-3">
                 <PhotoView src={item?.image} index={index} className="hidden" />
                 <CustomImage
                   src={item?.image}
                   alt="Product Detail"
                   height={120}
                   width={120}
-                  className={`w-[100px] sm:w-[120px] aspect-square object-cover rounded-2xl cursor-pointer ${selectedIndex === index ? "border-2 border-primary" : ""
+                  className={`w-20 lg:w-24 aspect-square object-cover rounded-2xl cursor-pointer border-2 transition ${selectedIndex === index ? "border-primary" : "border-transparent opacity-60 hover:opacity-100"
                     }`}
                   onClick={() => handleImageClick(index)}
                 />
               </CarouselItem>
             ))}
             {hasVideo &&
-              <CarouselItem className="basis-auto md:pl-[20px]">
+              <CarouselItem className="basis-auto pl-3 lg:pl-0 lg:pb-3">
                 <div
-                  className={`relative w-[100px] sm:w-[120px] aspect-square rounded-2xl cursor-pointer ${selectedIndex === -1 ? "border-2 border-primary" : ""
+                  className={`relative w-20 lg:w-24 aspect-square rounded-2xl cursor-pointer border-2 ${selectedIndex === -1 ? "border-primary" : "border-transparent"
                     }`}
                   onClick={() => setSelectedIndex(-1)}
                 >
@@ -206,33 +225,8 @@ const AdGallery = ({ galleryImages, videoData, reelThumbnail, reelId, isOwner })
               </CarouselItem>
             }
           </CarouselContent>
-          {
-            galleryImages.length > 1 &&
-            <>
-              <div className="hidden lg:block absolute top-1/2 ltr:left-0 ltr:-translate-x-1/2 rtl:right-0 rtl:translate-x-1/2 -translate-y-1/2">
-                <button
-                  onClick={handlePrevImage}
-                  className="bg-primary p-1 sm:p-2 rounded-full"
-                >
-                  <ArrowLeftIcon size={18} color='white' className={isRTL ? "rotate-180" : ""} weight="bold" />
-                </button>
-              </div>
-              <div className="hidden lg:block absolute top-1/2 ltr:right-0 ltr:translate-x-1/2 rtl:left-0 rtl:-translate-x-1/2 -translate-y-1/2">
-                <button
-                  onClick={handleNextImage}
-                  className="bg-primary p-1 sm:p-2 rounded-full"
-                >
-                  <ArrowRightIcon
-                    size={18}
-                    color="white"
-                    className={isRTL ? "rotate-180" : ""}
-                    weight="bold"
-                  />
-                </button>
-              </div>
-            </>
-          }
         </Carousel>
+      </div>
       </div>
     </PhotoProvider>
   );

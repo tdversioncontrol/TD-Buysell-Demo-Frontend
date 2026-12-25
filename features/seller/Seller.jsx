@@ -24,15 +24,13 @@ const Seller = async ({ id, langCode, sortBy }) => {
   return (
     <>
       <BreadCrumb items={[{ name: seller?.name }]} />
-      <div className="container mx-auto mt-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <div className="col-span-12 lg:col-span-4">
+      <div className="container mx-auto mt-5">
+        <div className="flex flex-col gap-8">
             <SellerDetailCard
               initialSeller={seller}
               ratingCount={ratings?.data?.length}
             />
-          </div>
-          <div className="flex flex-col gap-8 col-span-12 lg:col-span-8">
+          <div className="flex flex-col gap-6 min-w-0">
             <SellerTabs
               listings={
                 <>

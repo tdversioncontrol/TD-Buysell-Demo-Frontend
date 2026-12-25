@@ -13,7 +13,8 @@ import ImageUpload from "@/features/listing/shared/ImageUpload";
 import ListingLocation from "@/features/listing/shared/ListingLocation";
 import { useSelector } from "react-redux";
 import AdSuccessModal from "@/features/listing/shared/AdSuccessModal";
-import BreadCrumb from "@/components/common/BreadCrumb";
+import PageHero from "@/components/common/PageHero";
+import StepRail from "@/features/listing/shared/StepRail";
 import Checkauth from "@/features/auth/Checkauth";
 import AdLanguageSelector from "@/features/listing/shared/AdLanguageSelector";
 import {
@@ -486,14 +487,12 @@ const AdsListing = () => {
 
   return (
     <>
-      <BreadCrumb items={[{ name: t("adListing") }]} />
-      <div className="container">
-        <div className="flex flex-col gap-8 mt-8">
-
-          <div className="flex items-center gap-3 justify-between">
-            <h1 className="hidden sm:block text-2xl font-bold tracking-tight">{t("adListing")}</h1>
-
-            <h1 className="text-2xl font-bold tracking-tight sm:hidden">
+      <PageHero
+        items={[{ name: t("adListing") }]}
+        title={
+          <>
+            <span className="hidden sm:inline">{t("adListing")}</span>
+            <span className="sm:hidden">
               {isStep("details")
                 ? t("addDetails")
                 : isStep("extra")
@@ -505,10 +504,15 @@ const AdsListing = () => {
                       : isStep("location")
                         ? t("addLocation")
                         : t("adListing")}
-            </h1>
-
-            <div className="sm:hidden">
-              {(isStep("details") || (isStep("extra") && hasTextbox) || isStep("meta")) && (
+            </span>
+          </>
+        }
+      />
+      <div className="container">
+        <div className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-6 lg:gap-10 mt-6 lg:mt-10">
+          <aside className="hidden sm:flex flex-col gap-6 lg:sticky lg:top-32 self-start min-w-0">
+            <StepRail steps={steps} stepIndex={stepIndex} />
+            {(isStep("details") || (isStep("extra") && hasTextbox) || isStep("meta")) && (
                 <AdLanguageSelector
                   langId={langId}
                   setLangId={setLangId}
@@ -516,23 +520,9 @@ const AdsListing = () => {
                   setTranslations={setTranslations}
                 />
               )}
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-6 sm:border rounded-2xl sm:p-4">
-            <div className="hidden sm:flex items-center gap-3 justify-between bg-muted px-4 sm:py-2 rounded-2xl flex-wrap">
-              <div className="flex items-center gap-3 flex-wrap">
-                {steps.map((s, i) => (
-                  <div
-                    key={s.key}
-                    className={`transition-all duration-300 py-2 px-4 font-semibold rounded-full ${i === stepIndex ? "bg-primary text-white" : ""
-                      }`}
-                  >
-                    {s.label}
-                  </div>
-                ))}
-              </div>
-
+          </aside>
+          <div className="flex flex-col gap-6 min-w-0 sm:rounded-3xl sm:border sm:border-primary/10 sm:bg-white sm:p-6 lg:p-8 sm:shadow-lg sm:shadow-primary/5">
+            <div className="sm:hidden empty:hidden">
               {(isStep("details") || (isStep("extra") && hasTextbox) || isStep("meta")) && (
                 <AdLanguageSelector
                   langId={langId}

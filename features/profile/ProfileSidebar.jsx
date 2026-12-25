@@ -21,6 +21,9 @@ import {
 // import { PiHandCoins } from "react-icons/pi";
 import { BellIcon, BriefcaseIcon, ChatsIcon, CurrencyCircleDollarIcon, HeartIcon, ReceiptIcon, ShoppingBagOpenIcon, SignOutIcon, StarIcon, TrashSimpleIcon, UserIcon } from "@phosphor-icons/react";
 
+const tabClass =
+  "min-w-0 flex flex-col items-center gap-1.5 px-1 py-3 rounded-2xl text-center text-xs xl:text-sm font-semibold leading-tight transition-colors";
+
 const ProfileSidebar = () => {
   const { t } = useTranslation();
   const { navigate, buildHref } = useNavigate();
@@ -118,7 +121,7 @@ const ProfileSidebar = () => {
 
   return (
     <>
-      <div className="flex flex-col gap-1 p-3 h-full">
+      <div className="grid grid-cols-11 gap-1 p-2">
         {/* {refer_earn_enabled && <CustomLink
           href="/refer-and-earn"
           className={`flex items-center gap-3 py-2.5 px-4 rounded-xl font-medium transition-colors hover:bg-primary/10 hover:text-primary ${isActivePath("/refer-and-earn") ? "profileActiveTab" : ""
@@ -131,7 +134,7 @@ const ProfileSidebar = () => {
           <CustomLink
             key={id}
             href={href}
-            className={cn("flex items-center gap-3 py-2.5 px-4 rounded-xl font-medium transition-colors hover:bg-primary/10 hover:text-primary", isActivePath(href) && "profileActiveTab")}
+            className={cn(tabClass, "hover:bg-primary/10 hover:text-primary", isActivePath(href) && "profileActiveTab")}
           >
             <Icon size={22} weight="bold" />
             <span>{label}</span>
@@ -140,14 +143,14 @@ const ProfileSidebar = () => {
 
         <button
           onClick={() => setIsLogout(true)}
-          className="flex items-center gap-3 py-2.5 px-4 rounded-xl font-medium transition-colors hover:bg-primary/10 hover:text-primary"
+          className={cn(tabClass, "hover:bg-primary/10 hover:text-primary")}
         >
           <SignOutIcon size={22} weight="bold" />
           <span>{t("signOut")}</span>
         </button>
         <button
           onClick={() => setIsDeleteAccount(true)}
-          className="flex items-center gap-3 py-2.5 px-4 rounded-xl font-medium text-destructive transition-colors hover:bg-destructive/10"
+          className={cn(tabClass, "text-destructive hover:bg-destructive/10")}
         >
           <TrashSimpleIcon size={22} weight="bold" />
           <span>{t("deleteAccount")}</span>

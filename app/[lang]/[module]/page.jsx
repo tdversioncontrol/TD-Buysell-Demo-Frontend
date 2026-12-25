@@ -131,30 +131,44 @@ export default async function HomePage({ params }) {
   const hasSection = (type) => !sections || sections.some((s) => s.section_type === type);
   const bannerMap = buildBannerMap(sections, bannerAds);
 
+  const hasCategories = hasSection("popular_categories");
+
   // Rendered between the featured collections, or on its own when they are off.
-  const popularCategories = hasSection("popular_categories") && (
-    <>
-      <SectionBanners banners={bannerMap["popular_categories_above"]} className="mt-6 sm:mt-12" />
-      <Suspense fallback={<PopularCategoriesSkeleton />}>
-        <PopularCategoriesSection langCode={langCode} module={module} />
-      </Suspense>
-      <SectionBanners banners={bannerMap["popular_categories_below"]} className="mt-6 sm:mt-12" />
-    </>
+  const exploreVideos = (
+    <Suspense fallback={<ExploreVideosSkeleton />}>
+      <ExploreVideosSection langCode={langCode} module={module} />
+    </Suspense>
   );
 
   return (
     <>
       <StructuredData data={schema} />
       <div className="flow-root">
-        {hasSection("slider") && (
-          <Suspense fallback={<OfferSliderSkeleton />}>
-            <SliderSection
-              langCode={langCode}
-              module={module}
-              aboveBanners={bannerMap["slider_above"]}
-              belowBanners={bannerMap["slider_below"]}
-            />
-          </Suspense>
+        {hasCategories && (
+          <SectionBanners banners={bannerMap["popular_categories_above"]} className="container mt-6 sm:mt-12" />
+        )}
+        {/* Banner and categories share the row; either one fills it if the other is off or empty. */}
+        <div className="bg-linear-to-b from-primary/10 to-transparent">
+          <div className="container flex flex-col xl:flex-row xl:items-stretch gap-4 sm:gap-6 py-5 sm:py-8">
+            {hasSection("slider") && (
+              <Suspense fallback={<OfferSliderSkeleton />}>
+                <SliderSection
+                  langCode={langCode}
+                  module={module}
+                  aboveBanners={bannerMap["slider_above"]}
+                  belowBanners={bannerMap["slider_below"]}
+                />
+              </Suspense>
+            )}
+            {hasCategories && (
+              <Suspense fallback={<PopularCategoriesSkeleton />}>
+                <PopularCategoriesSection langCode={langCode} module={module} />
+              </Suspense>
+            )}
+          </div>
+        </div>
+        {hasCategories && (
+          <SectionBanners banners={bannerMap["popular_categories_below"]} className="container mt-6 sm:mt-12" />
         )}
         <div className="container">
           <AdUnit type="banner" className="mt-12" />
@@ -167,17 +181,14 @@ export default async function HomePage({ params }) {
                   <SectionBanners banners={bannerMap["featured_section_above"]} className="mb-6 sm:mb-12" />
                   <Suspense fallback={<FeaturedSectionsSkeleton />}>
                     <FeaturedSectionsSection langCode={langCode} module={module} bannerMap={bannerMap}>
-                      {popularCategories}
+                      {exploreVideos}
                     </FeaturedSectionsSection>
                   </Suspense>
                   <SectionBanners banners={bannerMap["featured_section_below"]} className="mt-6 sm:mt-12" />
                 </>
               ) : (
-                popularCategories
+                exploreVideos
               )}
-              <Suspense fallback={<ExploreVideosSkeleton />}>
-                <ExploreVideosSection langCode={langCode} module={module} />
-              </Suspense>
               {hasSection("all_ads") && (
                 <Suspense fallback={<AllItemsSkeleton />}>
                   <AllItemsSection

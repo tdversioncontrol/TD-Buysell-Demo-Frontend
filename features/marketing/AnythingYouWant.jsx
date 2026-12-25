@@ -59,7 +59,7 @@ const AnythingYouWant = () => {
     <>
       <section
         id="anythingYouWant"
-        className="scroll-mt-16 py-10 sm:py-16 xl:py-20 bg-linear-to-br from-primary/15 via-primary/5 to-transparent"
+        className="pt-30 pb-10 sm:pt-36 sm:pb-16 xl:pt-44 xl:pb-20 bg-linear-to-br from-primary/15 via-primary/5 to-transparent"
       >
         <div className="container grid grid-cols-1 lg:grid-cols-2 items-center gap-10 xl:gap-16">
           {/* z-10 keeps the location suggestions above the photos */}

@@ -110,87 +110,94 @@ const AdDetails = ({
             ]
         }
       />
-      <div className="container mt-8">
-        <div className="flex flex-col gap-6">
+      <div className="container mt-6">
+        <div className="flex flex-col gap-6 mb-6 empty:hidden">
           <SectionBanners banners={bannerMap["ad_info_above"]} />
           <AdUnit type='banner' />
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 mt-6">
-          <div className="col-span-1 lg:col-span-8">
-            <div className="flex flex-col gap-7">
-              <AdGallery
-                galleryImages={productDetails?.gallery_images}
-                videoData={videoData}
-                reelThumbnail={reelData?.thumbnail}
-                reelId={reelData?.id}
-                isOwner={isMyListing}
+        {!isMyListing && (
+          <AdDetailCard
+            productDetails={productDetails}
+            setProductDetails={setProductDetails}
+          />
+        )}
+        {/* Phones follow the order-* sequence; on desktop the aside is its own column. */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-6 lg:gap-8 mt-6">
+          <div className="order-1 lg:col-span-8 min-w-0 flex flex-col gap-6">
+            <AdGallery
+              galleryImages={productDetails?.gallery_images}
+              videoData={videoData}
+              reelThumbnail={reelData?.thumbnail}
+              reelId={reelData?.id}
+              isOwner={isMyListing}
+            />
+
+            {IsShowFeaturedAd && (
+              <MakeFeaturedAd
+                item_id={productDetails?.id}
+                setProductDetails={setProductDetails}
+                module={productDetails?.category?.module?.slug}
               />
+            )}
+          </div>
 
-              {IsShowFeaturedAd && (
-                <MakeFeaturedAd
-                  item_id={productDetails?.id}
-                  setProductDetails={setProductDetails}
-                  module={productDetails?.category?.module?.slug}
-                />
-              )}
-
-              {filteredFields.length > 0 && (
-                <AdFeature filteredFields={filteredFields} />
-              )}
-              <AdDescription productDetails={productDetails} />
-              <AdLocation productDetails={productDetails} />
-              {!isMyListing && !productDetails?.is_already_reported && (
-                <AdsReportCard
+          <aside className="contents lg:order-2 lg:col-span-4 lg:row-span-2 lg:flex lg:flex-col lg:gap-6">
+            <div className="order-2 lg:order-none flex flex-col gap-6 min-w-0">
+              {isMyListing ? (
+                <MyAdsListingDetailCard productDetails={productDetails} />
+              ) : (
+                <SellerDetailCard
                   productDetails={productDetails}
                   setProductDetails={setProductDetails}
                 />
               )}
+
+              {isMyListing && (
+                <AdsStatusChangeCards
+                  productDetails={productDetails}
+                  setProductDetails={setProductDetails}
+                  status={status}
+                  setStatus={setStatus}
+                />
+              )}
+
+              {isEditedByAdmin && (
+                <AdEditedByAdmin
+                  admin_edit_reason={productDetails?.admin_edit_reason}
+                />
+              )}
+              {isMyAdExpired && (
+                <RenewAd
+                  item_id={productDetails?.id}
+                  setProductDetails={setProductDetails}
+                  setStatus={setStatus}
+                  categoryId={productDetails?.category?.id}
+                  categoryName={productDetails?.category?.translated_name}
+                  isVideoAd={productDetails?.item_type === "reel"}
+                  module={productDetails?.category?.module?.slug}
+                />
+              )}
             </div>
-          </div>
-          <div className="flex flex-col col-span-1 lg:col-span-4 gap-7">
-            {isMyListing ? (
-              <MyAdsListingDetailCard productDetails={productDetails} />
-            ) : (
-              <AdDetailCard
+            <div className="order-4 lg:order-none min-w-0">
+              <AdLocation productDetails={productDetails} />
+            </div>
+            <div className="order-5 lg:order-none flex flex-col gap-6 min-w-0 empty:hidden">
+              <SectionBanners banners={bannerMap["ad_info_side"]} className="hidden lg:block" />
+              <AdUnit type='square' className="aspect-square" />
+            </div>
+          </aside>
+
+          <div className="order-3 lg:col-span-8 min-w-0 flex flex-col gap-8">
+            {filteredFields.length > 0 && (
+              <AdFeature filteredFields={filteredFields} />
+            )}
+            <AdDescription productDetails={productDetails} />
+            {!isMyListing && !productDetails?.is_already_reported && (
+              <AdsReportCard
                 productDetails={productDetails}
                 setProductDetails={setProductDetails}
               />
             )}
-
-            {!isMyListing && (
-              <SellerDetailCard
-                productDetails={productDetails}
-                setProductDetails={setProductDetails}
-              />
-            )}
-
-            {isMyListing && (
-              <AdsStatusChangeCards
-                productDetails={productDetails}
-                setProductDetails={setProductDetails}
-                status={status}
-                setStatus={setStatus}
-              />
-            )}
-
-            {isEditedByAdmin && (
-              <AdEditedByAdmin
-                admin_edit_reason={productDetails?.admin_edit_reason}
-              />
-            )}
-            {isMyAdExpired && (
-              <RenewAd
-                item_id={productDetails?.id}
-                setProductDetails={setProductDetails}
-                setStatus={setStatus}
-                categoryId={productDetails?.category?.id}
-                categoryName={productDetails?.category?.translated_name}
-                isVideoAd={productDetails?.item_type === "reel"}
-                module={productDetails?.category?.module?.slug}
-              />
-            )}
-            <SectionBanners banners={bannerMap["ad_info_side"]} className="hidden lg:block" />
-            <AdUnit type='square' className="aspect-square" />
           </div>
         </div>
         {!isMyListing && similarAds}

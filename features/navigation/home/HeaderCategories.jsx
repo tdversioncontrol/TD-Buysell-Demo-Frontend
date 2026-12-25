@@ -183,46 +183,57 @@ const HeaderCategories = ({ cityData }) => {
                           }}
                           className="flex overflow-hidden"
                         >
-                          <div className="w-[20%] p-4 bg-muted">
-                            <div className="flex gap-1">
+                          <div className="relative w-1/4 shrink-0 overflow-hidden p-6 text-white bg-linear-to-br from-[color-mix(in_srgb,var(--primary)_28%,#020617)] to-primary">
+                            {/* decorative rings */}
+                            <span
+                              aria-hidden="true"
+                              className="absolute -bottom-20 ltr:-right-20 rtl:-left-20 size-56 rounded-full border-28 border-white/10"
+                            />
+                            <div className="relative flex flex-col items-start gap-4">
                               <CustomImage
                                 src={category?.image}
                                 alt={category?.translated_name}
-                                width={24}
-                                height={24}
-                                className="size-6 aspect-square rounded"
+                                width={96}
+                                height={96}
+                                className="size-20 object-contain rounded-2xl bg-white"
                               />
-                              <p className="font-bold wrap-break-word">
+                              <p className="text-xl xl:text-2xl font-bold leading-tight tracking-tight wrap-break-word">
                                 {category?.translated_name}
                               </p>
                             </div>
                           </div>
 
-                          <div className="w-[80%] p-4 h-[40vh] max-h-[40vh] overflow-y-auto">
-                            <div className="grid grid-cols-5 gap-8">
+                          <div className="grow min-w-0 p-5 min-h-60 max-h-[60vh] overflow-y-auto">
+                            <div className="grid grid-cols-3 xl:grid-cols-4 gap-3">
                               {category.subcategories.map((subcategory) => (
-                                <div key={subcategory.id}>
+                                <div key={subcategory.id} className="rounded-2xl bg-primary/5 transition-colors hover:bg-primary/10">
                                   <CustomLink
                                     href={buildCategoryUrl(`${category.slug}/${subcategory.slug}`)}
-                                    className="font-semibold text-sm hover:text-primary break-all"
+                                    className="group/sub flex items-center justify-between gap-2 min-h-14 px-4 py-2.5 rounded-2xl font-semibold text-[15px] leading-snug transition-colors hover:text-primary"
                                   >
-                                    {subcategory.translated_name}
+                                    <span className="wrap-anywhere">{subcategory.translated_name}</span>
+                                    <ArrowRightIcon
+                                      size={14}
+                                      weight="bold"
+                                      aria-hidden="true"
+                                      className="shrink-0 text-primary/50 transition group-hover/sub:text-primary ltr:group-hover/sub:translate-x-1 rtl:rotate-180 rtl:group-hover/sub:-translate-x-1"
+                                    />
                                   </CustomLink>
 
                                   {subcategory.subcategories_count > 0 && (
-                                    <ul className="flex flex-col gap-2 mt-2">
+                                    <ul className="flex flex-col gap-2 px-4 pb-4">
                                       {subcategory?.subcategories
                                         ?.slice(0, 5)
                                         .map((nestedSubcategory) => (
                                           <li
                                             key={nestedSubcategory?.id}
-                                            className="text-xs"
+                                            className="text-sm"
                                           >
                                             <CustomLink
                                               href={buildCategoryUrl(
                                                 `${category.slug}/${subcategory.slug}/${nestedSubcategory?.slug}`
                                               )}
-                                              className="hover:text-primary break-all"
+                                              className="text-muted-foreground transition-colors hover:text-primary wrap-anywhere"
                                             >
                                               {
                                                 nestedSubcategory?.translated_name
@@ -231,12 +242,12 @@ const HeaderCategories = ({ cityData }) => {
                                           </li>
                                         ))}
                                       {subcategory.subcategories.length > 5 && (
-                                        <li className="text-xs">
+                                        <li className="text-sm">
                                           <CustomLink
                                             href={buildCategoryUrl(
                                               `${category.slug}/${subcategory.slug}`
                                             )}
-                                            className="hover:text-primary"
+                                            className="font-semibold text-primary hover:underline"
                                           >
                                             {t("viewAll")}
                                           </CustomLink>

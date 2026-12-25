@@ -210,11 +210,11 @@ const HomeHeader = ({ cityData }) => {
               />
             </CustomLink>
             {/* Single instance so the Cmd/Ctrl+K listener isn't registered twice; below lg it's pinned beside the menu. */}
-            <div className="ms-auto lg:m-0 lg:flex-1 lg:min-w-0 lg:max-w-2xl">
+            <div className="ms-auto lg:m-0 lg:order-1 lg:flex-1 lg:min-w-0">
               <GlobalSearch />
             </div>
             <button
-              className="hidden lg:flex items-center gap-1.5 h-11 px-3 shrink-0 rounded-full whitespace-nowrap transition-colors hover:bg-primary/10 hover:text-primary"
+              className="hidden lg:flex items-center gap-1.5 h-11 px-4 shrink-0 rounded-full border border-primary/15 whitespace-nowrap transition-colors hover:bg-primary/10 hover:text-primary"
               onClick={() => setIsLocationModalOpen(true)}
             >
               <MapPinIcon
@@ -230,7 +230,7 @@ const HomeHeader = ({ cityData }) => {
                   : truncate(t("addLocation"), 12)}
               </p>
             </button>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 lg:order-2">
               <div className="hidden lg:flex items-center gap-2">
                 <AuthActions
                   IsLogout={IsLogout}

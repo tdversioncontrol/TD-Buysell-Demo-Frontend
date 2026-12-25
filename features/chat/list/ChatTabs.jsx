@@ -7,15 +7,15 @@ const TABS = ["selling", "buying"];
 const ChatTabs = ({ activeTab, counts }) => {
   const { t } = useTranslation();
   return (
-  <div className="flex items-center">
+  <div className="m-3 flex items-center gap-1 rounded-full bg-primary/10 p-1">
     {TABS.map((tab) => (
       <CustomLink
         key={tab}
         href={`/chat?activeTab=${tab}`}
         scroll={false}
         className={cn(
-          "py-4 flex-1 flex items-center justify-center gap-1.5 text-center border-b",
-          activeTab === tab && "border-primary text-primary"
+          "py-2.5 flex-1 flex items-center justify-center gap-1.5 text-center rounded-full text-sm font-semibold transition-colors",
+          activeTab === tab && "bg-white text-primary shadow-sm"
         )}
       >
         {t(tab)}
