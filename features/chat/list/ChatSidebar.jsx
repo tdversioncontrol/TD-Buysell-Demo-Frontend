@@ -17,7 +17,7 @@ const ChatSidebar = () => {
   return (
     <div className="h-[75vh] max-h-200 lg:h-full flex flex-col">
       <div className="hidden xl:flex p-4 items-center gap-1 justify-between border-b">
-        <h4 className="font-medium text-xl">{t("chat")}</h4>
+        <h4 className="font-bold text-xl">{t("chat")}</h4>
         <BlockedUsersMenu />
       </div>
 

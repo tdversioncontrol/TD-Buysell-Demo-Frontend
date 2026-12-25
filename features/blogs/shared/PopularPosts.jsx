@@ -8,7 +8,7 @@ import CustomImage from "@/components/common/CustomImage";
 const PopularPosts = ({ popularPosts = [] }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col border rounded-xl">
+    <div className="flex flex-col border rounded-2xl">
       <div className="p-4 border-b">
         <p className="font-bold">{t("popularPosts")}</p>
       </div>
@@ -25,7 +25,7 @@ const PopularPosts = ({ popularPosts = [] }) => {
                 alt={popularBlog?.title}
                 height={48}
                 width={64}
-                className="aspect-64/48 rounded object-cover"
+                className="aspect-64/48 rounded-lg object-cover"
               />
               <p className="line-clamp-3 font-medium">
                 {popularBlog?.translated_title || popularBlog?.title}

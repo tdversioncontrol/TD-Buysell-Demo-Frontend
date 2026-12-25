@@ -5,29 +5,17 @@ import CustomLink from "@/components/common/CustomLink";
 import { useTranslation } from "@/lang/useTranslation";
 
 
-const STYLES = {
-  default: {
-    card: "relative w-full aspect-9/16 rounded-xl overflow-hidden block",
-    image: "w-full h-full object-cover",
-    playWrap: "absolute inset-0 flex items-center justify-center",
-    play: "bg-black/60 rounded-full p-2",
-    badge: "flex items-center gap-1 rounded py-0.5 px-1 bg-primary absolute top-3 ltr:left-3 rtl:right-3",
-    price: "text-white font-bold break-all",
-    address: "text-white font-bold text-sm truncate",
-  },
-  home: {
-    card: "group relative w-full aspect-3/4 rounded-2xl overflow-hidden block ring-1 ring-white/15 transition duration-300 hover:ring-2 hover:ring-white/60",
-    image: "w-full h-full object-cover transition-transform duration-500 group-hover:scale-105",
-    playWrap: "absolute top-3 ltr:right-3 rtl:left-3",
-    play: "bg-black/50 backdrop-blur-md rounded-full p-2.5 transition-colors group-hover:bg-primary",
-    badge: "flex items-center gap-1 rounded-full py-1 px-2 bg-primary absolute top-3 ltr:left-3 rtl:right-3",
-    price: "text-white text-lg font-bold break-all",
-    address: "text-white/75 text-xs truncate",
-  },
+const styles = {
+  card: "group relative w-full aspect-3/4 rounded-2xl overflow-hidden block ring-1 ring-white/15 transition duration-300 hover:ring-2 hover:ring-white/60",
+  image: "w-full h-full object-cover transition-transform duration-500 group-hover:scale-105",
+  playWrap: "absolute top-3 ltr:right-3 rtl:left-3",
+  play: "bg-black/50 backdrop-blur-md rounded-full p-2.5 transition-colors group-hover:bg-primary",
+  badge: "flex items-center gap-1 rounded-full py-1 px-2 bg-primary absolute top-3 ltr:left-3 rtl:right-3",
+  price: "text-white text-lg font-bold break-all",
+  address: "text-white/75 text-xs truncate",
 };
 
-const ReelCard = ({ item, variant = "default" }) => {
-  const styles = STYLES[variant];
+const ReelCard = ({ item }) => {
 
   const { t } = useTranslation();
   const price = item?.item?.formatted_price || item?.item?.formatted_salary_range;

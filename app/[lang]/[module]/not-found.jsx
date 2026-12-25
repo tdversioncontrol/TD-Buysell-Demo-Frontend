@@ -11,7 +11,7 @@ const NotFound = () => {
   return (
     <div className="flex flex-col items-center justify-center h-screen gap-3">
       <NoDataIllustration width={200} height={200} />
-      <h3 className="text-2xl font-semibold text-primary text-center">
+      <h3 className="text-2xl font-bold tracking-tight text-primary text-center">
         {t("pageNotFound")}
       </h3>
       <CustomLink href="/" className="flex items-center gap-2">

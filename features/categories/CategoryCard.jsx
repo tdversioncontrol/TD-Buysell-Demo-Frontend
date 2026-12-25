@@ -10,22 +10,22 @@ const CategoryCard = ({ slug, translatedName, image, adsCount }) => {
   return (
     <CustomLink
       href={generateAdsUrl({ category: slug }, true)}
-      className="flex items-center gap-3 p-3 border rounded-xl hover:border-primary transition-colors"
+      className="group flex items-center gap-4 p-4 rounded-2xl border border-primary/10 bg-primary/5 transition duration-300 hover:-translate-y-1 hover:bg-white hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10"
     >
-      <span className="size-10 shrink-0 bg-muted rounded-lg flex items-center justify-center">
+      <span className="size-14 shrink-0 bg-white rounded-xl flex items-center justify-center">
         <CustomImage
           src={image}
           alt={translatedName}
-          width={24}
-          height={24}
-          className="size-6 object-contain"
+          width={40}
+          height={40}
+          className="size-10 object-contain"
         />
       </span>
       <div className="flex-1 min-w-0">
-        <p className="font-medium truncate">{translatedName}</p>
+        <p className="font-bold truncate transition-colors group-hover:text-primary">{translatedName}</p>
         <p className="text-sm text-muted-foreground">{adsCount ?? 0} Ads</p>
       </div>
-      <ArrowRightIcon size={18} weight="bold" className="text-muted-foreground shrink-0 rtl:rotate-180" />
+      <ArrowRightIcon size={18} weight="bold" className="text-primary shrink-0 rtl:rotate-180" />
     </CustomLink>
   );
 };

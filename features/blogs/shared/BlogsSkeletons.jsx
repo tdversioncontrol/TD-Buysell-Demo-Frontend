@@ -12,7 +12,7 @@ export const BlogsListSkeleton = () => (
 );
 
 export const BlogCategorySkeleton = () => (
-  <div className="flex flex-col border rounded-lg">
+  <div className="flex flex-col border rounded-2xl">
     <div className="p-4">
       <Skeleton className="h-5 w-24" />
     </div>
@@ -29,7 +29,7 @@ export const BlogCategorySkeleton = () => (
 );
 
 export const TagsSkeleton = () => (
-  <div className="flex flex-col border rounded-lg">
+  <div className="flex flex-col border rounded-2xl">
     <div className="p-4">
       <Skeleton className="h-5 w-16" />
     </div>
@@ -43,7 +43,7 @@ export const TagsSkeleton = () => (
 );
 
 export const PopularPostsSkeleton = () => (
-  <div className="flex flex-col border rounded-xl">
+  <div className="flex flex-col border rounded-2xl">
     <div className="p-4 border-b">
       <Skeleton className="h-5 w-32" />
     </div>

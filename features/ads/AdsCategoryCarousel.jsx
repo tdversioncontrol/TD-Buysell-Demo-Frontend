@@ -114,7 +114,7 @@ const AdsCategoryCarousel = ({
     return (
         <>
             <div className="space-between">
-                <h1 className="text-2xl font-semibold break-all">{heading}</h1>
+                <h1 className="text-2xl font-bold tracking-tight wrap-anywhere">{heading}</h1>
                 {items.length > 0 && (
                     <div className="flex items-center justify-center gap-2 sm:gap-4">
                         <button

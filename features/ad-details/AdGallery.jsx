@@ -92,13 +92,13 @@ const AdGallery = ({ galleryImages, videoData, reelThumbnail, reelId, isOwner })
 
   return (
     <PhotoProvider>
-      <div className="bg-muted rounded-lg relative">
+      <div className="bg-muted rounded-3xl overflow-hidden relative">
         {selectedIndex === -1 ? (
           <ReactPlayer
             url={videoData.url}
             controls
             playing={false}
-            className="aspect-870/500 rounded-lg"
+            className="aspect-870/500 rounded-3xl"
             width="100%"
             height="100%"
             config={{
@@ -118,7 +118,7 @@ const AdGallery = ({ galleryImages, videoData, reelThumbnail, reelId, isOwner })
               alt="Product Detail"
               width={870}
               height={500}
-              className="h-full w-full object-center object-cover rounded-lg aspect-870/500 cursor-pointer"
+              className="h-full w-full object-center object-cover rounded-3xl aspect-870/500 cursor-pointer"
             />
           </PhotoView>
         )}
@@ -166,7 +166,7 @@ const AdGallery = ({ galleryImages, videoData, reelThumbnail, reelId, isOwner })
                   alt="Product Detail"
                   height={120}
                   width={120}
-                  className={`w-[100px] sm:w-[120px] aspect-square object-cover rounded-lg cursor-pointer ${selectedIndex === index ? "border-2 border-primary" : ""
+                  className={`w-[100px] sm:w-[120px] aspect-square object-cover rounded-2xl cursor-pointer ${selectedIndex === index ? "border-2 border-primary" : ""
                     }`}
                   onClick={() => handleImageClick(index)}
                 />
@@ -175,7 +175,7 @@ const AdGallery = ({ galleryImages, videoData, reelThumbnail, reelId, isOwner })
             {hasVideo &&
               <CarouselItem className="basis-auto md:pl-[20px]">
                 <div
-                  className={`relative w-[100px] sm:w-[120px] aspect-square rounded-lg cursor-pointer ${selectedIndex === -1 ? "border-2 border-primary" : ""
+                  className={`relative w-[100px] sm:w-[120px] aspect-square rounded-2xl cursor-pointer ${selectedIndex === -1 ? "border-2 border-primary" : ""
                     }`}
                   onClick={() => setSelectedIndex(-1)}
                 >
@@ -185,7 +185,7 @@ const AdGallery = ({ galleryImages, videoData, reelThumbnail, reelId, isOwner })
                       muted
                       playsInline
                       preload="metadata"
-                      className="w-full h-full object-cover rounded-lg"
+                      className="w-full h-full object-cover rounded-xl"
                     />
                   ) : videoData?.thumbnail ? (
                     <CustomImage
@@ -193,13 +193,13 @@ const AdGallery = ({ galleryImages, videoData, reelThumbnail, reelId, isOwner })
                       alt="Video Thumbnail"
                       height={120}
                       width={120}
-                      className="w-full h-full object-cover rounded-lg"
+                      className="w-full h-full object-cover rounded-xl"
                       key={videoData.thumbnail}
                     />
                   ) : (
-                    <div className="w-full h-full rounded-lg bg-muted" />
+                    <div className="w-full h-full rounded-xl bg-muted" />
                   )}
-                  <div className="absolute inset-0 bg-black/30 rounded-lg flex items-center justify-center">
+                  <div className="absolute inset-0 bg-black/30 rounded-xl flex items-center justify-center">
                     <PlayCircleIcon size={40} className="text-white" weight="fill" />
                   </div>
                 </div>

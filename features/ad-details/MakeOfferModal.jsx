@@ -153,9 +153,9 @@ const MakeOfferModal = ({ isOpen, onClose, onSuccess, itemId, itemOfferId, price
         <DialogDescription>{t("openToOffers")}</DialogDescription>
       </DialogHeader>
 
-      <div className="flex flex-col gap-2 bg-muted py-6 px-3 rounded-md justify-center items-center">
+      <div className="flex flex-col gap-2 bg-muted py-6 px-3 rounded-2xl justify-center items-center">
         <span>{t("originalPrice")}</span>
-        <span className="text-2xl font-medium text-center">
+        <span className="text-2xl font-bold tracking-tight text-center">
           {formattedPrice}
         </span>
       </div>

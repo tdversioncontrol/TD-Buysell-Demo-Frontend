@@ -36,7 +36,7 @@ const VideoPreviewCard = ({ videoData, onEdit, onDelete }) => {
     <div className="flex gap-2 shrink-0">
       {onEdit && (
         <button
-          className="bg-primary text-white text-sm px-3 py-1.5 rounded-md"
+          className="bg-primary text-white text-sm px-3 py-1.5 rounded-full"
           onClick={onEdit}
         >
           {t("edit")}
@@ -44,7 +44,7 @@ const VideoPreviewCard = ({ videoData, onEdit, onDelete }) => {
       )}
       {onDelete && (
         <button
-          className="bg-destructive text-white text-sm px-3 py-1.5 rounded-md"
+          className="bg-destructive text-white text-sm px-3 py-1.5 rounded-full"
           onClick={onDelete}
         >
           {t("delete")}

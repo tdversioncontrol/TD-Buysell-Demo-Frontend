@@ -18,7 +18,7 @@ export const ChatListCardSkeleton = ({ count = 1 }) =>
 
 export const AdListSkeleton = ({ count = 6 }) =>
   Array.from({ length: count }, (_, i) => (
-    <div key={i} className="p-2 sm:p-4 border rounded-xl flex items-center gap-4">
+    <div key={i} className="p-2 sm:p-4 border rounded-2xl flex items-center gap-4">
       <Skeleton className="w-11 h-11 rounded-full shrink-0" />
 
       <div className="flex-1 min-w-0">

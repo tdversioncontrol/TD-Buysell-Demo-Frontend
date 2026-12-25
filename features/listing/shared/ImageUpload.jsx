@@ -154,7 +154,7 @@ export const AdVideoSection = ({ defaultDetails, setTranslations, defaultLangId,
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="px-4 p-2 bg-muted rounded-md flex items-center justify-between gap-3">
+      <div className="px-4 p-2 bg-muted rounded-2xl flex items-center justify-between gap-3">
         <p className="font-semibold text-sm">{t("productVideo")}</p>
         <Select value={videoType} onValueChange={handleVideoTypeChange}>
           <SelectTrigger className="w-40">
@@ -193,7 +193,7 @@ export const AdVideoSection = ({ defaultDetails, setTranslations, defaultLangId,
                 <p className="font-medium text-sm truncate">{preview.label}</p>
                 {preview.subtitle && <p className="text-xs text-muted-foreground">{preview.subtitle}</p>}
               </div>
-              <button type="button" className="bg-destructive text-white text-sm px-3 py-1.5 rounded-md shrink-0" onClick={preview.onDelete}>
+              <button type="button" className="bg-destructive text-white text-sm px-3 py-1.5 rounded-full shrink-0" onClick={preview.onDelete}>
                 {t("delete")}
               </button>
             </div>
@@ -220,7 +220,7 @@ export const AdVideoSection = ({ defaultDetails, setTranslations, defaultLangId,
                 <p className="font-medium text-sm truncate">{preview.label}</p>
                 {preview.subtitle && <p className="text-xs text-muted-foreground">{preview.subtitle}</p>}
               </div>
-              <button type="button" className="bg-destructive text-white text-sm px-3 py-1.5 rounded-md shrink-0" onClick={preview.onDelete}>
+              <button type="button" className="bg-destructive text-white text-sm px-3 py-1.5 rounded-full shrink-0" onClick={preview.onDelete}>
                 {t("delete")}
               </button>
             </div>
@@ -417,13 +417,13 @@ const ImageUpload = ({ otherImages, setOtherImages, videoData, setVideoData, onN
 
       <div className="flex justify-end gap-3">
         <button
-          className="bg-black text-white px-4 py-2 rounded-md text-xl font-light"
+          className="bg-primary/10 text-primary px-6 py-2.5 rounded-full text-base font-semibold"
           onClick={handleGoBack}
         >
           {t("back")}
         </button>
         <button
-          className="bg-primary text-white px-4 py-2 rounded-md text-xl font-light"
+          className="bg-primary text-white px-6 py-2.5 rounded-full text-base font-semibold"
           onClick={onNext}
         >
           {t("next")}

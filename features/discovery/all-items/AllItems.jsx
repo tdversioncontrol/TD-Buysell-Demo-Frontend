@@ -111,7 +111,7 @@ const AllItems = ({
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 sm:gap-5 mt-6">
         {AllItem && AllItem.length > 0 ? (
           AllItem?.map((item) => (
-            <AdCard key={item?.id} item={item} handleLike={handleLikeAllData} variant="home" />
+            <AdCard key={item?.id} item={item} handleLike={handleLikeAllData} />
           ))
         ) : (
           <div className="col-span-full">

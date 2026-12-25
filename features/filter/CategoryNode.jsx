@@ -86,7 +86,7 @@ const CategoryNode = ({ category, slugPath, onCategorySelect }) => {
             isSelected && "border bg-muted"
           )}
         >
-          <span className="break-all">{category.translated_name}</span>
+          <span className="wrap-anywhere">{category.translated_name}</span>
           <span>({category.all_items_count})</span>
         </button>
       </div>

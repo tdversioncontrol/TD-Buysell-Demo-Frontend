@@ -8,7 +8,7 @@ import { useTranslation } from "@/lang/useTranslation";
 const BlogsHeading = ({ categoryName }) => {
   const { t } = useTranslation();
   return (
-    <h1 className="text-2xl font-medium">
+    <h1 className="text-2xl font-bold tracking-tight">
       {categoryName ? `${categoryName} ${t("blogs")}` : t("ourBlogs")}
     </h1>
   );

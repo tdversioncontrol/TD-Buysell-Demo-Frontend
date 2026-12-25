@@ -118,10 +118,10 @@ const ProfileSidebar = () => {
 
   return (
     <>
-      <div className="flex flex-col gap-4 py-6 px-4 h-full">
+      <div className="flex flex-col gap-1 p-3 h-full">
         {/* {refer_earn_enabled && <CustomLink
           href="/refer-and-earn"
-          className={`flex items-center gap-1 py-2 px-4 ${isActivePath("/refer-and-earn") ? "profileActiveTab" : ""
+          className={`flex items-center gap-3 py-2.5 px-4 rounded-xl font-medium transition-colors hover:bg-primary/10 hover:text-primary ${isActivePath("/refer-and-earn") ? "profileActiveTab" : ""
             }`}
         >
           <PiHandCoins size={24} />
@@ -131,25 +131,25 @@ const ProfileSidebar = () => {
           <CustomLink
             key={id}
             href={href}
-            className={cn("flex items-center gap-1 py-2 px-4", isActivePath(href) && "profileActiveTab")}
+            className={cn("flex items-center gap-3 py-2.5 px-4 rounded-xl font-medium transition-colors hover:bg-primary/10 hover:text-primary", isActivePath(href) && "profileActiveTab")}
           >
-            <Icon size={24} weight="bold" />
+            <Icon size={22} weight="bold" />
             <span>{label}</span>
           </CustomLink>
         ))}
 
         <button
           onClick={() => setIsLogout(true)}
-          className="flex items-center gap-1 py-2 px-4"
+          className="flex items-center gap-3 py-2.5 px-4 rounded-xl font-medium transition-colors hover:bg-primary/10 hover:text-primary"
         >
-          <SignOutIcon size={24} weight="bold" />
+          <SignOutIcon size={22} weight="bold" />
           <span>{t("signOut")}</span>
         </button>
         <button
           onClick={() => setIsDeleteAccount(true)}
-          className="flex items-center gap-1 py-2 px-4 text-destructive"
+          className="flex items-center gap-3 py-2.5 px-4 rounded-xl font-medium text-destructive transition-colors hover:bg-destructive/10"
         >
-          <TrashSimpleIcon size={24} weight="bold" />
+          <TrashSimpleIcon size={22} weight="bold" />
           <span>{t("deleteAccount")}</span>
         </button>
       </div>

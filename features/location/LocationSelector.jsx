@@ -456,7 +456,7 @@ const LocationSelector = ({ OnHide, selectedCity, setSelectedCity, setIsMapLocat
   return (
     <>
       <DialogHeader>
-        <DialogTitle className="flex items-center gap-2 text-xl ltr:text-left rtl:text-right">
+        <DialogTitle className="flex items-center gap-2 text-xl ltr:text-left rtl:text-right font-bold tracking-tight">
           {currentView !== "countries" && (
             <button onClick={handleBack}>
               <ArrowLeftIcon size={20} weight="bold" className="rtl:scale-x-[-1]" />

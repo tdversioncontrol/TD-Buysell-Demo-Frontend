@@ -212,7 +212,7 @@ const LoginWithMobileForm = ({
       <Button
         type="submit"
         disabled={showLoader || forgotPasswordLoading || isLoadingWithGoogle}
-        className="text-xl text-white font-light px-4 py-2"
+        className="text-base text-white font-semibold px-6 py-2.5"
         size="big"
       >
         {showLoader ? <CircleNotchIcon className="size-6! animate-spin" weight="bold" /> : t("login")}

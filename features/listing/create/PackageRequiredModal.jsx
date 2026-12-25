@@ -32,7 +32,7 @@ const PackageRequiredModal = ({ open, onClose, categoryId, customMessage = null 
                         <div className="size-20 rounded-full bg-muted flex items-center justify-center">
                             <WarningCircleIcon className="size-14 text-primary" />
                         </div>
-                        <h3 className="font-semibold text-lg">{t("noPackage")}</h3>
+                        <h3 className="font-bold text-lg">{t("noPackage")}</h3>
                         <p className="text-sm text-muted-foreground leading-relaxed">
                             {customMessage || t("subscribeBeforeAdListing")}
                         </p>

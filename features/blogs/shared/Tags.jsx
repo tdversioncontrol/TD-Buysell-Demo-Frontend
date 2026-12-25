@@ -20,7 +20,7 @@ const Tags = ({ tag, blogTags = [], categorySlug }) => {
   };
 
   return (
-    <div className="flex flex-col border rounded-lg ">
+    <div className="flex flex-col border rounded-2xl ">
       <div className="p-4">
         <p className="font-bold">{t("tags")}</p>
       </div>
@@ -28,7 +28,7 @@ const Tags = ({ tag, blogTags = [], categorySlug }) => {
       <div className="p-4 flex flex-wrap gap-2">
         <button
           className={cn(
-            "border px-4 text-sm py-2 rounded-md hover:bg-primary/10 transition-colors",
+            "border px-4 text-sm py-2 rounded-full hover:bg-primary/10 transition-colors",
             isAllTagActive && "bg-primary/10 text-primary font-semibold"
           )}
           onClick={handleAllTags}
@@ -40,7 +40,7 @@ const Tags = ({ tag, blogTags = [], categorySlug }) => {
           <button
             key={tagItem.value}
             className={cn(
-              "border px-4 text-sm py-2 rounded-md break-all hover:bg-primary/10 transition-colors",
+              "border px-4 text-sm py-2 rounded-full break-all hover:bg-primary/10 transition-colors",
               tag === String(tagItem.value) && "bg-primary/10 text-primary font-semibold"
             )}
             onClick={() => handleTagClick(tagItem.value)}

@@ -77,7 +77,7 @@ const ListingLocation = ({
     <>
       <div className="flex flex-col gap-8">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-          <h5 className="hidden sm:block text-xl font-medium">{heading}</h5>
+          <h5 className="hidden sm:block text-xl font-bold">{heading}</h5>
           <div className="flex items-center gap-2 border rounded-md w-full md:w-96 min-h-[42px]">
             <LandingAdEditSearchAutocomplete
               saveOnSuggestionClick={false}
@@ -87,7 +87,7 @@ const ListingLocation = ({
               <button
                 onClick={getCurrentLocation}
                 disabled={IsGettingCurrentLocation}
-                className="bg-primary p-2 text-white gap-2 flex items-center rounded-md h-10"
+                className="bg-primary p-2 text-white gap-2 flex items-center rounded-full h-10"
               >
                 <span>
                   {IsGettingCurrentLocation ? (
@@ -109,7 +109,7 @@ const ListingLocation = ({
             location={location}
             getLocationWithMap={getLocationWithMap}
           />
-          <div className="flex items-center gap-3 bg-muted rounded-lg p-4  ">
+          <div className="flex items-center gap-3 bg-muted rounded-2xl p-4  ">
             <div className="p-5 rounded-md bg-white">
               <MapPinAreaIcon className="text-primary" size={32} weight="bold" />
             </div>
@@ -138,7 +138,7 @@ const ListingLocation = ({
                 {t("whatLocAdYouSelling")}
               </p>
               <button
-                className="p-2 flex items-center gap-2 border rounded-md font-medium"
+                className="p-2 flex items-center gap-2 border rounded-full font-medium"
                 onClick={() => setShowManualAddress(true)}
               >
                 <MapPinIcon size={20} />
@@ -149,13 +149,13 @@ const ListingLocation = ({
         )}
         <div className="flex justify-end gap-3">
           <button
-            className="bg-black text-white px-4 py-2 rounded-md text-xl font-light"
+            className="bg-primary/10 text-primary px-6 py-2.5 rounded-full text-base font-semibold"
             onClick={handleGoBack}
           >
             {t("back")}
           </button>
           <button
-            className="bg-primary text-white px-4 py-2 rounded-md text-xl font-light disabled:bg-muted-foreground"
+            className="bg-primary text-white px-6 py-2.5 rounded-full text-base font-semibold disabled:bg-muted-foreground"
             disabled={isAdPlaced}
             onClick={onSubmit}
           >

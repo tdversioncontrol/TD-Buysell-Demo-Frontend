@@ -15,7 +15,7 @@ const AdDescription = ({ productDetails }) => {
 
   return (
     <div className="flex flex-col gap-4">
-      <span className="text-2xl font-medium">{t("description")}</span>
+      <span className="text-2xl font-bold tracking-tight">{t("description")}</span>
       <div className="relative">
         <div
           className={`${isOverflowing && !showFullDescription ? "max-h-36" : "max-h-full"

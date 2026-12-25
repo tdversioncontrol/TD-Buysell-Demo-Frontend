@@ -171,7 +171,7 @@ const MyAds = () => {
 
   return (
     <>
-      <div className="hidden md:flex flex-col gap-2 md:flex-row md:items-center md:justify-between py-2 px-4 bg-muted rounded-lg">
+      <div className="hidden md:flex flex-col gap-2 md:flex-row md:items-center md:justify-between py-2 px-4 bg-muted rounded-2xl">
         <h1 className="font-semibold">
           {t("totalAds")} {totalAdsCount}
         </h1>
@@ -300,7 +300,7 @@ const MyAds = () => {
           <div className="flex items-center justify-end gap-3">
             <Button
               onClick={handleCancelSelection}
-              className="bg-black text-white"
+              className="bg-primary/10 text-primary"
             >
               {t("cancel")}
             </Button>

@@ -10,17 +10,17 @@ const SellerTabs = ({ listings, reviews }) => {
 
   return (
     <>
-      <div className="p-4 flex items-center gap-4 bg-muted border rounded-md w-full">
+      <div className="p-4 flex items-center gap-4 bg-muted border rounded-2xl w-full">
         <button
           onClick={() => setSteps(1)}
-          className={`py-2 px-4 rounded-md ${steps === 1 ? "bg-primary text-white" : ""
+          className={`py-2 px-5 rounded-full font-semibold transition-colors ${steps === 1 ? "bg-primary text-white" : ""
             }`}
         >
           {t("liveAds")}
         </button>
         <button
           onClick={() => setSteps(2)}
-          className={`py-2 px-4 rounded-md ${steps === 2 ? "bg-primary text-white" : ""
+          className={`py-2 px-5 rounded-full font-semibold transition-colors ${steps === 2 ? "bg-primary text-white" : ""
             }`}
         >
           {t("reviews")}

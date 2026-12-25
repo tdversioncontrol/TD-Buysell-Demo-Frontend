@@ -10,7 +10,7 @@ const NoChatListFound = () => {
         height={200}
         className="w-[200px] h-auto aspect-square"
       />
-      <h3 className="font-medium text-2xl text-primary text-center">
+      <h3 className="font-bold tracking-tight text-2xl text-primary text-center">
         {t("noConversationsFound")}
       </h3>
       <span className="text-sm text-center">{t("noChatsAvailable")}</span>

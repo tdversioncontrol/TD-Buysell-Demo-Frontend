@@ -13,9 +13,9 @@ const FaqsPage = ({ faqs = [] }) => {
       <BreadCrumb items={[{ name: t("faqs") }]} />
       {faqs?.length > 0 ? (
         <div className="container">
-          <div className="flex flex-col gap-6 mt-8">
-            <h1 className="text-2xl font-semibold">{t("faqs")}</h1>
-            <div className="flex flex-col gap-4 md:gap-8">
+          <div className="max-w-4xl mx-auto flex flex-col gap-6 mt-8 sm:mt-12">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight sm:text-center">{t("faqs")}</h1>
+            <div className="flex flex-col gap-3">
               {faqs?.map((faq) => {
                 return <FaqCard faq={faq} key={faq?.id} />;
               })}

@@ -200,7 +200,7 @@ const PaymentModal = ({ showPaymentModal, setShowPaymentModal, selectedPackage, 
                                 <SelectedPlan selectedPackage={selectedPackage} />
                             </div>
                             <div className="col-span-12 md:col-span-5">
-                                <h4 className="text-xl font-medium">{t("paymentSummary")}</h4>
+                                <h4 className="text-xl font-bold">{t("paymentSummary")}</h4>
                                 {refer_earn_enabled && (
                                     <LoyaltyPoints
                                         referPoints={referPoints}
@@ -229,7 +229,7 @@ const PaymentModal = ({ showPaymentModal, setShowPaymentModal, selectedPackage, 
                             <button onClick={PaymentModalClose} className="text-sm px-3 py-2 rounded font-normal">
                                 {t("cancel")}
                             </button>
-                            <button onClick={() => handlePayment(effectiveSelectedMethod)} disabled={isPaying} className="text-sm px-3 py-2 rounded bg-primary text-white font-normal">
+                            <button onClick={() => handlePayment(effectiveSelectedMethod)} disabled={isPaying} className="text-sm px-3 py-2 rounded-full bg-primary text-white font-normal">
                                 {isPaying ? t("loading") : t("confirmAndPay")}
                             </button>
                         </div>

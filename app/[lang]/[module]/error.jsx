@@ -18,7 +18,7 @@ export default function Error({ error }) {
   return (
     <div className="flex flex-col gap-4 items-center justify-center h-screen">
       <SomethingWentWrongIllustration width={200} height={200} />
-      <h3 className="text-2xl font-semibold text-primary text-center">
+      <h3 className="text-2xl font-bold tracking-tight text-primary text-center">
         {t("somthingWentWrong")}
       </h3>
       <div className="flex flex-col gap-2">

@@ -31,7 +31,7 @@ const SimilarAds = ({ initialItems = [], aboveBanners, belowBanners }) => {
   return (
     <div className="flex flex-col gap-5 mt-8">
       <SectionBanners banners={aboveBanners} className="mb-3" />
-      <h2 className="text-2xl font-medium">{t("relatedAds")}</h2>
+      <h2 className="text-2xl font-bold tracking-tight">{t("relatedAds")}</h2>
       <Carousel
         key={isRTL ? "rtl" : "ltr"}
         opts={{

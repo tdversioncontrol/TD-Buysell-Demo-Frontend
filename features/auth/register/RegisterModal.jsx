@@ -67,7 +67,7 @@ const RegisterModal = ({
           className="px-[40px] sm:py-[50px] sm:px-[90px]"
         >
           <DialogHeader>
-            <DialogTitle className="text-3xl sm:text-4xl font-light">
+            <DialogTitle className="text-3xl sm:text-4xl font-bold tracking-tight">
               {descriptionState.type === "otp" ? (
                 t("verifyOtp")
               ) : (

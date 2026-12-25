@@ -8,10 +8,10 @@ import { CheckCircleIcon, LightbulbIcon, LinkIcon } from "@phosphor-icons/react"
 const AdFeature = ({ filteredFields }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col gap-2 bg-muted rounded-lg">
-      <div className="flex flex-col gap-2 p-4">
+    <div className="flex flex-col gap-2 bg-muted rounded-2xl">
+      <div className="flex flex-col gap-2 p-4 sm:p-6">
         <div>
-          <Badge className="bg-primary rounded-sm gap-1 text-base  text-white py-2 px-4">
+          <Badge className="bg-primary rounded-full gap-1 text-base  text-white py-2 px-5">
             <LightbulbIcon size={16} weight="bold" />
             {t("highlights")}
           </Badge>
@@ -67,7 +67,7 @@ const AdFeature = ({ filteredFields }) => {
                       </CustomLink>
                     )
                   ) : (
-                    <p className="text-base text-muted-foreground w-full break-all">
+                    <p className="text-base text-muted-foreground w-full wrap-anywhere">
                       {Array.isArray(feature?.translated_value)
                         ? feature?.translated_value.join(", ")
                         : feature?.translated_value}

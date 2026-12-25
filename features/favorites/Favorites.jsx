@@ -110,7 +110,7 @@ const Favorites = () => {
 
   return (
     <div>
-      <div className="flex w-full items-center gap-1 rounded-md bg-muted p-4 text-muted-foreground">
+      <div className="flex w-full items-center gap-1 rounded-2xl bg-muted p-4 text-muted-foreground">
         <button
           type="button"
           onClick={() => setActiveTab("regular")}

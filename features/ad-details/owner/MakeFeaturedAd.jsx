@@ -84,7 +84,7 @@ const MakeFeaturedAd = ({
 
   return (
     <>
-      <div className="border rounded-md p-4 flex flex-col md:flex-row items-center gap-3 justify-between">
+      <div className="border rounded-2xl p-4 flex flex-col md:flex-row items-center gap-3 justify-between">
         <div className="flex flex-col md:flex-row items-center gap-4">
           <div className="bg-muted py-4 px-5 rounded-md">
             <div className="w-15.5 h-18.75 relative">

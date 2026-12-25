@@ -165,7 +165,7 @@ const EditComponentOne = ({
           <div className="flex justify-end">
             <button
               type="button"
-              className="text-primary flex items-center gap-1 py-1 px-2 border rounded disabled:opacity-50 disabled:cursor-not-allowed"
+              className="text-primary flex items-center gap-1 py-1 px-2 border rounded-full disabled:opacity-50 disabled:cursor-not-allowed"
               onClick={generateDescription}
               disabled={isGenerating}
             >
@@ -275,7 +275,7 @@ const EditComponentOne = ({
 
       <div className="flex justify-end">
         <button
-          className="bg-primary text-white  px-4 py-2 rounded-md text-xl"
+          className="bg-primary text-white  px-6 py-2.5 rounded-full text-base"
           onClick={handleDetailsSubmit}
         >
           {t("next")}

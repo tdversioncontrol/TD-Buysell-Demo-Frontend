@@ -111,7 +111,7 @@ const AdCard = ({ chat }) => {
     <CustomLink
       href={`/chat?activeTab=selling&chat_ad_id=${chat.id}`}
       scroll={false}
-      className="p-2 sm:p-4 border rounded-xl flex items-center gap-4"
+      className="p-2 sm:p-4 border rounded-2xl flex items-center gap-4 transition hover:border-primary/40 hover:shadow-md hover:shadow-primary/10"
     >
       <CustomImage
         src={chat.image}

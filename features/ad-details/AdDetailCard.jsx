@@ -57,11 +57,11 @@ const AdDetailCard = ({ productDetails, setProductDetails }) => {
   };
 
   return (
-    <div className="flex flex-col gap-4 border p-4 rounded-lg">
-      <div className="flex justify-between max-w-full">
+    <div className="flex flex-col gap-4 border p-4 sm:p-5 rounded-2xl">
+      <div className="flex justify-between gap-3 max-w-full">
         <div className="flex flex-col gap-2">
           <h1
-            className="text-xl sm:text-2xl font-medium break-all line-clamp-2"
+            className="text-xl sm:text-2xl font-bold wrap-anywhere line-clamp-2"
             title={translation?.name || productDetails?.name}
           >
             {translation?.name || productDetails?.name}
@@ -69,7 +69,7 @@ const AdDetailCard = ({ productDetails, setProductDetails }) => {
           <div className="flex flex-wrap items-center gap-2">
             {price && (
               <h2
-                className="text-2xl sm:text-3xl text-primary font-bold break-all text-balance line-clamp-2"
+                className="text-2xl sm:text-3xl text-primary font-bold wrap-anywhere text-balance line-clamp-2"
                 title={price}
               >
                 {price}
@@ -83,7 +83,7 @@ const AdDetailCard = ({ productDetails, setProductDetails }) => {
         {/* Tablet & Desktop only: like + share buttons (vertical, beside title/price) */}
         <div className="hidden sm:flex flex-col gap-4">
           <button
-            className="rounded-full size-8 sm:size-10 flex items-center justify-center border"
+            className="rounded-full size-8 sm:size-10 flex items-center justify-center border transition-colors hover:bg-primary/10 hover:text-primary"
             onClick={handleLikeItem}
           >
             <HeartIcon
@@ -96,7 +96,7 @@ const AdDetailCard = ({ productDetails, setProductDetails }) => {
             title={FbTitle}
             headline={headline}
             companyName={CompanyName}
-            className="rounded-full size-8 sm:size-10 flex items-center justify-center border bg-white"
+            className="rounded-full size-8 sm:size-10 flex items-center justify-center border transition-colors hover:bg-primary/10 hover:text-primary bg-white"
           />
         </div>
       </div>
@@ -109,7 +109,7 @@ const AdDetailCard = ({ productDetails, setProductDetails }) => {
         {/* Mobile only: like + share buttons (horizontal, beside date) */}
         <div className="flex gap-2 sm:hidden">
           <button
-            className="rounded-full size-8 sm:size-10 flex items-center justify-center border"
+            className="rounded-full size-8 sm:size-10 flex items-center justify-center border transition-colors hover:bg-primary/10 hover:text-primary"
             onClick={handleLikeItem}
           >
             <HeartIcon
@@ -122,7 +122,7 @@ const AdDetailCard = ({ productDetails, setProductDetails }) => {
             title={FbTitle}
             headline={headline}
             companyName={CompanyName}
-            className="rounded-full size-8 sm:size-10 flex items-center justify-center border bg-white"
+            className="rounded-full size-8 sm:size-10 flex items-center justify-center border transition-colors hover:bg-primary/10 hover:text-primary bg-white"
           />
         </div>
       </div>

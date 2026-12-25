@@ -6,7 +6,7 @@ const NoChatFound = () => {
   return (
     <div className="flex flex-col gap-3 text-center items-center justify-center">
       <NoConversationIllustration width={296} height={237} />
-      <h5 className="text-primary text-2xl font-medium">{t("noConversationSelectedYet")}</h5>
+      <h5 className="text-primary text-2xl font-bold tracking-tight">{t("noConversationSelectedYet")}</h5>
       <p className="text-muted-foreground max-w-80">{t("pickAConversation")}</p>
     </div>
   );

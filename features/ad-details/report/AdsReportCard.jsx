@@ -19,7 +19,7 @@ const AdsReportCard = ({ productDetails, setProductDetails }) => {
   };
 
   return (
-    <div className="flex flex-col border rounded-lg ">
+    <div className="flex flex-col border rounded-2xl ">
       <div className="flex items-center gap-2 p-4">
         <div className="bg-[#DC354514] rounded-full p-2">
           <WarningOctagonIcon size={22} className="text-[#DC3545]" />

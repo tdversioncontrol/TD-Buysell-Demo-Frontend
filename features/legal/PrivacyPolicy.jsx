@@ -11,7 +11,7 @@ const PrivacyPolicy = ({ content }) => {
     <>
       <BreadCrumb items={[{ name: t("privacyPolicy") }]} />
       <div className="container">
-        <div className="max-w-full prose lg:prose-lg py-7">
+        <div className="max-w-4xl mx-auto prose lg:prose-lg prose-headings:tracking-tight prose-a:text-primary py-8 sm:py-12">
           {parse(content || "")}
         </div>
       </div>

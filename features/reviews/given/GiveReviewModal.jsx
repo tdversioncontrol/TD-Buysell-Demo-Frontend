@@ -83,7 +83,7 @@ const GiveReviewModal = ({ isOpen, setIsOpen, item, onReviewed }) => {
         className="px-6 py-6 sm:max-w-[500px]"
       >
         <DialogHeader>
-          <DialogTitle className="text-xl font-medium">
+          <DialogTitle className="text-xl font-bold">
             {t("rateSeller")}
           </DialogTitle>
           <DialogDescription className="text-sm text-gray-600 mt-2">

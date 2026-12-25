@@ -66,7 +66,7 @@ const ReportReviewModal = ({ isOpen, setIsOpen, reviewId, setMyReviews }) => {
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
             <DialogContent onInteractOutside={(e) => e.preventDefault()} className="px-6 py-6 sm:max-w-[500px]">
                 <DialogHeader>
-                    <DialogTitle className="text-xl font-medium">
+                    <DialogTitle className="text-xl font-bold">
                         {t('reportReview')}
                     </DialogTitle>
                     <DialogDescription className="text-sm text-gray-600 mt-2">

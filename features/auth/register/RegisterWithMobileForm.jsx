@@ -332,7 +332,7 @@ const RegisterWithMobileForm = ({
       <Button
         type="submit"
         disabled={showLoader || !consentChecked}
-        className="text-xl text-white font-light px-4 py-2"
+        className="text-base text-white font-semibold px-6 py-2.5"
         size="big"
       >
         {showLoader ? (

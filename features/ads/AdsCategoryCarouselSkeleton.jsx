@@ -19,7 +19,7 @@ const AdsCategoryCarouselSkeleton = () => {
               className="basis-1/3 sm:basis-1/4 md:basis-1/5 lg:basis-1/4 xl:basis-[16.66%] 2xl:basis-[12.5%] md:pl-7.5"
             >
               <div className="flex flex-col gap-4">
-                <Skeleton className="w-full aspect-square rounded-full" />
+                <Skeleton className="w-full aspect-square rounded-2xl" />
                 <Skeleton className="w-full h-4" />
               </div>
             </CarouselItem>

@@ -24,7 +24,7 @@ const AdEditedByAdmin = ({ admin_edit_reason }) => {
   }, [isExpanded]);
 
   return (
-    <div className="flex items-start gap-3 border border-[#ffb3b3] bg-[#fff6f6] rounded-lg px-4 py-5 text-destructive">
+    <div className="flex items-start gap-3 border border-[#ffb3b3] bg-[#fff6f6] rounded-2xl px-4 py-5 text-destructive">
       <PencilSimpleLineIcon size={48} className='text-destructive shrink-0' />
       <div className="flex flex-col gap-1">
         <span className="font-medium text-[#d32f2f]">

@@ -43,7 +43,7 @@ const PopularCategoriesCarousel = ({ cateData, cityData, kmRange }) => {
                 key={item?.id}
                 className="basis-1/3 sm:basis-1/4 md:basis-1/5 lg:basis-1/6 xl:basis-1/7 2xl:basis-1/8 pl-3 md:pl-4"
               >
-                <PopularCategoryCard item={item} cityData={cityData} kmRange={kmRange} variant="home" />
+                <PopularCategoryCard item={item} cityData={cityData} kmRange={kmRange} />
               </CarouselItem>
             ))}
           </CarouselContent>

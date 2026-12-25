@@ -115,7 +115,7 @@ const MyAdsCard = ({
             </p>
           ) : (
             <p
-              className="font-semibold text-lg text-balance break-all line-clamp-2"
+              className="font-semibold text-lg text-balance wrap-anywhere line-clamp-2"
               title={price}
             >
               {price}

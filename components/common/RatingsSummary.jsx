@@ -13,7 +13,7 @@ const RatingsSummary = ({ averageRating, ratings_count }) => {
         : 0;
 
     return (
-        <div className="grid grid-cols-1 md:grid-cols-12 p-4 rounded-xl border">
+        <div className="grid grid-cols-1 md:grid-cols-12 p-4 rounded-2xl border">
             {/* Average Rating Section */}
             <div className="col-span-4 border-b md:border-b-0 md:ltr:border-r md:rtl:border-l pb-4 md:pb-0 md:ltr:pr-4 md:rtl:pl-4">
                 <h1 className="font-bold text-6xl text-center">{averageRating}</h1>

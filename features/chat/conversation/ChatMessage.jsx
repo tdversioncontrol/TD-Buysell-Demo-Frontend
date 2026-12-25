@@ -62,8 +62,8 @@ const linkifyText = (text) => {
 
 const MessageBody = ({ message, isCurrentUser }) => {
   const bubble = isCurrentUser
-    ? "text-foreground bg-primary/10 p-2 rounded-md w-fit"
-    : "text-foreground bg-muted p-2 rounded-md w-fit";
+    ? "text-foreground bg-primary/10 px-4 py-2.5 rounded-2xl w-fit"
+    : "text-foreground bg-muted px-4 py-2.5 rounded-2xl w-fit";
 
   switch (message.message_type) {
     case "audio":
@@ -104,7 +104,7 @@ const MessageBody = ({ message, isCurrentUser }) => {
 // Fixed box: row height known before the image decodes, so the list doesn't shift.
 const MessageImage = ({ src }) => (
   <PhotoView src={src}>
-    <div className="relative w-45 h-45 sm:w-62.5 sm:h-62.5 rounded-md overflow-hidden bg-muted cursor-pointer">
+    <div className="relative w-45 h-45 sm:w-62.5 sm:h-62.5 rounded-2xl overflow-hidden bg-muted cursor-pointer">
       <CustomImage src={src} alt="Chat Image" fill sizes="(max-width: 640px) 180px, 250px" className="object-cover" />
     </div>
   </PhotoView>

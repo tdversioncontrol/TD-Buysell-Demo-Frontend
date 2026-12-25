@@ -38,7 +38,7 @@ const AdEditSuccessModal = ({
           </div>
           <CustomLink
             href={`/my-listing/${createdAdSlug}`}
-            className="py-3 px-6 bg-primary text-white rounded-md"
+            className="py-3 px-6 bg-primary text-white rounded-full"
           >
             {t("viewAd")}
           </CustomLink>

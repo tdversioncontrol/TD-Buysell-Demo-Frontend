@@ -31,8 +31,8 @@ const Filter = ({ customFields }) => {
     );
 
   return (
-    <div className="w-full border rounded-lg overflow-hidden">
-      <div className="px-4 py-2 font-semibold border-b text-xl">
+    <div className="w-full border rounded-2xl overflow-hidden">
+      <div className="px-4 py-3 font-bold border-b text-lg bg-primary/5">
         {t("filters")}
       </div>
       <div className=" flex flex-col ">

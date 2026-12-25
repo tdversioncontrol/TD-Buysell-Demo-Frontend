@@ -92,7 +92,7 @@ const JobApplications = () => {
             {jobApplication?.data?.map((application) => (
               <div
                 key={application.id}
-                className="border rounded-xl px-4 py-2 flex flex-col gap-3 bg-white"
+                className="border rounded-2xl px-4 py-2 flex flex-col gap-3 bg-white"
               >
                 <div className="flex justify-between items-start">
                   <div className="flex flex-col gap-1">
@@ -114,13 +114,13 @@ const JobApplications = () => {
                     <Link
                       href={application.resume}
                       target="_blank"
-                      className="bg-primary text-white px-2 py-1 rounded text-sm"
+                      className="bg-primary text-white px-3 py-1 rounded-full text-sm"
                       rel="noopener noreferrer"
                     >
                       {t("viewResume")}
                     </Link>
                   ) : (
-                    <button className="bg-muted text-muted-foreground px-2 py-1 rounded text-sm cursor-default">
+                    <button className="bg-muted text-muted-foreground px-3 py-1 rounded-full text-sm cursor-default">
                       {t("resumeNotAvailable")}
                     </button>
                   )}
@@ -130,7 +130,7 @@ const JobApplications = () => {
           </div>
 
           {/* Desktop table */}
-          <div className="hidden md:block overflow-hidden border rounded-md">
+          <div className="hidden md:block overflow-hidden border rounded-2xl">
             <Table>
               <TableHeader className="bg-muted">
                 <TableRow className="text-xs sm:text-sm">

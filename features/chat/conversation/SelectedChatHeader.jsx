@@ -218,7 +218,7 @@ const SelectedChatHeader = ({ isSelling, handleBack, chatId }) => {
               </div>
               <button
                 onClick={() => setIsOfferModalOpen(true)}
-                className="px-2 py-1 bg-primary rounded text-white"
+                className="px-4 py-1.5 bg-primary rounded-full text-sm font-semibold text-white"
               >
                 {t('edit')}
               </button>
@@ -231,7 +231,7 @@ const SelectedChatHeader = ({ isSelling, handleBack, chatId }) => {
               </div>
               <button
                 onClick={() => setIsOfferModalOpen(true)}
-                className="px-2 py-1 bg-primary rounded text-white"
+                className="px-4 py-1.5 bg-primary rounded-full text-sm font-semibold text-white"
               >
                 {t('makeOffer')}
               </button>

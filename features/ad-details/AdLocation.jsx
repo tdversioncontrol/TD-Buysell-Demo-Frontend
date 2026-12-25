@@ -16,7 +16,7 @@ const AdLocation = ({ productDetails }) => {
   };
 
   return (
-    <div className="flex flex-col border rounded-lg ">
+    <div className="flex flex-col border rounded-2xl ">
       <div className="p-4">
         <p className="font-bold">{t("postedIn")}</p>
       </div>
@@ -36,7 +36,7 @@ const AdLocation = ({ productDetails }) => {
         </div>
         <div>
           <button
-            className="border px-4 py-2 rounded-md w-full flex items-center gap-2 text-base  justify-center"
+            className="border px-4 py-2 rounded-full w-full flex items-center gap-2 text-base  justify-center"
             onClick={handleShowMapClick}
           >
             {t("showOnMap")}
