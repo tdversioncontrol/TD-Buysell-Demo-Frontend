@@ -93,8 +93,8 @@ const BlogArticle = ({ blog }) => {
   return (
     <div className="col-span-1 md:col-span-8 flex flex-col gap-8">
       <div className="flex flex-col gap-2">
-        <span className="bg-muted w-fit py-1 px-3 rounded text-sm text-primary">{blogData?.category?.translated_name}</span>
-        <h1 className="text-3xl font-medium">
+        <span className="bg-primary/10 w-fit py-1 px-3 rounded-full font-semibold text-sm text-primary">{blogData?.category?.translated_name}</span>
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-balance">
           {blogData?.translated_title || blogData?.title}
         </h1>
       </div>
@@ -143,7 +143,7 @@ const BlogArticle = ({ blog }) => {
         alt={blogData?.title || "Blog Image"}
         height={838}
         width={500}
-        className="w-full h-auto aspect-838/500 rounded-lg"
+        className="w-full h-auto aspect-838/500 rounded-3xl"
       />
       <div className="max-w-full prose lg:prose-lg">
         {parse(

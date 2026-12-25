@@ -58,7 +58,7 @@ const LoyaltyPointsIdle = ({ referPoints, isLoadingReferPointsBalance, onApply, 
                     </p>
                 </div>
             </div>
-            <button onClick={onApply} disabled={isLoadingReferPointsBalance} className="bg-primary text-white px-3 py-2 rounded text-sm">
+            <button onClick={onApply} disabled={isLoadingReferPointsBalance} className="bg-primary text-white px-3 py-2 rounded-full text-sm">
                 {t("apply")}
             </button>
         </div>

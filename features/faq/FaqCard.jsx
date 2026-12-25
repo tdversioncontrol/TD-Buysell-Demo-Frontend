@@ -10,18 +10,17 @@ const FaqCard = ({ faq }) => {
     <Accordion
       type="single"
       collapsible
-      className="border rounded-md overflow-hidden"
+      className="rounded-2xl border border-primary/10 bg-white overflow-hidden transition-colors hover:border-primary/40"
     >
       <AccordionItem value={faq?.id} className="border-none group">
         <AccordionTrigger
-          className="text-start font-bold text-base px-4 hover:no-underline bg-transparent 
-                    group-data-[state=open]:bg-muted group-data-[state=open]:text-primary
-                    group-data-[state=open]:border-b"
+          className="gap-4 px-5 text-start text-base font-semibold hover:no-underline hover:text-primary
+                    group-data-[state=open]:text-primary"
         >
           {faq?.translated_question || faq?.question}
         </AccordionTrigger>
-        <AccordionContent className="bg-muted p-4">
-          <p className="text-base">{faq?.translated_answer || faq?.answer}</p>
+        <AccordionContent className="px-5 pb-5">
+          <p className="text-base leading-relaxed text-muted-foreground">{faq?.translated_answer || faq?.answer}</p>
         </AccordionContent>
       </AccordionItem>
     </Accordion>

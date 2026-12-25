@@ -8,7 +8,7 @@ const RelatedArticles = ({ blogs = [] }) => {
 
   return (
     <div className="flex gap-8 flex-col">
-      <h2 className="text-2xl font-medium">{t("relatedArticle")}</h2>
+      <h2 className="text-2xl font-bold tracking-tight">{t("relatedArticle")}</h2>
       <div className="grid md:grid-cols-12 grid-cols-1 gap-4">
         {blogs.map((blog, index) => (
           <div className="md:col-span-4 col-span-12" key={index}>

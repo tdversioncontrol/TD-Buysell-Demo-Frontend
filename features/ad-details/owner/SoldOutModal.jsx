@@ -156,7 +156,7 @@ const SoldOutModal = ({
                   <div>
                     <NoDataIllustration width={200} height={200} />
                   </div>
-                  <h3 className="text-xl font-medium">
+                  <h3 className="text-xl font-bold">
                     {isJobAd ? t("noApplicantsFound") : t("noBuyersFound")}
                   </h3>
                 </div>
@@ -179,7 +179,7 @@ const SoldOutModal = ({
             </label>
           </div>
           <button
-            className="border rounded-md px-4 py-2 text-lg disabled:bg-gray-500 disabled:text-white hover:bg-primary disabled:border-none hover:text-white"
+            className="border rounded-full px-4 py-2 text-lg disabled:bg-gray-500 disabled:text-white hover:bg-primary disabled:border-none hover:text-white"
             disabled={
               (!selectedRadioValue && !isNoneOfAboveChecked) || isLoading
             }

@@ -22,7 +22,7 @@ const BuyPackageCard = ({ pckg, handlePurchasePackage }) => {
                     }`}
             >
                 <div
-                    className={`h-full backface-hidden rounded-lg relative p-4 sm:p-8 shadow-xs border bg-white flex flex-col ${isFlipped ? "pointer-events-none" : ""}`}
+                    className={`h-full backface-hidden rounded-3xl relative p-4 sm:p-8 shadow-xs border bg-white flex flex-col ${isFlipped ? "pointer-events-none" : ""}`}
                 >
                     {/* Sale Badge */}
                     {pckg?.discount_in_percentage > 0 && (
@@ -40,10 +40,10 @@ const BuyPackageCard = ({ pckg, handlePurchasePackage }) => {
                             width={80}
                             src={pckg.icon}
                             alt="Bronze medal"
-                            className="aspect-square rounded-lg"
+                            className="aspect-square rounded-2xl"
                         />
                         <div className="flex flex-col gap-2 overflow-hidden">
-                            <h2 className="text-xl font-medium mb-1 line-clamp-2 overflow-hidden">
+                            <h2 className="text-xl font-bold mb-1 line-clamp-2 overflow-hidden">
                                 {pckg?.translated_name || pckg?.name}
                             </h2>
                             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -62,7 +62,7 @@ const BuyPackageCard = ({ pckg, handlePurchasePackage }) => {
                             </div>
                             {
                                 pckg.is_reel_allowed == 1 &&
-                                <div className="bg-muted py-1 px-2 rounded-md text-xs w-fit flex items-center gap-1">
+                                <div className="bg-muted py-1 px-3 rounded-full text-xs w-fit flex items-center gap-1">
                                     <PlayCircleIcon size={16} />
                                     <span>
                                         {t('videoAdsSupported')}
@@ -81,7 +81,7 @@ const BuyPackageCard = ({ pckg, handlePurchasePackage }) => {
                             {t("ads")}
                         </span>
 
-                        <span className="text-xs rounded text-muted-foreground capitalize px-2 py-1 bg-muted">
+                        <span className="text-xs rounded-full text-muted-foreground capitalize px-2 py-1 bg-muted">
                             {totalDays} {t("days")}
                         </span>
                     </div>
@@ -152,7 +152,7 @@ const BuyPackageCard = ({ pckg, handlePurchasePackage }) => {
                     <div className="flex items-center justify-center h-12 max-h-12 p-4 md:p-0 mt-auto">
                         <button
                             onClick={() => handlePurchasePackage(pckg)}
-                            className="w-full flex py-1 px-3 md:py-2 md:px-4 lg:py-3 lg:px-6 rounded-lg  items-center text-primary  justify-center hover:bg-primary border hover:text-white transition-all duration-300"
+                            className="w-full flex py-1 px-3 md:py-2 md:px-4 lg:py-3 lg:px-6 rounded-full  items-center text-primary  justify-center hover:bg-primary border hover:text-white transition-all duration-300"
                         >
                             <span className="font-light text-lg">{t("choosePlan")}</span>
                             <span className="ml-2">
@@ -161,8 +161,8 @@ const BuyPackageCard = ({ pckg, handlePurchasePackage }) => {
                         </button>
                     </div>
                 </div>
-                <div className={`absolute inset-0 rotate-y-180 backface-hidden rounded-lg p-4 sm:p-8 shadow-xs border bg-white flex flex-col ${!isFlipped ? "pointer-events-none" : ""}`}>
-                    <h6 className="text-lg font-medium mb-4">{t("allCategories")}</h6>
+                <div className={`absolute inset-0 rotate-y-180 backface-hidden rounded-3xl p-4 sm:p-8 shadow-xs border bg-white flex flex-col ${!isFlipped ? "pointer-events-none" : ""}`}>
+                    <h6 className="text-lg font-bold mb-4">{t("allCategories")}</h6>
                     <div className="flex flex-col gap-2 overflow-y-auto flex-1">
                         {pckg.categories_path.map((category) => (
                             <div key={category.id} className="flex items-center gap-3">

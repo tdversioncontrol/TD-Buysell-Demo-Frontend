@@ -79,11 +79,11 @@ const ReferAndEarn = () => {
             )}
           >
             <div className="flex items-center gap-8">
-              <div className="shrink-0 size-8 sm:size-9 flex items-center justify-center bg-muted rounded group-hover:bg-primary group-hover:text-white transition-colors duration-300">
-                <span className="text-lg sm:text-xl font-medium">{step.id}</span>
+              <div className="shrink-0 size-8 sm:size-9 flex items-center justify-center bg-muted text-primary rounded-full group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                <span className="text-lg sm:text-xl font-semibold">{step.id}</span>
               </div>
 
-              <p className="text-lg sm:text-xl font-medium group-hover:text-black transition-colors duration-300">
+              <p className="text-lg sm:text-xl font-semibold group-hover:text-black transition-colors duration-300">
                 {step.text}
               </p>
             </div>
@@ -106,7 +106,7 @@ const ReferAndEarn = () => {
       <div className="mt-6 flex flex-col gap-2">
         <p>{t("referralCode")}</p>
         <div className="flex items-center gap-4">
-          <div className="bg-muted py-2 px-3 flex items-center gap-3 rounded border flex-1">
+          <div className="bg-muted py-2 px-3 flex items-center gap-3 rounded-xl border flex-1">
             {/* <AiOutlineGift className='size-4 text-muted-foreground' /> */}
             <span>{isLoading ? t('loading') : referralCode}</span>
           </div>

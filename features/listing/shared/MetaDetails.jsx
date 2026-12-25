@@ -124,10 +124,10 @@ const MetaDetails = ({ langId, seoDetails, setSeoDetails, onNext, handleGoBack, 
         <div className="flex flex-col w-full gap-6">
 
             <div className="flex items-center gap-2 justify-between">
-                <h6 className="text-lg sm:text-xl font-medium">{t("seoDetails")}</h6>
+                <h6 className="text-lg sm:text-xl font-bold">{t("seoDetails")}</h6>
                 {isGeminiAiEnabled && (
                     <button
-                        className="text-primary flex items-center gap-1 py-1 px-2 border rounded disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="text-primary flex items-center gap-1 py-1 px-2 border rounded-full disabled:opacity-50 disabled:cursor-not-allowed"
                         onClick={generateWithAi}
                         disabled={isGenerating}
                     >
@@ -206,13 +206,13 @@ const MetaDetails = ({ langId, seoDetails, setSeoDetails, onNext, handleGoBack, 
             {/* Actions */}
             <div className="flex justify-end gap-3 mt-4">
                 <button
-                    className="bg-black text-white px-4 text-xl py-2 rounded-md"
+                    className="bg-primary/10 text-primary px-6 text-base py-2.5 rounded-full"
                     onClick={handleGoBack}
                 >
                     {t("back")}
                 </button>
                 <button
-                    className="bg-primary text-white px-4 text-xl py-2 rounded-md"
+                    className="bg-primary text-white px-6 text-base py-2.5 rounded-full"
                     onClick={onNext}
                 >
                     {t("next")}

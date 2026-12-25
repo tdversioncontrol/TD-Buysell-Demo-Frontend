@@ -34,7 +34,7 @@ const NotificationSkeleton = ({ count = 15 }) => {
             </div>
 
             {/* Desktop skeleton */}
-            <div className="hidden sm:block overflow-hidden border rounded-md">
+            <div className="hidden sm:block overflow-hidden border rounded-2xl">
                 <Table>
                     <TableHeader className="bg-muted">
                         <TableRow className="text-xs sm:text-sm">

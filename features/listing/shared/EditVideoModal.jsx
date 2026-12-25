@@ -341,14 +341,14 @@ const EditVideoModal = ({ open, onClose, videoData, onSave, trimVideo }) => {
           <button
             onClick={onClose}
             disabled={isTrimming}
-            className="px-5 py-2 rounded-lg border text-sm font-medium hover:bg-muted transition-colors disabled:opacity-50"
+            className="px-5 py-2 rounded-full border text-sm font-medium hover:bg-muted transition-colors disabled:opacity-50"
           >
             {t("cancel")}
           </button>
           <button
             onClick={handleDone}
             disabled={isTrimming}
-            className="px-5 py-2 rounded-lg bg-primary text-white text-sm font-medium hover:bg-primary/90 transition-colors disabled:opacity-50 min-w-20 flex items-center justify-center"
+            className="px-5 py-2 rounded-full bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-colors disabled:opacity-50 min-w-20 flex items-center justify-center"
           >
             {isTrimming ? <CircleNotchIcon size={16} className="animate-spin" /> : t("done")}
           </button>

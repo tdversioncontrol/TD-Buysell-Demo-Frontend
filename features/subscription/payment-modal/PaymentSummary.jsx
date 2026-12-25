@@ -13,7 +13,7 @@ const PaymentSummary = ({ selectedPackage, appliedPoints, refer_earn_enabled }) 
         <>
             <div className="mt-6">
                 <h4 className="text-sm font-bold text-muted-foreground">{t("paymentSummary")}</h4>
-                <div className="bg-muted border rounded-md p-3 mt-4 flex flex-col gap-3">
+                <div className="bg-muted border rounded-2xl p-3 mt-4 flex flex-col gap-3">
                     {refer_earn_enabled && (
                         <>
                             <div className="flex items-center gap-1 justify-between">

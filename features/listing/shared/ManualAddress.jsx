@@ -823,7 +823,7 @@ const ManualAddress = ({
             {t("cancel")}
           </button>
           <button
-            className="bg-primary p-2 px-4 rounded-md text-white font-medium"
+            className="bg-primary p-2 px-4 rounded-full text-white font-semibold"
             onClick={handleSave}
           >
             {t("save")}

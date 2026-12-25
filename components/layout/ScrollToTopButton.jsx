@@ -39,7 +39,7 @@ const ScrollToTopButton = () => {
     <button
       onClick={scrollToTop}
       className={cn(
-        "fixed bottom-7 right-7 bg-primary text-white rounded z-1000 p-2 flex items-center justify-center size-12",
+        "fixed bottom-7 right-7 bg-primary text-white rounded-full shadow-lg shadow-primary/30 z-1000 p-2 flex items-center justify-center size-12",
         isVisible ? "flex" : "hidden"
       )}
     >

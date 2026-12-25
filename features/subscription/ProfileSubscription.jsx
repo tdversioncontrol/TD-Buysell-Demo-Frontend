@@ -79,7 +79,7 @@ const ProfileSubscription = () => {
         <>
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between gap-3">
-              <h1 className="text-2xl font-medium">{t("adListingPlan")}</h1>
+              <h1 className="text-2xl font-bold tracking-tight">{t("adListingPlan")}</h1>
               {sellsListing && (
                 <Button className='px-3 py-1.5' onClick={() => navigate('/subscription?plan=listing')}>
                   <PlusCircleIcon weight="bold" />
@@ -131,7 +131,7 @@ const ProfileSubscription = () => {
             }`}
         >
           <div className="flex items-center justify-between gap-3">
-            <h1 className="text-2xl font-medium">{t("featuredAdPlan")}</h1>
+            <h1 className="text-2xl font-bold tracking-tight">{t("featuredAdPlan")}</h1>
             {sellsFeatured && (
               <Button className='px-3 py-1.5' onClick={() => navigate('/subscription?plan=featured')}>
                 <PlusCircleIcon weight="bold" />

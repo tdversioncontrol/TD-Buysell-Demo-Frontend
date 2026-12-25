@@ -71,7 +71,7 @@ const AdsShell = async ({
             </div>
             <div className="xl:col-span-9 lg:col-span-8 col-span-1 flex flex-col gap-6">
               {featuredSlug ? (
-                <h1 className="text-2xl font-semibold break-all">{title || featuredSlug}</h1>
+                <h1 className="text-2xl font-bold tracking-tight wrap-anywhere">{title || featuredSlug}</h1>
               ) : (
                 <AdsCategoryCarousel
                   // Remount per category — useState(initialItems) would

@@ -43,7 +43,7 @@ const CategorySelectToListAd = ({
                       width={48}
                       className="h-12 w-12 rounded-full"
                     />
-                    <span className="ltr:text-left rtl:text-right break-all">
+                    <span className="ltr:text-left rtl:text-right wrap-anywhere">
                       {category?.translated_name || category?.name}
                     </span>
                   </div>

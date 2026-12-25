@@ -25,7 +25,7 @@ const MailSentSuccessModal = ({ IsMailSentSuccess, setIsMailSentSuccess }) => {
               height={195}
               className="aspect-300/195 object-contain"
             />
-            <h1 className="text-2xl font-medium">{t("youveGotMail")}</h1>
+            <h1 className="text-2xl font-bold tracking-tight">{t("youveGotMail")}</h1>
             <p className="opacity-65">{t("verifyAccount")}</p>
           </div>
         </DialogHeader>

@@ -34,7 +34,7 @@ const MyReviewsCard = ({ rating, setMyReviews }) => {
   };
 
   return (
-    <div className="bg-white p-4 rounded-lg flex flex-col gap-4">
+    <div className="bg-white p-4 rounded-xl flex flex-col gap-4">
       <div className="flex flex-row flex-1 gap-4">
         <div className="relative w-fit">
           <CustomImage

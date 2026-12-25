@@ -491,9 +491,9 @@ const AdsListing = () => {
         <div className="flex flex-col gap-8 mt-8">
 
           <div className="flex items-center gap-3 justify-between">
-            <h1 className="hidden sm:block text-2xl font-medium">{t("adListing")}</h1>
+            <h1 className="hidden sm:block text-2xl font-bold tracking-tight">{t("adListing")}</h1>
 
-            <h1 className="text-2xl font-medium sm:hidden">
+            <h1 className="text-2xl font-bold tracking-tight sm:hidden">
               {isStep("details")
                 ? t("addDetails")
                 : isStep("extra")
@@ -519,13 +519,13 @@ const AdsListing = () => {
             </div>
           </div>
 
-          <div className="flex flex-col gap-6 sm:border rounded-md sm:p-4">
-            <div className="hidden sm:flex items-center gap-3 justify-between bg-muted px-4 sm:py-2 rounded-md flex-wrap">
+          <div className="flex flex-col gap-6 sm:border rounded-2xl sm:p-4">
+            <div className="hidden sm:flex items-center gap-3 justify-between bg-muted px-4 sm:py-2 rounded-2xl flex-wrap">
               <div className="flex items-center gap-3 flex-wrap">
                 {steps.map((s, i) => (
                   <div
                     key={s.key}
-                    className={`transition-all duration-300 p-2 rounded-md ${i === stepIndex ? "bg-primary text-white" : ""
+                    className={`transition-all duration-300 py-2 px-4 font-semibold rounded-full ${i === stepIndex ? "bg-primary text-white" : ""
                       }`}
                   >
                     {s.label}
@@ -549,7 +549,7 @@ const AdsListing = () => {
                 <div className="flex items-center gap-2 flex-wrap">
                   {selectedAdType && (
                     <button
-                      className="flex items-center gap-2 p-2 rounded-md border border-primary bg-primary/10 text-primary text-base font-medium"
+                      className="flex items-center gap-2 p-2 rounded-full border border-primary bg-primary/10 text-primary text-base font-medium"
                       onClick={() => goTo(steps.findIndex((s) => s.key === "adType"))}
                     >
                       <selectedAdType.Icon size={16} />

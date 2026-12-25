@@ -52,23 +52,23 @@ const AdHorizontalCard = ({ item, handleLike }) => {
     <CustomLink
       href={productLink}
       prefetch={false}
-      className="group border p-2 rounded-md flex gap-2 sm:gap-4 w-full relative transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+      className="group flex gap-3 sm:gap-5 w-full relative p-2 sm:p-3 rounded-2xl border border-primary/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10"
     >
-      <div className="w-25 sm:w-54.75 shrink-0 overflow-hidden rounded">
+      <div className="w-25 sm:w-54.75 shrink-0 overflow-hidden rounded-xl">
         <CustomImage
           src={item?.image}
           width={219}
           height={190}
           alt={item?.translation?.name || "Product"}
-          className="w-full h-auto aspect-square sm:aspect-219/190 rounded object-cover transition-transform duration-300 group-hover:scale-105"
+          className="w-full h-auto aspect-square sm:aspect-219/190 object-cover transition-transform duration-300 group-hover:scale-105"
         />
       </div>
       <div className="flex flex-col gap-1 sm:gap-2 justify-between flex-1 relative min-w-0">
         <div className="flex items-center gap-1">
           {item?.is_feature && (
-            <div className="flex items-center gap-1 rounded-tl-md py-0.5 px-1 bg-primary w-fit mb-1">
+            <div className="flex items-center gap-1 rounded-full py-1 px-2 bg-primary w-fit">
               <SealCheckIcon size={16} color="white" weight="bold" />
-              <p className="text-white text-xs sm:text-sm">{t("featured")}</p>
+              <p className="text-white text-xs font-semibold">{t("featured")}</p>
             </div>
           )}
           <div
@@ -84,13 +84,13 @@ const AdHorizontalCard = ({ item, handleLike }) => {
 
         <div className="flex flex-col gap-1 sm:gap-2">
           {!isHidePrice && (
-            <p className="text-base sm:text-xl font-bold truncate" title={price}>
+            <p className="text-base sm:text-xl font-bold text-primary truncate" title={price}>
               {price}
             </p>
           )}
 
           <p
-            className="text-base font-medium line-clamp-1"
+            className="text-base font-semibold line-clamp-1"
             title={item?.translation?.name}
           >
             {item?.translation?.name}

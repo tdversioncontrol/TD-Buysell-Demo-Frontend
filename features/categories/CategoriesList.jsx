@@ -21,7 +21,7 @@ export const CategoriesHeading = ({ module }) => {
         <span className="size-8 bg-muted rounded-lg flex items-center justify-center shrink-0">
           <SquaresFourIcon size={18} weight="bold" className="text-primary" />
         </span>
-        <h1 className="text-xl font-medium">
+        <h1 className="text-xl font-bold">
           {t("allModuleCategory").replace("{module}", moduleName ?? "")}
         </h1>
       </div>

@@ -116,7 +116,7 @@ const UserVerification = () => {
               {...inputProps}
               onKeyDown={(e) => handleKeyDown(e, max_length)}
               onKeyPress={(e) => inpNum(e)}
-              className="border rounded-md px-4 py-2 outline-hidden"
+              className="border rounded-2xl px-4 py-2 outline-hidden"
             />
             {max_length && (
               <span className="flex justify-end text-muted-foreground text-sm">
@@ -366,7 +366,7 @@ const UserVerification = () => {
         <div className="container mt-8">
           <div className="flex flex-col gap-6">
             <div className="flex items-center gap-3 justify-between">
-              <h1 className="text-2xl font-semibold">
+              <h1 className="text-2xl font-bold tracking-tight">
                 {t("userVerification")}
               </h1>
             </div>
@@ -390,7 +390,7 @@ const UserVerification = () => {
             </div>
             <div className="flex justify-end">
               <button
-                className="px-4 py-2 bg-black text-white text-xl rounded-md disabled:opacity-60"
+                className="px-6 py-2.5 bg-primary/10 text-primary text-base rounded-full disabled:opacity-60"
                 disabled={isVerifying}
                 onClick={handleVerify}
               >

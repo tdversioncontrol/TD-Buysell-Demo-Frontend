@@ -128,13 +128,13 @@ const ReportModal = ({
         {/* Submit button */}
         <div className="flex gap-2 flex-col md:flex-row">
           <button
-            className="w-full py-2 px-4 text-white  text-base font-medium  bg-black rounded-md hover:bg-primary/90 transition-colors"
+            className="w-full py-2 px-4 text-primary  text-base font-semibold  bg-primary/10 rounded-full hover:bg-primary/90 transition-colors"
             onClick={handleClose}
           >
             {t("cancel")}
           </button>
           <button
-            className="w-full py-2 px-4 text-base font-medium  text-white  bg-primary rounded-md hover:bg-primary/90 transition-colors"
+            className="w-full py-2 px-4 text-base font-semibold  text-white  bg-primary rounded-full hover:bg-primary/90 transition-colors"
             onClick={handleReport}
             disabled={!selectedReason || IsSubmitting}
           >

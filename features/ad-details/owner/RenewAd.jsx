@@ -102,7 +102,7 @@ const RenewAd = ({
   };
 
   return (
-    <div className="flex flex-col border rounded-md ">
+    <div className="flex flex-col border rounded-2xl ">
       <div className="p-4 border-b font-semibold">{t("renewAd")}</div>
       <div className="p-4 flex flex-col gap-4 ">
         {
@@ -154,7 +154,7 @@ const RenewAd = ({
           )
         }
         <button
-          className="bg-primary text-white font-medium w-full p-2 rounded-md disabled:opacity-80"
+          className="bg-primary text-white font-semibold w-full p-2 rounded-full disabled:opacity-80"
           onClick={(isFreeAdListing || isActivePackageAvailable) ? handleRenewItem : goToSubscription}
           disabled={isRenewingAd || isLoadingPackages}
         >

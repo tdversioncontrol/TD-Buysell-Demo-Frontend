@@ -40,7 +40,7 @@ const PurchasedPlanCard = ({ pckg }) => {
           }`}
       >
         <div
-          className={`h-full backface-hidden rounded-lg relative p-3 sm:p-6 shadow-xs border bg-white ${isFlipped ? "pointer-events-none" : ""}`}
+          className={`h-full backface-hidden rounded-3xl relative p-3 sm:p-6 shadow-xs border bg-white ${isFlipped ? "pointer-events-none" : ""}`}
         >
           {/* Card Header */}
           <div className="flex items-center gap-4">
@@ -49,14 +49,14 @@ const PurchasedPlanCard = ({ pckg }) => {
               width={80}
               src={pckg.icon}
               alt="Bronze medal"
-              className="aspect-square rounded-lg"
+              className="aspect-square rounded-2xl"
             />
             <div className="flex flex-col gap-2 overflow-hidden">
-              <h2 className="text-xl font-medium mb-1 line-clamp-2 overflow-hidden">
+              <h2 className="text-xl font-bold mb-1 line-clamp-2 overflow-hidden">
                 {pckg?.translated_name || pckg?.name}
               </h2>
               {pckg?.module?.name && (
-                <div className="bg-muted py-1 px-2 rounded-md text-xs w-fit">
+                <div className="bg-muted py-1 px-3 rounded-full text-xs w-fit">
                   {pckg.module.name}
                 </div>
               )}
@@ -71,7 +71,7 @@ const PurchasedPlanCard = ({ pckg }) => {
               </div>
               {
                 pckg.is_reel_allowed == 1 &&
-                <div className="bg-muted py-1 px-2 rounded-md text-xs w-fit flex items-center gap-1">
+                <div className="bg-muted py-1 px-3 rounded-full text-xs w-fit flex items-center gap-1">
                   <PlayCircleIcon size={16} />
                   <span>
                     {t('videoAdsSupported')}
@@ -95,7 +95,7 @@ const PurchasedPlanCard = ({ pckg }) => {
                   className="h-3"
                 />
               </div>}
-              <div className="grid grid-cols-1 sm:grid-cols-3 bg-muted rounded-lg p-3 text-center divide-y sm:divide-y-0 sm:divide-x">
+              <div className="grid grid-cols-1 sm:grid-cols-3 bg-muted rounded-2xl p-3 text-center divide-y sm:divide-y-0 sm:divide-x">
                 <div className="flex flex-col gap-1 py-3 sm:py-0">
                   <span className="text-xs text-muted-foreground">
                     {t("started")}
@@ -155,7 +155,7 @@ const PurchasedPlanCard = ({ pckg }) => {
                   >
                     <CheckFatIcon weight="fill" />
                   </span>
-                  <span className="text-normal break-all">{item}</span>
+                  <span className="text-normal wrap-anywhere">{item}</span>
                 </div>
               ))}
             </div>
@@ -171,7 +171,7 @@ const PurchasedPlanCard = ({ pckg }) => {
                       >
                         <CheckFatIcon weight="fill" />
                       </span>
-                      <span className="text-normal break-all">
+                      <span className="text-normal wrap-anywhere">
                         {category.translated_name || category.name}
                       </span>
                     </div>
@@ -190,9 +190,9 @@ const PurchasedPlanCard = ({ pckg }) => {
           </div>
         </div>
         <div
-          className={`absolute inset-0 rotate-y-180 backface-hidden rounded-lg p-4 sm:p-8 shadow-xs border bg-white flex flex-col ${!isFlipped ? "pointer-events-none" : ""}`}
+          className={`absolute inset-0 rotate-y-180 backface-hidden rounded-3xl p-4 sm:p-8 shadow-xs border bg-white flex flex-col ${!isFlipped ? "pointer-events-none" : ""}`}
         >
-          <h6 className="text-lg font-medium mb-4">{t("allCategories")}</h6>
+          <h6 className="text-lg font-bold mb-4">{t("allCategories")}</h6>
 
           <div className="flex flex-col gap-2 overflow-y-auto flex-1">
             {pckg?.categories_path?.map((category) => (

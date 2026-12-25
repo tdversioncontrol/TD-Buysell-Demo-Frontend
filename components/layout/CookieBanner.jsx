@@ -37,7 +37,7 @@ export function CookieBanner() {
             {clarityEnabled && <ClarityAnalytics />}
             {visible && (
                 <div className="container fixed bottom-4 left-1/2 z-50 flex w-full -translate-x-1/2 justify-center">
-                    <div className="flex flex-col md:flex-row w-full items-center justify-between gap-4 rounded-xl border bg-white p-4 sm:p-6 shadow-md">
+                    <div className="flex flex-col md:flex-row w-full items-center justify-between gap-4 rounded-2xl border bg-white p-4 sm:p-6 shadow-md">
                         {/* Icon */}
 
                         <div className="flex items-center gap-4">

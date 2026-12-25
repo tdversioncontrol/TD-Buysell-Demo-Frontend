@@ -76,7 +76,7 @@ const OurBlogsCarousel = ({ blogs }) => {
                 key={blog?.id}
                 className="sm:basis-1/2 xl:basis-1/3 pl-3 md:pl-5"
               >
-                <BlogCard blog={blog} variant="landing" />
+                <BlogCard blog={blog} />
               </CarouselItem>
             ))}
           </CarouselContent>

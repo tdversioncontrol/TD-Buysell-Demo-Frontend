@@ -111,14 +111,14 @@ const SellerDetailCard = ({ productDetails, setProductDetails }) => {
 
   return (
     <>
-      <div className="flex items-center rounded-lg border flex-col">
+      <div className="flex items-center rounded-2xl border flex-col">
         {(productDetails?.user?.is_verified == 1 || memberSinceYear) && (
           <>
             <div className="p-4 flex justify-between items-center w-full">
               {productDetails?.user?.is_verified == 1 && (
                 <Badge
                   variant="outline"
-                  className="p-1 bg-[#FA6E53] flex items-center gap-1 rounded-md text-white text-sm"
+                  className="p-1 bg-[#FA6E53] flex items-center gap-1 rounded-full pe-3 text-white text-sm"
                 >
                   <ShieldCheckIcon size={20} weight="fill" />
                   {t("verified")}
@@ -143,7 +143,7 @@ const SellerDetailCard = ({ productDetails, setProductDetails }) => {
               avatarColor={productDetails?.user?.avatar_color}
               alt="Seller Image"
               size={80}
-              className="w-20 h-20 rounded-lg cursor-pointer"
+              className="w-20 h-20 rounded-2xl cursor-pointer"
             />
             <div className="flex flex-col gap-1 min-w-0">
               <CustomLink
@@ -183,7 +183,7 @@ const SellerDetailCard = ({ productDetails, setProductDetails }) => {
           <button
             onClick={handleChat}
             disabled={IsStartingChat}
-            className="bg-black text-white p-4 rounded-md flex items-center gap-2 text-base font-medium justify-center whitespace-nowrap flex-[1_1_47%]"
+            className="bg-primary/10 text-primary p-4 rounded-full flex items-center gap-2 text-base font-semibold justify-center whitespace-nowrap flex-[1_1_47%]"
           >
             <ChatTeardropDotsIcon size={22} />
             {IsStartingChat ? (
@@ -196,7 +196,7 @@ const SellerDetailCard = ({ productDetails, setProductDetails }) => {
           {(mobile || whatsappUrl) && (
             <Popover dir={isRTL ? "rtl" : "ltr"}>
               <PopoverTrigger asChild>
-                <button className="group bg-black text-white p-4 rounded-md flex items-center gap-2 text-base font-medium justify-center whitespace-nowrap flex-[1_1_47%]">
+                <button className="group bg-primary/10 text-primary p-4 rounded-full flex items-center gap-2 text-base font-semibold justify-center whitespace-nowrap flex-[1_1_47%]">
                   <PhoneCallIcon size={21} />
                   <span>{t("contact")}</span>
                   <CaretDownIcon
@@ -255,7 +255,7 @@ const SellerDetailCard = ({ productDetails, setProductDetails }) => {
           {isAllowedToMakeOffer && (
             <button
               onClick={handleMakeOffer}
-              className="bg-primary text-white p-4 rounded-md flex items-center gap-2 text-base font-medium justify-center whitespace-nowrap flex-[1_1_47%]"
+              className="bg-primary text-white p-4 rounded-full flex items-center gap-2 text-base font-semibold justify-center whitespace-nowrap flex-[1_1_47%]"
             >
               <GiftIcon size={21} />
               {t("makeOffer")}
@@ -263,7 +263,7 @@ const SellerDetailCard = ({ productDetails, setProductDetails }) => {
           )}
           {isJobCategory && (
             <button
-              className={`text-white p-4 rounded-md flex items-center gap-2 text-base font-medium justify-center whitespace-nowrap flex-[1_1_47%] ${isApplied ? "bg-primary" : "bg-black"
+              className={`text-white p-4 rounded-full flex items-center gap-2 text-base font-medium justify-center whitespace-nowrap flex-[1_1_47%] ${isApplied ? "bg-primary/60" : "bg-primary"
                 }`}
               disabled={isApplied}
               onClick={handleApplyJob}

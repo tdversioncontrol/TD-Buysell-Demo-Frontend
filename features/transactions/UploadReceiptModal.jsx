@@ -91,7 +91,7 @@ const UploadReceiptModal = ({
           {!selectedFile ? (
             <div
               {...getRootProps()}
-              className={`border-2 border-dashed border-gray-300 rounded-lg p-8 text-center transition-all duration-200 cursor-pointer hover:border-primary hover:bg-gray-50 ${
+              className={`border-2 border-dashed border-primary/30 rounded-2xl p-8 text-center transition-all duration-200 cursor-pointer hover:border-primary hover:bg-gray-50 ${
                 isDragActive ? "border-primary bg-gray-50" : ""
               }`}
             >
@@ -111,10 +111,10 @@ const UploadReceiptModal = ({
               <img
                 src={preview}
                 alt="Receipt preview"
-                className="w-full h-48 object-contain rounded-lg border border-gray-200"
+                className="w-full h-48 object-contain rounded-2xl border border-gray-200"
               />
               <button
-                className="absolute top-2 right-2 bg-red-500 text-white border-none rounded flex items-center justify-center w-8 h-8 cursor-pointer"
+                className="absolute top-2 right-2 bg-red-500 text-white border-none rounded-full flex items-center justify-center w-8 h-8 cursor-pointer"
                 onClick={clearSelection}
               >
                 <XIcon size={18} />
@@ -122,7 +122,7 @@ const UploadReceiptModal = ({
             </div>
           )}
           <button
-            className="border-0 bg-primary text-white px-3 py-1.5 rounded w-max self-end disabled:opacity-65"
+            className="border-0 bg-primary text-white px-3 py-1.5 rounded-full w-max self-end disabled:opacity-65"
             onClick={handleReceiptSubmit}
             disabled={!selectedFile || isUploading}
           >

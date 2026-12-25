@@ -119,10 +119,10 @@ const ContactUs = () => {
       <BreadCrumb items={[{ name: t("contactUs") }]} />
       <div className="container">
         <h1 className="sectionTitle mt-8">{t("contactUs")}</h1>
-        <div className="grid grid-cols-1 lg:grid-cols-3 mt-6 border rounded-lg">
+        <div className="grid grid-cols-1 lg:grid-cols-3 mt-6 rounded-3xl border border-primary/10 bg-white p-2 sm:p-3 shadow-xl shadow-primary/5">
           {/* Contact Form */}
           <div className="lg:col-span-2 p-4 sm:p-6 rounded-lg">
-            <h2 className="text-lg sm:text-xl font-medium mb-2">
+            <h2 className="text-lg sm:text-xl font-bold mb-2">
               {t("sendMessage")}
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground mb-6">
@@ -253,8 +253,8 @@ const ContactUs = () => {
           </div>
 
           {/* Contact Information */}
-          <div className="bg-[#1a1a1a] text-white p-4 sm:p-6 rounded-lg">
-            <h2 className="text-lg sm:text-xl font-medium mb-6">
+          <div className="bg-[color-mix(in_srgb,var(--primary)_30%,#020617)] text-white p-5 sm:p-8 rounded-2xl">
+            <h2 className="text-lg sm:text-xl font-bold mb-6">
               {t("contactInfo")}
             </h2>
             <div className="space-y-6">
@@ -264,10 +264,10 @@ const ContactUs = () => {
 
               {settings?.company_address && (
                 <div className="flex items-center gap-4">
-                  <div className="footerSocialLinks">
+                  <div className="footerSocialLinks rounded-full">
                     <MapPinIcon size={24} />
                   </div>
-                  <p className="text-sm text-white/65 hover:text-primary">
+                  <p className="text-sm text-white/75 hover:text-white">
                     {settings?.company_address}
                   </p>
                 </div>
@@ -275,12 +275,12 @@ const ContactUs = () => {
 
               {settings?.company_email && (
                 <div className="flex items-center gap-4">
-                  <div className="footerSocialLinks">
+                  <div className="footerSocialLinks rounded-full">
                     <EnvelopeSimpleIcon size={24} />
                   </div>
                   <Link
                     href={`mailto:${settings?.company_email}`}
-                    className="text-sm text-white/65 hover:text-primary"
+                    className="text-sm text-white/75 hover:text-white"
                   >
                     {settings?.company_email}
                   </Link>
@@ -289,19 +289,19 @@ const ContactUs = () => {
 
               {settings?.company_tel1 && settings?.company_tel2 && (
                 <div className="flex items-center gap-4">
-                  <div className="footerSocialLinks">
+                  <div className="footerSocialLinks rounded-full">
                     <PhoneCallIcon size={24} />
                   </div>
                   <div className="flex flex-col gap-1">
                     <Link
                       href={`tel:${settings?.company_tel1}`}
-                      className="text-sm text-white/65 hover:text-primary"
+                      className="text-sm text-white/75 hover:text-white"
                     >
                       {settings?.company_tel1}
                     </Link>
                     <Link
                       href={`tel:${settings?.company_tel2}`}
-                      className="text-sm text-white/65 hover:text-primary"
+                      className="text-sm text-white/75 hover:text-white"
                     >
                       {settings?.company_tel2}
                     </Link>
@@ -310,14 +310,14 @@ const ContactUs = () => {
               )}
 
               <div>
-                <h3 className="text-lg sm:text-xl font-medium mb-6">
+                <h3 className="text-lg sm:text-xl font-bold mb-6">
                   {t("socialMedia")}
                 </h3>
                 <div className="flex flex-wrap gap-4">
                   {settings?.facebook_link && (
                     <Link
                       href={settings?.facebook_link}
-                      className="footerSocialLinks"
+                      className="footerSocialLinks rounded-full"
                     >
                       <FacebookLogoIcon size={24} />
                     </Link>
@@ -325,7 +325,7 @@ const ContactUs = () => {
                   {settings?.instagram_link && (
                     <Link
                       href={settings?.instagram_link}
-                      className="footerSocialLinks"
+                      className="footerSocialLinks rounded-full"
                     >
                       <InstagramLogoIcon size={24} />
                     </Link>
@@ -334,7 +334,7 @@ const ContactUs = () => {
                   {settings?.x_link && (
                     <Link
                       href={settings?.x_link}
-                      className="footerSocialLinks"
+                      className="footerSocialLinks rounded-full"
                     >
                       <XLogoIcon size={24} />
                     </Link>
@@ -342,7 +342,7 @@ const ContactUs = () => {
                   {settings?.linkedin_link && (
                     <Link
                       href={settings?.linkedin_link}
-                      className="footerSocialLinks"
+                      className="footerSocialLinks rounded-full"
                     >
                       <LinkedinLogoIcon size={22} />
                     </Link>
@@ -350,7 +350,7 @@ const ContactUs = () => {
                   {settings?.pinterest_link && (
                     <Link
                       href={settings?.pinterest_link}
-                      className="footerSocialLinks"
+                      className="footerSocialLinks rounded-full"
                     >
                       <PinterestLogoIcon size={22} />
                     </Link>
@@ -363,7 +363,7 @@ const ContactUs = () => {
                   src={settings?.google_map_iframe_link}
                   width="100%"
                   height="200"
-                  className="aspect-432/189 w-full rounded mt-6"
+                  className="aspect-432/189 w-full rounded-2xl mt-6"
                 />
               )}
             </div>

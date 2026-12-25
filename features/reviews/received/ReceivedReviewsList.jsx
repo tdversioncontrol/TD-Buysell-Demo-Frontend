@@ -35,7 +35,7 @@ const ReceivedReviewsList = ({
   return (
     <>
       <RatingsSummary averageRating={averageRating} ratings_count={ratingsCount} />
-      <div className="mt-7.5 p-2 sm:p-4 bg-muted rounded-xl flex flex-col gap-7.5">
+      <div className="mt-7.5 p-2 sm:p-4 bg-muted rounded-2xl flex flex-col gap-7.5">
         {reviews?.map((rating) => (
           <MyReviewsCard
             rating={rating}

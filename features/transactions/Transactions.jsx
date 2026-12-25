@@ -100,7 +100,7 @@ const Transactions = () => {
             {transactions.map((transaction) => (
               <div
                 key={transaction?.id}
-                className="border rounded-xl px-4 py-3 flex flex-col gap-3 bg-white"
+                className="border rounded-2xl px-4 py-3 flex flex-col gap-3 bg-white"
               >
                 <div className="flex justify-between items-center gap-2">
                   <span className="text-sm font-medium text-foreground truncate flex-1">
@@ -118,7 +118,7 @@ const Transactions = () => {
                     transaction?.payment_gateway === "BankTransfer" ? (
                     <button
                       onClick={() => handleUploadReceipt(transaction?.id)}
-                      className="py-1 px-3 rounded text-xs text-white bg-primary whitespace-nowrap"
+                      className="py-1 px-3 rounded-full text-xs text-white bg-primary whitespace-nowrap"
                     >
                       {t("uploadReceipt")}
                     </button>
@@ -133,7 +133,7 @@ const Transactions = () => {
                   {transaction?.payment_status === "succeed" && (
                     <button
                       onClick={() => handleViewReceipt(transaction?.id)}
-                      className="inline-flex items-center gap-1 py-1 px-3 border rounded text-primary hover:bg-muted transition-colors text-sm whitespace-nowrap"
+                      className="inline-flex items-center gap-1 py-1 px-3 border rounded-full text-primary hover:bg-muted transition-colors text-sm whitespace-nowrap"
                     >
                       <EyeIcon size={14} weight="bold" />
                       {t("view")}
@@ -145,7 +145,7 @@ const Transactions = () => {
           </div>
 
           {/* Desktop table */}
-          <div className="hidden md:block overflow-hidden border rounded-md">
+          <div className="hidden md:block overflow-hidden border rounded-2xl">
             <Table>
               <TableHeader className="bg-muted">
                 <TableRow className="text-xs sm:text-sm">
@@ -176,7 +176,7 @@ const Transactions = () => {
                         transaction?.payment_gateway === "BankTransfer" ? (
                         <button
                           onClick={() => handleUploadReceipt(transaction?.id)}
-                          className="py-2 px-4 rounded whitespace-nowrap text-white bg-primary"
+                          className="py-2 px-4 rounded-full whitespace-nowrap text-white bg-primary"
                         >
                           {t("uploadReceipt")}
                         </button>
@@ -188,7 +188,7 @@ const Transactions = () => {
                       {transaction?.payment_status === 'succeed' ? (
                         <button
                           onClick={() => handleViewReceipt(transaction?.id)}
-                          className="inline-flex items-center gap-1 py-1 px-3 border rounded text-primary hover:bg-muted transition-colors whitespace-nowrap"
+                          className="inline-flex items-center gap-1 py-1 px-3 border rounded-full text-primary hover:bg-muted transition-colors whitespace-nowrap"
                         >
                           <EyeIcon size={14} weight="bold" />
                           {t("view")}

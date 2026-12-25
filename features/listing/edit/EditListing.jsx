@@ -349,9 +349,9 @@ const EditListing = () => {
             <div className="flex flex-col gap-6 mt-8">
 
               <div className="flex items-center gap-3 justify-between">
-                <h1 className="hidden sm:block text-2xl font-medium">{t("editListing")}</h1>
+                <h1 className="hidden sm:block text-2xl font-bold tracking-tight">{t("editListing")}</h1>
 
-                <h1 className="text-2xl font-medium sm:hidden">
+                <h1 className="text-2xl font-bold tracking-tight sm:hidden">
                   {isStep("details")
                     ? t("editDetails")
                     : isStep("extra")
@@ -377,13 +377,13 @@ const EditListing = () => {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-6 sm:border rounded-md sm:p-4">
-                <div className="hidden sm:flex items-center gap-3 justify-between bg-muted px-4 py-2 rounded-md flex-wrap">
+              <div className="flex flex-col gap-6 sm:border rounded-2xl sm:p-4">
+                <div className="hidden sm:flex items-center gap-3 justify-between bg-muted px-4 py-2 rounded-2xl flex-wrap">
                   <div className="flex items-center gap-3 flex-wrap">
                     {steps.map((s, i) => (
                       <div
                         key={s.key}
-                        className={`transition-all duration-300 p-2 rounded-md ${i === stepIndex ? "bg-primary text-white" : ""
+                        className={`transition-all duration-300 py-2 px-4 font-semibold rounded-full ${i === stepIndex ? "bg-primary text-white" : ""
                           }`}
                       >
                         {s.label}
@@ -402,7 +402,7 @@ const EditListing = () => {
                 {isStep("details") &&
                   selectedCategoryPath?.length > 0 && (
                     <div className="flex flex-col gap-2">
-                      <h1 className="font-medium text-muted-foreground sm:text-black text-sm sm:text-xl">
+                      <h1 className="font-bold text-muted-foreground sm:text-black text-sm sm:text-xl">
                         {t("selectedCategory")}
                       </h1>
                       <div className="flex">

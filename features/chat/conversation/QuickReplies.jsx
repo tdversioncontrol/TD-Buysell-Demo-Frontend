@@ -48,7 +48,7 @@ const QuickReplies = ({ replies, onSelect, disabled, open, onOpenChange }) => {
                       type="button"
                       disabled={disabled}
                       onClick={() => onSelect(text)}
-                      className="whitespace-nowrap text-xs sm:text-sm rounded-lg p-2 border hover:bg-muted disabled:opacity-50"
+                      className="whitespace-nowrap text-xs sm:text-sm rounded-full py-2 px-3 border hover:bg-muted hover:text-primary disabled:opacity-50"
                     >
                       {text}
                     </button>

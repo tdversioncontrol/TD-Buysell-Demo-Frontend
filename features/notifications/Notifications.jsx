@@ -79,7 +79,7 @@ const Notifications = () => {
 
       {/* Mobile UI */}
       <div className="sm:hidden -mx-4">
-        <div className="flex justify-between p-4 bg-muted text-sm font-bold">
+        <div className="flex justify-between p-4 bg-muted rounded-2xl text-sm font-bold">
           <span>{t("notification")}</span>
           <span>{t("date")}</span>
         </div>
@@ -95,7 +95,7 @@ const Notifications = () => {
                 width={48}
                 height={48}
                 alt="notification icon"
-                className="size-12 object-cover rounded shrink-0"
+                className="size-12 object-cover rounded-xl shrink-0"
               />
               <div className="flex flex-1 justify-between gap-2 min-w-0">
                 <div className="flex flex-col gap-0.5 min-w-0">
@@ -111,7 +111,7 @@ const Notifications = () => {
         </div>
       </div>
       {/* Desktop table */}
-      <div className="hidden sm:block overflow-hidden border rounded-md">
+      <div className="hidden sm:block overflow-hidden border rounded-2xl">
         <Table>
           <TableHeader className="bg-muted">
             <TableRow className="text-xs sm:text-sm">
@@ -140,7 +140,7 @@ const Notifications = () => {
                       width={48}
                       height={48}
                       alt="notification icon"
-                      className="size-12 object-cover rounded"
+                      className="size-12 object-cover rounded-xl"
                     />
                     <div className="flex flex-col gap-1">
                       <p className="font-medium">{notification.title}</p>

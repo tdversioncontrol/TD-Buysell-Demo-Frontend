@@ -93,7 +93,7 @@ const ChatList = () => {
                 alt={adDetail?.translation?.name}
                 width={44}
                 height={44}
-                className="object-cover aspect-square rounded-md"
+                className="object-cover aspect-square rounded-xl"
               />
               <div className="flex-1 min-w-0">
                 <h4 className="font-medium truncate leading-tight" title={adDetail?.translation?.name}>

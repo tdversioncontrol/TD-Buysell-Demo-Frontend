@@ -10,7 +10,7 @@ const NoData = ({ title }) => {
         <NoDataIllustration width={200} height={200} />
       </div>
       <div className="flex flex-col gap-1">
-        <h3 className="text-2xl font-medium text-primary">
+        <h3 className="text-2xl font-bold tracking-tight text-primary">
           {title}
         </h3>
         <p>{t("sorryTryAnotherWay")}</p>

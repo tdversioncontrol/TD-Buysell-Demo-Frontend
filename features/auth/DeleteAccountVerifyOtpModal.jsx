@@ -192,7 +192,7 @@ const DeleteAccountVerifyOtpModal = ({
           className="px-[40px] sm:py-[50px] sm:px-[90px]"
         >
           <DialogHeader>
-            <DialogTitle className="text-3xl sm:text-4xl font-light">
+            <DialogTitle className="text-3xl sm:text-4xl font-bold tracking-tight">
               {t("verifyOtp")}
             </DialogTitle>
             <DialogDescription className="text-base text-black font-light">
@@ -219,7 +219,7 @@ const DeleteAccountVerifyOtpModal = ({
             <Button
               type="submit"
               disabled={showLoader}
-              className="text-xl text-white font-light px-4 py-2"
+              className="text-base text-white font-semibold px-6 py-2.5"
               size="big"
             >
               {showLoader ? (

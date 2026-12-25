@@ -95,7 +95,7 @@ const SellerDetailCard = ({ initialSeller, ratingCount }) => {
   }
 
   return (
-    <div className="rounded-lg border overflow-hidden">
+    <div className="rounded-2xl border overflow-hidden">
       <div className="flex justify-between items-center p-4 bg-muted">
         <h1 className="text-lg font-bold">{t("seller_info")}</h1>
         <ShareDropdown

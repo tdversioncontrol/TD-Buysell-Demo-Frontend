@@ -16,7 +16,7 @@ const TransactionSkeleton = ({ count = 15 }) => {
                 {Array(count).fill(0).map((_, index) => (
                     <div
                         key={index}
-                        className="border rounded-xl px-4 py-3 flex flex-col gap-3 bg-white"
+                        className="border rounded-2xl px-4 py-3 flex flex-col gap-3 bg-white"
                     >
                         <div className="flex justify-between items-start">
                             <Skeleton className="h-4 w-[55%]" />
@@ -35,7 +35,7 @@ const TransactionSkeleton = ({ count = 15 }) => {
             </div>
 
             {/* Desktop table */}
-            <div className="hidden md:block min-w-full overflow-hidden border rounded-md">
+            <div className="hidden md:block min-w-full overflow-hidden border rounded-2xl">
                 <Table>
                     <TableHeader className="bg-muted">
                         <TableRow className="text-xs sm:text-sm">

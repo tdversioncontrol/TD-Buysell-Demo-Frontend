@@ -101,7 +101,7 @@ const FeaturedSections = ({ initialFeaturedData, bannerMap, cityData, kmRange, c
                               key={data?.id}
                               className="pl-3 sm:pl-5 basis-3/5 sm:basis-[45%] md:basis-[36%] lg:basis-1/3 xl:basis-1/4 2xl:basis-1/4"
                             >
-                              <AdCard item={data} handleLike={handleLike} variant="home" />
+                              <AdCard item={data} handleLike={handleLike} />
                             </CarouselItem>
                           ))}
                         </CarouselContent>

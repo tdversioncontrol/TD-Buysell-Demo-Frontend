@@ -161,7 +161,7 @@ const BuyPackage = ({ categoryId, isFeaturedPlan, listingType }) => {
       ) : (
         !isFeaturedPlan &&
         <div className="flex flex-col gap-4 mt-8">
-          <h1 className="text-2xl font-medium">{t("adListingPlan")}</h1>
+          <h1 className="text-2xl font-bold tracking-tight">{t("adListingPlan")}</h1>
           {
             listingPackages?.length > 0 ?
               <div className="relative">
@@ -208,7 +208,7 @@ const BuyPackage = ({ categoryId, isFeaturedPlan, listingType }) => {
             <AdListingPublicPlanCardSkeleton />
           ) : (
             <div className="flex flex-col gap-4 mt-8">
-              <h1 className="text-2xl font-medium">{t("featuredAdPlan")}</h1>
+              <h1 className="text-2xl font-bold tracking-tight">{t("featuredAdPlan")}</h1>
               {
                 adPackages.length > 0 ?
                   <div className="relative">

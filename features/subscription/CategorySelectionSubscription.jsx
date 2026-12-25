@@ -25,7 +25,7 @@ const CategoryRow = ({ image, name, packagesCount, hasChildren, onClick }) => {
                 <div className="flex items-center gap-2">
                     <CustomImage src={image} alt={name} height={48} width={48} className="h-12 w-12 rounded-full" />
                     <div className="flex flex-col gap-1 ltr:text-left rtl:text-right">
-                        <span className="break-all">{name}</span>
+                        <span className="wrap-anywhere">{name}</span>
                         <span className="text-sm text-muted-foreground">
                             {packagesCount || 0} {t('packages')}
                         </span>
@@ -42,7 +42,7 @@ const SelectedCategoryCard = ({ category, onEdit }) => {
     return (
         <div className="container">
             <h1 className="mt-8 sectionTitle">{t('selectSubscriptionPlan')}</h1>
-            <div className="p-4 border rounded-lg mt-8">
+            <div className="p-4 border rounded-2xl mt-8">
                 <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                         <div className="size-11.25 bg-muted flex items-center justify-center rounded-full">
@@ -77,12 +77,12 @@ const CategoryList = ({ catState, categoryPath, onCategoryClick, onSelect, onBac
     return (
         <div className="container mt-8">
             <h1 className="sectionTitle">{t('selectACategory')}</h1>
-            <div className="p-4 border mt-8 rounded-md">
+            <div className="p-4 border mt-8 rounded-2xl">
                 {currentParent ? (
                     <div className="flex items-center gap-3 mb-6">
                         <button
                             onClick={onBack}
-                            className="flex items-center justify-center p-2 rounded-md hover:bg-muted transition-colors"
+                            className="flex items-center justify-center p-2 rounded-full hover:bg-muted transition-colors"
                             aria-label={t("back")}
                             disabled={isLoading || isLoadMore}
                         >
@@ -99,7 +99,7 @@ const CategoryList = ({ catState, categoryPath, onCategoryClick, onSelect, onBac
                     </div>
                 ) : (
                     <button
-                        className="sm:bg-muted sm:p-3 rounded mb-6 border-primary w-full text-left"
+                        className="sm:bg-muted sm:p-3 rounded-2xl mb-6 border-primary w-full text-left"
                         onClick={() => onSelect(null)}
                     >
                         <div className="flex items-center justify-between gap-3">
@@ -112,7 +112,7 @@ const CategoryList = ({ catState, categoryPath, onCategoryClick, onSelect, onBac
                                     <p className="text-muted-foreground text-sm">{t('availableForAllCategories')}</p>
                                 </div>
                             </div>
-                            <div className="bg-black rounded p-2">
+                            <div className="bg-primary rounded-full p-2">
                                 <CaretRightIcon size={20} weight="bold" className='rtl:scale-x-[-1] text-white' />
                             </div>
                         </div>
@@ -285,7 +285,7 @@ const CategorySelectionSubscription = () => {
             {isPlanStep ? (
                 <div className="container mt-8">
                     <h1 className="sectionTitle">{t("subscription")}</h1>
-                    <div className="p-4 border mt-8 rounded-md">
+                    <div className="p-4 border mt-8 rounded-2xl">
                         <TypeSelect
                             label={t("selectSubscriptionType")}
                             types={planTypes}
@@ -301,7 +301,7 @@ const CategorySelectionSubscription = () => {
                         <div className="container mt-8 flex flex-col gap-2">
                             <p className="font-medium text-muted-foreground sm:text-black text-sm sm:text-xl">{t("selected")}</p>
                             <button
-                                className="flex items-center gap-2 p-2 rounded-md border border-primary bg-primary/10 text-primary text-base font-medium w-fit"
+                                className="flex items-center gap-2 p-2 rounded-full border border-primary bg-primary/10 text-primary text-base font-medium w-fit"
                                 onClick={() => setIsPlanStep(true)}
                             >
                                 <selectedPlanType.Icon size={18} />
@@ -315,7 +315,7 @@ const CategorySelectionSubscription = () => {
                             {/* listing is free here, so featured is the only plan; say why listing is missing */}
                             {isFreeAdListing && (
                                 <div className="container flex flex-col gap-4 mt-8">
-                                    <h1 className="text-2xl font-medium">{t("adListingPlan")}</h1>
+                                    <h1 className="text-2xl font-bold tracking-tight">{t("adListingPlan")}</h1>
                                     <FreeAdListingPlaceholder className="mt-0" />
                                 </div>
                             )}

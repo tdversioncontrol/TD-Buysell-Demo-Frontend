@@ -229,7 +229,7 @@ const MessageComposer = ({ chatId, quickReplies, isLoadingQuickReplies }) => {
       {/* File Preview */}
       {previewUrl && (
         <div className="px-4 pt-2 pb-1">
-          <div className="relative w-32 h-32 border rounded-md overflow-hidden group">
+          <div className="relative w-32 h-32 border rounded-2xl overflow-hidden group">
             <CustomImage
               src={previewUrl}
               alt="File preview"
@@ -281,13 +281,13 @@ const MessageComposer = ({ chatId, quickReplies, isLoadingQuickReplies }) => {
         )}
 
         {isRecording ? (
-          <div className="flex-1 py-2 px-3 bg-red-50 text-red-500 rounded-md flex items-center justify-center font-medium">
+          <div className="flex-1 py-2 px-3 bg-red-50 text-red-500 rounded-full flex items-center justify-center font-medium">
             {t("recording")} {formatDuration(recordingDuration)}
           </div>
         ) : (
           <textarea
             placeholder={`${t("message")}...`}
-            className="flex-1 outline-hidden border px-3 py-2 rounded-md resize-none field-sizing-content min-h-10 max-h-32 overflow-y-auto"
+            className="flex-1 outline-hidden border px-4 py-2 rounded-2xl focus:border-primary resize-none field-sizing-content min-h-10 max-h-32 overflow-y-auto"
             value={message}
             rows={1}
             onChange={handleMessageChange}
@@ -295,7 +295,7 @@ const MessageComposer = ({ chatId, quickReplies, isLoadingQuickReplies }) => {
         )}
 
         <button
-          className="p-2 bg-primary text-white rounded-md"
+          className="p-2 bg-primary text-white rounded-full"
           disabled={isSending}
           onClick={
             message.trim() || selectedFile

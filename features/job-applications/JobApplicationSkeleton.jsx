@@ -16,7 +16,7 @@ const JobApplicationSkeleton = ({ count = 5 }) => {
         {Array.from({ length: count }).map((_, index) => (
           <div
             key={index}
-            className="border border-gray-100 rounded-xl px-4 py-2 flex flex-col gap-3 bg-white shadow-sm"
+            className="border border-gray-100 rounded-2xl px-4 py-2 flex flex-col gap-3 bg-white shadow-sm"
           >
             <div className="flex justify-between items-start">
               <div className="flex flex-col gap-2 w-full">
@@ -35,7 +35,7 @@ const JobApplicationSkeleton = ({ count = 5 }) => {
       </div>
 
       {/* Desktop table */}
-      <div className="hidden md:block min-w-full overflow-hidden border rounded-md">
+      <div className="hidden md:block min-w-full overflow-hidden border rounded-2xl">
         <Table>
           <TableHeader className="bg-muted">
             <TableRow className="text-xs sm:text-sm">

@@ -55,22 +55,22 @@ const ProfileLayout = ({ children }) => {
               title={profileShareTitle}
               headline={profileShareTitle}
               companyName={companyName}
-              className="rounded-md p-2 border bg-white"
+              className="rounded-full p-2.5 border bg-white text-primary transition-colors hover:bg-primary/10"
             />
           )}
         </div>
 
         <div
           className={cn(
-            "grid grid-cols-1 lg:grid-cols-4 lg:border rounded-lg mt-6",
-            isChat && "border"
+            "grid grid-cols-1 lg:grid-cols-4 lg:gap-6 mt-6",
+            isChat && "border rounded-2xl overflow-hidden lg:border-0 lg:overflow-visible"
           )}
         >
-          <div className="hidden lg:block max-h-fit lg:col-span-1 lg:ltr:border-r lg:rtl:border-l">
+          <div className="hidden lg:block max-h-fit lg:col-span-1 rounded-3xl border border-primary/10 bg-primary/5">
             <ProfileSidebar />
           </div>
 
-          <div className={cn("lg:col-span-3 lg:border-t-0", !isChat && "lg:p-7")}>
+          <div className={cn("min-w-0 lg:col-span-3 lg:rounded-3xl lg:border lg:border-primary/10", isChat ? "lg:overflow-hidden" : "lg:p-7")}>
             {children}
           </div>
         </div>

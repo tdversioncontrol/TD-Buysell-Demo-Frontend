@@ -61,7 +61,7 @@ const BankDetailsModal = ({ packageId, bankDetails }) => {
                   <p className="w-[35%] opacity-60 font-medium text-base">
                     {t("accountHolder")}
                   </p>
-                  <p className="text-base px-3 py-2 bg-muted w-[75%] rounded">
+                  <p className="text-base px-3 py-2 bg-muted w-[75%] rounded-lg">
                     {bankDetails?.account_holder_name}
                   </p>
                 </div>
@@ -69,7 +69,7 @@ const BankDetailsModal = ({ packageId, bankDetails }) => {
                   <p className="w-[35%] opacity-60 font-medium text-base">
                     {t("accountNumber")}
                   </p>
-                  <p className="text-base px-3 py-2 bg-muted w-[75%] rounded">
+                  <p className="text-base px-3 py-2 bg-muted w-[75%] rounded-lg">
                     {bankDetails?.account_number}
                   </p>
                 </div>
@@ -77,7 +77,7 @@ const BankDetailsModal = ({ packageId, bankDetails }) => {
                   <p className="w-[35%] opacity-60 font-medium text-base">
                     {t("bankName")}
                   </p>
-                  <p className="text-base px-3 py-2 bg-muted w-[75%] rounded">
+                  <p className="text-base px-3 py-2 bg-muted w-[75%] rounded-lg">
                     {bankDetails?.bank_name}
                   </p>
                 </div>
@@ -85,7 +85,7 @@ const BankDetailsModal = ({ packageId, bankDetails }) => {
                   <p className="w-[35%] opacity-60 font-medium text-base">
                     SWIFT/IFSC Code
                   </p>
-                  <p className="text-base px-3 py-2 bg-muted w-[75%] rounded">
+                  <p className="text-base px-3 py-2 bg-muted w-[75%] rounded-lg">
                     {bankDetails?.ifsc_swift_code}
                   </p>
                 </div>
@@ -93,13 +93,13 @@ const BankDetailsModal = ({ packageId, bankDetails }) => {
 
               <div className="flex items-center flex-wrap gap-4 mt-8!">
                 <button
-                  className="px-4 py-2 border flex-1 rounded whitespace-nowrap"
+                  className="px-4 py-2 border flex-1 rounded-full whitespace-nowrap"
                   onClick={hideBankDetails}
                 >
                   {t("cancel")}
                 </button>
                 <button
-                  className="px-4 py-2 bg-primary flex-1 text-white rounded whitespace-nowrap disabled:opacity-66"
+                  className="px-4 py-2 bg-primary flex-1 text-white rounded-full whitespace-nowrap disabled:opacity-66"
                   onClick={handleConfirmPayment}
                   disabled={IsConfirmingPayment}
                 >

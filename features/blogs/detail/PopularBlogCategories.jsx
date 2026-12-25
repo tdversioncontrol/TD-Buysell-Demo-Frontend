@@ -9,7 +9,7 @@ const PopularBlogCategories = ({ categories = [], isLoading = false }) => {
     if (!isLoading && !categories.length) return null;
 
     return (
-        <div className="flex flex-col border rounded-lg">
+        <div className="flex flex-col border rounded-2xl">
             <div className="p-4">
                 <p className="font-bold">{t("popularCategory")}</p>
             </div>

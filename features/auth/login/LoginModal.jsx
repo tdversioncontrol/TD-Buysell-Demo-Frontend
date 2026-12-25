@@ -264,7 +264,7 @@ const LoginModal = ({ IsLoginOpen, setIsRegisterModalOpen, googleConsent, setGoo
           className="px-10 sm:py-12.5 sm:px-22.5"
         >
           <DialogHeader>
-            <DialogTitle className="text-3xl sm:text-4xl font-light">
+            <DialogTitle className="text-3xl sm:text-4xl font-bold tracking-tight">
               {IsOTPScreen === "otp" ? (
                 t("verifyOtp")
               ) : IsOTPScreen === "reset" ? (

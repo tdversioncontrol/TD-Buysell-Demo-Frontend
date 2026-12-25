@@ -72,11 +72,11 @@ const MyAdsListingDetailCard = ({ productDetails }) => {
 
   return (
     <>
-      <div className="flex flex-col border rounded-lg">
+      <div className="flex flex-col border rounded-2xl">
         <div className="flex  w-full flex-col gap-4 p-4 border-b">
           <div className="flex justify-between max-w-full">
             <h1
-              className="text-2xl font-medium word-break-all line-clamp-2"
+              className="text-2xl font-bold tracking-tight wrap-anywhere line-clamp-2"
               title={productName}
             >
               {productName}
@@ -95,7 +95,7 @@ const MyAdsListingDetailCard = ({ productDetails }) => {
             <div className="flex flex-wrap items-center gap-2">
               {price && (
                 <h2
-                  className="text-primary text-3xl font-bold break-all text-balance line-clamp-2"
+                  className="text-primary text-3xl font-bold wrap-anywhere text-balance line-clamp-2"
                   title={price}
                 >
                   {price}
@@ -126,7 +126,7 @@ const MyAdsListingDetailCard = ({ productDetails }) => {
         </div>
         <div className="p-4 flex items-center gap-4 flex-wrap">
           <button
-            className="py-2 px-4 flex-1 rounded-md bg-black text-white font-medium"
+            className="py-2 px-4 flex-1 rounded-full bg-primary/10 text-primary font-semibold"
             onClick={() => setIsDeleteAccount(true)}
           >
             {t("delete")}
@@ -135,7 +135,7 @@ const MyAdsListingDetailCard = ({ productDetails }) => {
           {isEditable && (
             <CustomLink
               href={`/edit-listing/${productDetails?.id}`}
-              className="bg-primary py-2 px-4 flex-1 rounded-md text-white font-medium text-center"
+              className="bg-primary py-2 px-4 flex-1 rounded-full text-white font-semibold text-center"
             >
               {t("edit")}
             </CustomLink>
@@ -144,7 +144,7 @@ const MyAdsListingDetailCard = ({ productDetails }) => {
           {isShowReceivedJobApplications && (
             <button
               onClick={() => setIsShowJobApplications(true)}
-              className="bg-black py-2 px-4 flex-1 rounded-md text-white font-medium whitespace-nowrap flex items-center gap-2 justify-center"
+              className="bg-primary/10 py-2 px-4 flex-1 rounded-full text-primary font-semibold whitespace-nowrap flex items-center gap-2 justify-center"
             >
               <BriefcaseIcon />
               {t("jobApplications")}

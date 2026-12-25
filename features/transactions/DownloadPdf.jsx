@@ -21,7 +21,7 @@ const DownloadPdf = ({ contentRef, transactionId }) => {
     return (
         <button
             onClick={handleDownload}
-            className="flex items-center gap-2 px-3 py-1.5 bg-primary text-white rounded-md text-sm"
+            className="flex items-center gap-2 px-3 py-1.5 bg-primary text-white rounded-full text-sm"
         >
             <DownloadSimpleIcon weight="bold" />
             {t("download")}

@@ -24,7 +24,7 @@ const SellerReviewCard = ({ rating }) => {
   }, []);
 
   return (
-    <div className="bg-white p-4 rounded-lg flex flex-col gap-4">
+    <div className="bg-white p-4 rounded-xl flex flex-col gap-4">
       <div className="flex sm:items-center gap-4 flex-col sm:flex-row">
         <CustomImage
           src={rating?.buyer?.profile}

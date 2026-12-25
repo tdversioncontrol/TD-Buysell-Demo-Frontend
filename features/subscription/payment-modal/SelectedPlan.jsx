@@ -14,10 +14,10 @@ const SelectedPlan = ({ selectedPackage }) => {
 
     return (
         <div>
-            <h4 className="text-xl font-medium">{t("selectedPlan")}</h4>
+            <h4 className="text-xl font-bold">{t("selectedPlan")}</h4>
 
             {/* Package Card */}
-            <div className="p-4 border rounded-md mt-6">
+            <div className="p-4 border rounded-2xl mt-6">
                 <div className="flex items-center gap-4">
                     <CustomImage
                         height={80}
@@ -27,7 +27,7 @@ const SelectedPlan = ({ selectedPackage }) => {
                         className="aspect-square rounded-lg"
                     />
                     <div className="flex flex-col gap-2 overflow-hidden">
-                        <h2 className="text-xl font-medium mb-1 line-clamp-2">
+                        <h2 className="text-xl font-bold mb-1 line-clamp-2">
                             {selectedPackage?.translated_name || selectedPackage?.name}
                         </h2>
                         <div className="flex items-center gap-1">

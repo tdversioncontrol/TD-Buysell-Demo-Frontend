@@ -139,7 +139,7 @@ const ExploreVideos = ({
                             key={item?.id ?? i}
                             className="basis-3/5 sm:basis-2/5 md:basis-1/3 lg:basis-1/4 xl:basis-1/5 pl-3 md:pl-4"
                         >
-                            <ReelCard item={item} variant="home" />
+                            <ReelCard item={item} />
                         </CarouselItem>
                     ))}
                 </CarouselContent>

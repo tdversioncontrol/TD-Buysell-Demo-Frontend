@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 const ReviewCardItem = () => {
     return (
-        <div className="bg-white p-4 rounded-lg flex flex-col gap-4">
+        <div className="bg-white p-4 rounded-xl flex flex-col gap-4">
             <div className="flex flex-col sm:flex-row flex-1 gap-4">
                 {/* Profile image with smaller image overlay */}
                 <div className="relative w-fit">
@@ -49,7 +49,7 @@ const ReviewCardItem = () => {
 
 const MyReviewsCardSkeleton = () => {
     return (
-        <div className="mt-[30px] p-2 sm:p-4 bg-muted rounded-xl flex flex-col gap-[30px]">
+        <div className="mt-[30px] p-2 sm:p-4 bg-muted rounded-2xl flex flex-col gap-[30px]">
             {Array(8).fill(0).map((_, index) => (
                 <ReviewCardItem key={`review-skeleton-${index}`} />
             ))}

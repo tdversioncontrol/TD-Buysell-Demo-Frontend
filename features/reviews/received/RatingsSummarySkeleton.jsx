@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 const RatingsSummarySkeleton = () => {
     return (
-        <div className="grid grid-cols-1 md:grid-cols-12 p-4 rounded-xl border">
+        <div className="grid grid-cols-1 md:grid-cols-12 p-4 rounded-2xl border">
             {/* Average Rating Section Skeleton */}
             <div className="col-span-4 border-b md:border-b-0 md:ltr:border-r pb-4 md:pb-0 md:pr-4">
                 <div className="flex flex-col items-center justify-center">
