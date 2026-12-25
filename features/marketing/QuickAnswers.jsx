@@ -1,5 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton.jsx";
 import { etagFetch } from "@/lib/server/etagFetch";
+import { landingSectionClass } from "@/features/marketing/landingStyles";
 import QuickAnswersAccordion from "@/features/marketing/QuickAnswersAccordion";
 
 const getFaqs = async (langCode) => {
@@ -28,15 +29,15 @@ const QuickAnswers = async ({ langCode }) => {
 
 export const QuickAnswersSkeleton = () => {
   return (
-    <section className="py-28" id="faq">
-      <div className="container">
-        <div className="flex items-center flex-col gap-6">
-          <Skeleton className="h-6 w-32" />
+    <section className={`${landingSectionClass} bg-primary/5`} id="faq">
+      <div className="container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        <div className="lg:col-span-4 flex flex-col gap-5">
+          <Skeleton className="h-9 w-32 rounded-full" />
           <Skeleton className="h-12 w-100 max-w-full" />
         </div>
-        <div className="flex flex-col gap-4 md:gap-8 mt-20">
+        <div className="lg:col-span-8 flex flex-col gap-3">
           {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className="border rounded-md overflow-hidden p-4">
+            <div key={i} className="rounded-2xl border border-primary/10 bg-white p-4">
               <Skeleton className="h-6 w-3/4" />
             </div>
           ))}

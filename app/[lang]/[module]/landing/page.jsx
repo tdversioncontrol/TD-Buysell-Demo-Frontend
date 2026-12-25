@@ -69,11 +69,11 @@ const LandingPage = async ({ params }) => {
       <StructuredData data={schema} />
       <AnythingYouWant />
       <WorkProcess />
-      <Suspense fallback={<OurBlogsSkeleton />}>
-        <OurBlogs langCode={langCode} />
-      </Suspense>
       <Suspense fallback={<QuickAnswersSkeleton />}>
         <QuickAnswers langCode={langCode} />
+      </Suspense>
+      <Suspense fallback={<OurBlogsSkeleton />}>
+        <OurBlogs langCode={langCode} />
       </Suspense>
     </>
   );
