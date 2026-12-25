@@ -38,7 +38,7 @@ yarn-error.log*
 next-env.d.ts
 
 # server / deployment leftovers
-/admin/
+/admin
 *.zip
 *.log
 /.well-known/acme-challenge/
