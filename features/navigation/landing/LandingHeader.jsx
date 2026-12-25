@@ -51,9 +51,9 @@ const LandingHeader = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-white shadow-2xs">
-        <nav className="shadow-md">
-          <div className="container py-5 lg:flex lg:items-center lg:justify-between">
+      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md">
+        <nav className="border-b border-primary/15">
+          <div className="container py-3 lg:py-4 lg:flex lg:items-center lg:justify-between">
             <div className="flex w-full lg:w-auto items-center justify-between">
               <CustomImage
                 src={settings?.header_logo}
@@ -69,28 +69,28 @@ const LandingHeader = () => {
                 activeSection={activeSection}
               />
             </div>
-            <div className="hidden lg:flex gap-6">
-              <ul className="flex items-center gap-6">
+            <div className="hidden lg:flex">
+              <ul className="flex items-center gap-1 p-1 rounded-full bg-muted">
                 <li
-                  className={`cursor-pointer transition-all duration-200 ${activeSection === "anythingYouWant" ? "text-primary" : "hover:text-primary"}`}
+                  className={`flex items-center h-10 px-4 rounded-full text-sm font-medium cursor-pointer transition-all duration-200 ${activeSection === "anythingYouWant" ? "bg-primary text-white shadow-md shadow-primary/25" : "hover:text-primary"}`}
                   onClick={() => scrollToSection("anythingYouWant")}
                 >
                   {t("home")}
                 </li>
                 <li
-                  className={`cursor-pointer transition-all duration-200 ${activeSection === "work_process" ? "text-primary" : "hover:text-primary"}`}
+                  className={`flex items-center h-10 px-4 rounded-full text-sm font-medium cursor-pointer transition-all duration-200 ${activeSection === "work_process" ? "bg-primary text-white shadow-md shadow-primary/25" : "hover:text-primary"}`}
                   onClick={() => scrollToSection("work_process")}
                 >
                   {t("whyChooseUs")}
                 </li>
                 <li
-                  className={`cursor-pointer transition-all duration-200 ${activeSection === "faq" ? "text-primary" : "hover:text-primary"}`}
+                  className={`flex items-center h-10 px-4 rounded-full text-sm font-medium cursor-pointer transition-all duration-200 ${activeSection === "faq" ? "bg-primary text-white shadow-md shadow-primary/25" : "hover:text-primary"}`}
                   onClick={() => scrollToSection("faq")}
                 >
                   {t("faqs")}
                 </li>
                 <li
-                  className={`cursor-pointer transition-all duration-200 ${activeSection === "ourBlogs" ? "text-primary" : "hover:text-primary"}`}
+                  className={`flex items-center h-10 px-4 rounded-full text-sm font-medium cursor-pointer transition-all duration-200 ${activeSection === "ourBlogs" ? "bg-primary text-white shadow-md shadow-primary/25" : "hover:text-primary"}`}
                   onClick={() => scrollToSection("ourBlogs")}
                 >
                   {t("blog")}

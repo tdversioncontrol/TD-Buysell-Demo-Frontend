@@ -80,10 +80,10 @@ const OfferSlider = ({ Slider, aboveBanners, belowBanners }) => {
   return (
     <>
       <SectionBanners banners={aboveBanners} className="container my-6 sm:my-12" isPriority />
-      <section className="py-6">
+      <section className="pt-5 pb-4 sm:pt-8 sm:pb-6 bg-linear-to-b from-primary/10 to-transparent">
         <div className="container">
           <Carousel
-            className="w-full"
+            className="w-full max-w-6xl mx-auto rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl shadow-primary/15 ring-1 ring-primary/10"
             setApi={setApi}
             opts={{
               // First slide matches the server render (no jump on hydrate); the rest center.
@@ -93,7 +93,7 @@ const OfferSlider = ({ Slider, aboveBanners, belowBanners }) => {
             }}
             plugins={[Autoplay({ delay: 4000 })]}
           >
-            <CarouselContent className="-ml-3 md:-ml-7.5">
+            <CarouselContent className="ml-0">
               {Slider.map((ele, index) => (
                 <SliderItem
                   key={ele?.id}
@@ -108,33 +108,42 @@ const OfferSlider = ({ Slider, aboveBanners, belowBanners }) => {
               <>
                 <button
                   onClick={() => api?.scrollTo(current - 1)}
-                  className={`hidden sm:block absolute z-10 top-1/2 -translate-y-1/2 ltr:left-0 ltr:-translate-x-1/2 rtl:right-0 rtl:translate-x-1/2 bg-primary p-1 md:p-2 rounded-full ${!api?.canScrollPrev() ? "cursor-default" : ""
+                  className={`hidden sm:block absolute z-10 top-1/2 -translate-y-1/2 ltr:left-4 rtl:right-4 bg-white/80 backdrop-blur-sm text-primary p-2 md:p-3 rounded-full shadow-lg shadow-primary/20 ring-1 ring-primary/10 transition-colors hover:bg-primary hover:text-white ${!api?.canScrollPrev() ? "cursor-default" : ""
                     }`}
                   disabled={!api?.canScrollPrev()}
                 >
                   <ArrowLeftIcon
                     size={24}
                     weight="bold"
-                    color="white"
                     className={isRTL ? "rotate-180" : ""}
                   />
                 </button>
                 <button
                   onClick={() => api?.scrollTo(current + 1)}
-                  className={`hidden sm:block absolute z-10 top-1/2 -translate-y-1/2 ltr:right-0 ltr:translate-x-1/2 rtl:left-0 rtl:-translate-x-1/2 bg-primary p-1 md:p-2 rounded-full ${!api?.canScrollNext() ? "cursor-default" : ""
+                  className={`hidden sm:block absolute z-10 top-1/2 -translate-y-1/2 ltr:right-4 rtl:left-4 bg-white/80 backdrop-blur-sm text-primary p-2 md:p-3 rounded-full shadow-lg shadow-primary/20 ring-1 ring-primary/10 transition-colors hover:bg-primary hover:text-white ${!api?.canScrollNext() ? "cursor-default" : ""
                     }`}
                   disabled={!api?.canScrollNext()}
                 >
                   <ArrowRightIcon
                     size={24}
                     weight="bold"
-                    color="white"
                     className={isRTL ? "rotate-180" : ""}
                   />
                 </button>
               </>
             )}
           </Carousel>
+          {/* Visual position indicator only */}
+          {Slider?.length > 1 && (
+            <div className="flex items-center justify-center gap-1.5 h-2 mt-5" aria-hidden="true">
+              {Slider.map((ele, index) => (
+                <span
+                  key={ele?.id}
+                  className={`h-2 rounded-full transition-all duration-300 ${index === current ? "w-7 bg-primary" : "w-2 bg-primary/25"}`}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </section>
       <SectionBanners banners={belowBanners} className="container mt-6 sm:mt-12" />
@@ -162,17 +171,17 @@ const SliderItem = memo(({ ele, userData, isPriorityImage, isLCP }) => {
 
   // 2. Return the JSX for a single slide
   return (
-    <CarouselItem className="basis-[85%] md:basis-10/12 pl-3 md:pl-7.5">
+    <CarouselItem className="basis-full pl-0">
       <Link href={href} target={ele?.model_type === null ? "_blank" : ""}>
-        <div className="aspect-983/493 overflow-hidden rounded-xl">
+        <div className="aspect-2/1 overflow-hidden bg-primary/5">
           <div data-parallax className="flex h-full justify-center">
             <CustomImage
               src={ele.image}
               alt={ele?.name || "slider image"}
               width={983}
               height={493}
-              sizes="(max-width: 768px) 88vw, 66vw"
-              className="h-full max-w-none flex-[0_0_110%] object-cover"
+              sizes="(max-width: 1200px) 100vw, 1152px"
+              className="h-full max-w-none flex-[0_0_100%] object-cover"
               loading={isPriorityImage ? "eager" : "lazy"}
               fetchPriority={isLCP ? "high" : undefined}
             />

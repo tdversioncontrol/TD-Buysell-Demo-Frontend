@@ -7,6 +7,7 @@ import { useTranslation } from "@/lang/useTranslation";
 import { getItemListApi } from "@/lib/api";
 import { useState } from "react";
 import SectionBanners from "@/components/custom-banners/SectionBanners";
+import { sectionTitleClass } from "@/features/discovery/sectionStyles";
 import { InfoIcon } from "@phosphor-icons/react";
 
 const AllItems = ({
@@ -92,9 +93,9 @@ const AllItems = ({
   };
 
   return (
-    <section className="mt-12">
+    <section className="mt-10 sm:mt-14">
       <SectionBanners banners={aboveBanners} className="mb-6 sm:mb-12" />
-      <h5 className="text-xl sm:text-2xl font-medium">
+      <h5 className={sectionTitleClass}>
         {t("allAdvertisements")}
       </h5>
 
@@ -107,10 +108,10 @@ const AllItems = ({
         </Alert>
       )}
 
-      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 sm:gap-6 mt-6">
+      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 sm:gap-5 mt-6">
         {AllItem && AllItem.length > 0 ? (
           AllItem?.map((item) => (
-            <AdCard key={item?.id} item={item} handleLike={handleLikeAllData} />
+            <AdCard key={item?.id} item={item} handleLike={handleLikeAllData} variant="home" />
           ))
         ) : (
           <div className="col-span-full">
@@ -120,10 +121,10 @@ const AllItems = ({
       </div>
 
       {AllItem && AllItem.length > 0 && hasMore && (
-        <div className="text-center mt-6">
+        <div className="text-center mt-8 sm:mt-10">
           <Button
             variant="outline"
-            className="text-sm sm:text-base text-primary w-[256px]"
+            className="h-12 w-64 rounded-full border-primary text-primary text-sm sm:text-base font-semibold transition-colors hover:bg-primary hover:text-white"
             disabled={isLoadMore}
             onClick={handleLoadMore}
           >

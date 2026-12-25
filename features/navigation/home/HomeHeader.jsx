@@ -33,7 +33,7 @@ import { useTranslation } from "@/lang/useTranslation";
 import { Skeleton } from "@/components/ui/skeleton";
 import GlobalSearch from "@/features/navigation/home/GlobalSearch.jsx";
 
-const AuthActions = dynamic(() => import("@/features/navigation/home/AuthActions.jsx"), { ssr: false, loading: () => <Skeleton className="w-32 h-8" /> });
+const AuthActions = dynamic(() => import("@/features/navigation/home/AuthActions.jsx"), { ssr: false, loading: () => <Skeleton className="w-40 h-10 rounded-full" /> });
 const LoginModal = dynamic(() => import("@/features/auth/login/LoginModal.jsx"), { ssr: false });
 const RegisterModal = dynamic(() => import("@/features/auth/register/RegisterModal.jsx"), { ssr: false, });
 const LocationModal = dynamic(() => import("@/features/location/LocationModal.jsx"), { ssr: false });
@@ -190,9 +190,9 @@ const HomeHeader = ({ cityData }) => {
 
   return (
     <>
-      <header className="py-5 border-b">
+      <header className="bg-white py-3 lg:py-4">
         <nav className="container">
-          <div className="space-between">
+          <div className="space-between gap-2 lg:gap-4">
             <CustomLink
               href="/"
               data-prevent-progress={isHomePath ? "true" : undefined}
@@ -210,19 +210,19 @@ const HomeHeader = ({ cityData }) => {
               />
             </CustomLink>
             {/* Single instance so the Cmd/Ctrl+K listener isn't registered twice; below lg it's pinned beside the menu. */}
-            <div className="ms-auto me-2 lg:m-0">
+            <div className="ms-auto lg:m-0 lg:flex-1 lg:min-w-0 lg:max-w-2xl">
               <GlobalSearch />
             </div>
             <button
-              className="hidden lg:flex items-center gap-1 px-3 py-2 rounded-md border border-transparent"
+              className="hidden lg:flex items-center gap-1.5 h-11 px-3 shrink-0 rounded-full whitespace-nowrap transition-colors hover:bg-primary/10 hover:text-primary"
               onClick={() => setIsLocationModalOpen(true)}
             >
               <MapPinIcon
-                size={16}
-                className="shrink-0"
+                size={18}
+                className="shrink-0 text-primary"
                 title={locationText ? locationText : t("addLocation")} />
               <p
-                className="text-sm"
+                className="text-sm font-medium"
                 title={locationText ? locationText : t("addLocation")}
               >
                 {locationText
@@ -240,7 +240,7 @@ const HomeHeader = ({ cityData }) => {
                 />
 
                 <button
-                  className="bg-primary px-2 xl:px-4 py-2 items-center text-white rounded-md  flex gap-1"
+                  className="flex items-center justify-center gap-1.5 h-11 min-w-11 px-3 xl:px-5 rounded-full bg-primary text-white text-sm font-semibold whitespace-nowrap shadow-md shadow-primary/25 transition hover:brightness-110 hover:shadow-lg hover:shadow-primary/30"
                   disabled={IsAdListingClicked}
                   onClick={handleAdListing}
                   title={t("adListing")}

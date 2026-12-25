@@ -24,14 +24,15 @@ const getFeaturedSections = async (location, langCode, module) => {
   }
 };
 
-const FeaturedSectionsSection = async ({ langCode, module, bannerMap }) => {
+const FeaturedSectionsSection = async ({ langCode, module, bannerMap, children }) => {
   const location = await getLocationCookie();
   const featuredData = await getFeaturedSections(location, langCode, module);
 
   const allEmpty =
     !featuredData?.length ||
     featuredData.every((ele) => ele?.section_data?.length === 0);
-  if (allEmpty) return null;
+  // children sit between the collections, so still show them when there are none
+  if (allEmpty) return children;
 
   return (
     <FeaturedSections
@@ -41,7 +42,9 @@ const FeaturedSectionsSection = async ({ langCode, module, bannerMap }) => {
       bannerMap={bannerMap}
       cityData={location}
       kmRange={Number(location?.kmRange) || 0}
-    />
+    >
+      {children}
+    </FeaturedSections>
   );
 };
 

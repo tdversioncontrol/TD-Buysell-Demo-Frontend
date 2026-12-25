@@ -48,13 +48,17 @@ const AuthActions = ({
 
   return (
     <>
-      <button onClick={() => setIsLoginOpen(true)} title={t("login")}>
+      <button
+        onClick={() => setIsLoginOpen(true)}
+        title={t("login")}
+        className="h-11 px-3 rounded-full text-sm font-semibold whitespace-nowrap transition-colors hover:bg-primary/10 hover:text-primary"
+      >
         {truncate(t("login"), 12)}
       </button>
-      <span className="border-l h-6 self-center"></span>
       <button
         onClick={() => setIsRegisterModalOpen(true)}
         title={t("register")}
+        className="h-11 px-4 rounded-full border border-primary/40 text-primary text-sm font-semibold whitespace-nowrap transition-colors hover:border-primary hover:bg-primary/10"
       >
         {truncate(t("register"), 12)}
       </button>
