@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import BlogCard from "@/components/common/BlogCard";
 import { useSelector } from "react-redux";
 import { getIsRtl } from "@/store/slices/languageSlice.js";
+import { landingEyebrowClass, landingSectionClass, landingTitleClass } from "@/features/marketing/landingStyles";
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
 
 const OurBlogsCarousel = ({ blogs }) => {
@@ -28,61 +29,58 @@ const OurBlogsCarousel = ({ blogs }) => {
   }, [api]);
 
   return (
-    <section className="py-28 bg-muted" id="ourBlogs">
+    <section className={landingSectionClass} id="ourBlogs">
       <div className="container">
-        <div className="flex items-center flex-col gap-6">
-          <p className="outlinedSecHead">{t("ourBlog")}</p>
-          <h1 className="landingSecHeader">
-            {t("masteringMarketplace")}
-            <br />
-            {t("withOurBlog")}
-          </h1>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div className="flex flex-col gap-5">
+            <p className={landingEyebrowClass}>{t("ourBlog")}</p>
+            <h1 className={landingTitleClass}>
+              {t("masteringMarketplace")}
+              <br />
+              {t("withOurBlog")}
+            </h1>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              onClick={() => api?.scrollTo(current - 1)}
+              className="flex items-center justify-center size-11 rounded-full border border-primary/20 bg-white text-primary transition-colors enabled:hover:bg-primary enabled:hover:text-white disabled:opacity-40 disabled:cursor-default"
+              disabled={!api?.canScrollPrev()}
+            >
+              <ArrowLeftIcon
+                weight="bold"
+                size={20}
+                className={isRTL ? "rotate-180" : ""}
+              />
+            </button>
+            <button
+              onClick={() => api?.scrollTo(current + 1)}
+              className="flex items-center justify-center size-11 rounded-full border border-primary/20 bg-white text-primary transition-colors enabled:hover:bg-primary enabled:hover:text-white disabled:opacity-40 disabled:cursor-default"
+              disabled={!api?.canScrollNext()}
+            >
+              <ArrowRightIcon
+                size={20} weight="bold"
+                className={isRTL ? "rotate-180" : ""}
+              />
+            </button>
+          </div>
         </div>
         <Carousel
           key={isRTL ? "rtl" : "ltr"}
-          className="w-full mt-20"
+          className="w-full mt-8 sm:mt-12"
           setApi={setApi}
           opts={{ align: "start", direction: isRTL ? "rtl" : "ltr" }}
         >
-          <CarouselContent className="-ml-3 md:-ml-[30px]">
+          <CarouselContent className="-ml-3 md:-ml-5 py-2">
             {blogs.map((blog) => (
               <CarouselItem
                 key={blog?.id}
-                className="sm:basis-1/2 xl:basis-1/3 pl-3 md:pl-[30px]"
+                className="sm:basis-1/2 xl:basis-1/3 pl-3 md:pl-5"
               >
-                <BlogCard blog={blog} />
+                <BlogCard blog={blog} variant="landing" />
               </CarouselItem>
             ))}
           </CarouselContent>
         </Carousel>
-
-        <div className="flex items-center justify-center mt-[30px] gap-4">
-          <button
-            onClick={() => api?.scrollTo(current - 1)}
-            className={`bg-primary p-2 rounded ${!api?.canScrollPrev() ? "opacity-65 cursor-default" : ""
-              }`}
-            disabled={!api?.canScrollPrev()}
-          >
-            <ArrowLeftIcon
-              weight="bold"
-              size={24}
-              color="white"
-              className={isRTL ? "rotate-180" : ""}
-            />
-          </button>
-          <button
-            onClick={() => api?.scrollTo(current + 1)}
-            className={`bg-primary p-2 rounded ${!api?.canScrollNext() ? "opacity-65 cursor-default" : ""
-              }`}
-            disabled={!api?.canScrollNext()}
-          >
-            <ArrowRightIcon
-              size={24} weight="bold"
-              color="white"
-              className={isRTL ? "rotate-180" : ""}
-            />
-          </button>
-        </div>
       </div>
     </section>
   );

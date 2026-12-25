@@ -20,6 +20,12 @@ import LandingAdEditSearchAutocomplete from "@/features/location/LandingAdEditSe
 import { useNavigate } from "@/hooks/useNavigate";
 import { ArrowRightIcon, GpsFixIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
 
+const HERO_COLUMNS = [
+  [Img1, Img2],
+  [Img4, Img5],
+  [Img6, Img3],
+];
+
 const AnythingYouWant = () => {
   const companyName = useSelector(getCompanyName);
   const [selectedCity, setSelectedCity] = useState(getCityDataClient);
@@ -53,100 +59,70 @@ const AnythingYouWant = () => {
     <>
       <section
         id="anythingYouWant"
-        className="py-28 bg-muted flex items-center justify-center"
+        className="scroll-mt-16 py-10 sm:py-16 xl:py-20 bg-linear-to-br from-primary/15 via-primary/5 to-transparent"
       >
-        <div className="container relative">
-          <div className="flex flex-col items-center gap-6 text-center">
-            <div className="flex flex-col items-center font-bold text-4xl lg:text-5xl gap-3 relative">
-              <h1 className="flex flex-column items-center relative z-10 after:content-[''] after:absolute after:bg-primary after:h-[40%] after:w-full after:z-[-1] after:bottom-0">
-                {t("buySell")}
-              </h1>
+        <div className="container grid grid-cols-1 lg:grid-cols-2 items-center gap-10 xl:gap-16">
+          {/* z-10 keeps the location suggestions above the photos */}
+          <div className="relative z-10 flex flex-col items-start gap-6">
+            <div className="flex flex-col font-extrabold tracking-tight leading-tight text-4xl sm:text-5xl xl:text-6xl">
+              <h1 className="text-primary">{t("buySell")}</h1>
               <h1>{t("anythingYouWant")}</h1>
             </div>
-            <p className="text-sm font-light md:w-1/2">
+            <p className="max-w-xl text-base sm:text-lg text-muted-foreground">
               {t("discoverEndlessPossibilitiesAt")} {companyName}{" "}
               {t("goToMarketplace")}
             </p>
-            <div className="space-between gap-3 rounded border w-full lg:w-[60%] bg-white py-2 ltr:pr-2 rtl:pl-2 relative">
+            <div className="space-between gap-2 w-full max-w-xl rounded-full bg-white p-2 ltr:pl-3 rtl:pr-3 shadow-xl shadow-primary/15 ring-1 ring-primary/15 transition focus-within:ring-2 focus-within:ring-primary">
               <LandingAdEditSearchAutocomplete
                 saveOnSuggestionClick={false}
                 setSelectedLocation={setSelectedCity}
               />
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 shrink-0">
                 {IsBrowserSupported && (
                   <button
-                    className="flex items-center gap-2"
+                    className="flex items-center justify-center size-11 rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary/20"
                     onClick={() => setIsLocationModalOpen(true)}
                   >
                     <GpsFixIcon size={22} weight="fill" />
                   </button>
                 )}
                 <button
-                  className="flex items-center gap-2 bg-primary px-3 py-1.5 rounded text-white"
+                  className="flex items-center justify-center gap-2 h-11 min-w-11 md:px-5 rounded-full bg-primary text-white font-semibold transition-opacity hover:opacity-90"
                   onClick={handleSearchLocation}
                 >
-                  <MagnifyingGlassIcon size={22} weight="bold" />
+                  <MagnifyingGlassIcon size={20} weight="bold" />
                   <span className="hidden md:block">{t("search")}</span>
                 </button>
               </div>
-              <CustomLink
-                href="/"
-                className="hidden sm:flex items-center gap-2 text-destructive"
-              >
-                <span className="whitespace-nowrap">{t("skip")}</span>
-                <ArrowRightIcon size={16} className="rtl:scale-x-[-1]" weight="bold" />
-              </CustomLink>
             </div>
             <CustomLink
               href="/"
-              className="sm:hidden flex items-center gap-2 text-destructive"
+              className="group flex items-center gap-2 font-semibold text-primary"
             >
               <span className="whitespace-nowrap">{t("skip")}</span>
-              <ArrowRightIcon size={16} className="rtl:scale-x-[-1]" weight="bold" />
+              <ArrowRightIcon size={16} className="rtl:scale-x-[-1] transition-transform ltr:group-hover:translate-x-1 rtl:group-hover:-translate-x-1" weight="bold" />
             </CustomLink>
           </div>
-          <CustomImage
-            src={Img1}
-            className="hidden xl:block absolute xl:-top-[38%] xl:ltr:left-[3%] xl:rtl:right-[3%] xl:w-27.5 rounded-full"
-            height={135}
-            width={90}
-            alt="landing page image 1"
-          />
-          <CustomImage
-            src={Img2}
-            className="hidden xl:block absolute xl:top-[38%] xl:ltr:left-[9%] xl:rtl:right-[9%] xl:w-27.5 rounded-full"
-            height={135}
-            width={90}
-            alt="landing page image 2"
-          />
-          <CustomImage
-            src={Img3}
-            className="hidden xl:block absolute xl:top-[120%] xl:ltr:left-[3%] xl:rtl:right-[3%] xl:w-27.5 rounded-full"
-            height={90}
-            width={90}
-            alt="landing page image 3"
-          />
-          <CustomImage
-            src={Img4}
-            className="hidden xl:block absolute xl:-top-[38%] xl:ltr:right-[3%] xl:rtl:left-[3%] xl:w-27.5 rounded-full"
-            height={135}
-            width={90}
-            alt="landing page image 4"
-          />
-          <CustomImage
-            src={Img5}
-            className="hidden xl:block absolute xl:top-[38%] xl:ltr:right-[9%] xl:rtl:left-[9%] xl:w-27.5 rounded-full"
-            height={90}
-            width={90}
-            alt="landing page image 5"
-          />
-          <CustomImage
-            src={Img6}
-            className="hidden xl:block absolute xl:top-[109%] xl:ltr:right-[3%] xl:rtl:left-[3%] xl:w-27.5 rounded-full"
-            height={0}
-            width={0}
-            alt="landing page image 6"
-          />
+          <div className="grid grid-cols-3 gap-3 sm:gap-4">
+            {HERO_COLUMNS.map((images, column) => (
+              <div
+                key={column}
+                className={`flex flex-col gap-3 sm:gap-4 ${column === 1 ? "lg:translate-y-8" : ""}`}
+              >
+                {images.map((image, row) => (
+                  <CustomImage
+                    key={row}
+                    src={image}
+                    width={320}
+                    height={400}
+                    sizes="(max-width: 1024px) 33vw, 220px"
+                    className={`w-full aspect-4/5 object-cover rounded-2xl sm:rounded-3xl shadow-lg shadow-primary/10 ${row > 0 ? "hidden sm:block" : ""}`}
+                    alt={`landing page image ${column * 2 + row + 1}`}
+                  />
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
       <LocationModal

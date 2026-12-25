@@ -6,34 +6,34 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { useTranslation } from "@/lang/useTranslation";
+import { landingEyebrowClass, landingSectionClass, landingTitleClass } from "@/features/marketing/landingStyles";
 
 const QuickAnswersAccordion = ({ faqs }) => {
   const { t } = useTranslation();
   return (
-    <section className="py-28" id="faq">
-      <div className="container">
-        <div className="flex items-center flex-col gap-6">
-          <p className="outlinedSecHead">{t("navigating")}</p>
-          <h1 className="landingSecHeader">{t("quickAnswers")}</h1>
+    <section className={`${landingSectionClass} bg-primary/5`} id="faq">
+      <div className="container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        <div className="lg:col-span-4 lg:sticky lg:top-32 self-start flex flex-col gap-5">
+          <p className={landingEyebrowClass}>{t("navigating")}</p>
+          <h1 className={landingTitleClass}>{t("quickAnswers")}</h1>
         </div>
-        <div className="flex flex-col gap-4 md:gap-8 mt-20">
+        <div className="lg:col-span-8 flex flex-col gap-3">
           {faqs.map((faq) => (
             <Accordion
               type="single"
               collapsible
-              className="border rounded-md overflow-hidden"
+              className="rounded-2xl border border-primary/10 bg-white overflow-hidden transition-colors hover:border-primary/40"
               key={faq?.id}
             >
               <AccordionItem value={faq?.id} className="border-none group">
                 <AccordionTrigger
-                  className="text-start font-bold text-base px-4 hover:no-underline bg-transparent
-                    group-data-[state=open]:bg-muted group-data-[state=open]:text-primary
-                    group-data-[state=open]:border-b"
+                  className="gap-4 px-5 text-start text-base font-semibold hover:no-underline hover:text-primary
+                    group-data-[state=open]:text-primary"
                 >
                   {faq?.translated_question || faq?.question}
                 </AccordionTrigger>
-                <AccordionContent className="bg-muted p-4">
-                  <p className="text-base">
+                <AccordionContent className="px-5 pb-5">
+                  <p className="text-base leading-relaxed text-muted-foreground">
                     {faq?.translated_answer || faq?.answer}
                   </p>
                 </AccordionContent>

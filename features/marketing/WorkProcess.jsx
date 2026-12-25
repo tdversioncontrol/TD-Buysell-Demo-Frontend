@@ -1,9 +1,8 @@
 "use client";
 import { useTranslation } from "@/lang/useTranslation";
-import Arrow from "@/public/assets/Arrow.svg";
 import { useSelector } from "react-redux";
 import { settingsData } from "@/store/slices/settingSlice";
-import CustomImage from "@/components/common/CustomImage";
+import { landingEyebrowClass, landingSectionClass, landingTitleClass } from "@/features/marketing/landingStyles";
 import { workProcessSteps } from "@/lib/constants";
 
 const WorkProcess = () => {
@@ -11,41 +10,30 @@ const WorkProcess = () => {
   const settings = useSelector(settingsData);
 
   return (
-    <section className="py-28" id="work_process">
+    <section className={landingSectionClass} id="work_process">
       <div className="container">
-        <div className="flex items-center flex-col gap-6">
-          <p className="outlinedSecHead">
+        <div className="flex flex-col items-center gap-5 text-center">
+          <p className={landingEyebrowClass}>
             {t("how")} {settings?.company_name} {t("getsYouResults")}
           </p>
-          <h1 className="landingSecHeader">
+          <h1 className={landingTitleClass}>
             {t("unravelingThe")} {settings?.company_name} <br />{" "}
             {t("workProcess")}
           </h1>
         </div>
-        <div className="mt-20">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-            {workProcessSteps.map((step, index) => (
-              <div
-                key={step.id}
-                className="flex flex-col items-center gap-4 relative"
-              >
-                {index !== workProcessSteps.length - 1 && (
-                  <CustomImage
-                    src={Arrow}
-                    alt="arrow"
-                    width={128}
-                    height={22}
-                    className="absolute hidden w-32 top-[5%] lg:block lg:-right-[34%] xl:-right-[30%] 2xl:-right-[25%] rtl:right-auto lg:rtl:-left-[34%] xl:rtl:-left-[30%] 2xl:rtl:-left-[25%] rtl:scale-x-[-1]"
-                  />
-                )}
-                <span className="flex items-center justify-center text-white font-bold w-[40px] h-[40px] bg-primary rounded-full">
-                  {step.id}
-                </span>
-                <h5 className="font-bold">{t(step.title)}</h5>
-                <p>{t(step.description)}</p>
-              </div>
-            ))}
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-10 sm:mt-14">
+          {workProcessSteps.map((step) => (
+            <div
+              key={step.id}
+              className="group flex flex-col gap-3 p-6 xl:p-8 rounded-3xl border border-primary/10 bg-primary/5 transition duration-300 hover:-translate-y-1 hover:bg-white hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10"
+            >
+              <span className="flex items-center justify-center size-12 mb-3 rounded-2xl bg-primary text-white text-xl font-bold shadow-md shadow-primary/25">
+                {step.id}
+              </span>
+              <h5 className="text-lg font-bold">{t(step.title)}</h5>
+              <p className="text-muted-foreground leading-relaxed">{t(step.description)}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
