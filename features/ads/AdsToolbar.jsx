@@ -16,6 +16,7 @@ import { useNavigate } from "@/hooks/useNavigate";
 import { useAdsBasePath } from "@/hooks/useAdsBasePath";
 import { useTranslation } from "@/lang/useTranslation";
 import FilterDrawer from "@/features/filter/FilterDrawer";
+import FilterBar from "@/features/filter/FilterBar";
 
 const SORT_OPTIONS = [
   { value: "default", label: "default" },
@@ -53,16 +54,17 @@ const AdsToolbar = ({ customFields }) => {
   };
 
   return (
-    <div className="flex justify-between items-center">
-      <div className="flex items-center gap-2">
+    <div className="flex justify-between items-center gap-3 p-2.5 sm:p-3 rounded-2xl sm:rounded-3xl border border-primary/10 bg-white shadow-lg shadow-primary/5">
+      <FilterBar customFields={customFields} />
+      <div className="flex items-center gap-2 min-w-0 lg:shrink-0 lg:ms-auto">
         <FilterDrawer customFields={customFields} />
-        <div className="flex flex-col md:flex-row items-start md:items-center gap-2">
-          <div className="hidden md:flex gap-2 items-center whitespace-nowrap">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="hidden md:flex lg:hidden xl:flex text-sm text-muted-foreground gap-2 items-center whitespace-nowrap">
             <ArrowsDownUpIcon weight="bold" />
             {t("sortBy")}
           </div>
           <Select value={sortBy} onValueChange={handleSortBy}>
-            <SelectTrigger className="font-semibold">
+            <SelectTrigger className="h-11 min-w-0 gap-2 [&>span]:block [&>span]:truncate [&>svg]:shrink-0 rounded-full border-primary/15 px-4 text-sm font-semibold">
               <SelectValue placeholder={t("sortBy")} className="font-semibold" />
             </SelectTrigger>
             <SelectContent>
@@ -77,11 +79,11 @@ const AdsToolbar = ({ customFields }) => {
           </Select>
         </div>
       </div>
-      <div className="flex items-center gap-1">
+      <div className="flex items-center shrink-0 gap-1 p-1 rounded-full bg-primary/5">
         <button
           onClick={() => dispatch(setAdsView("list"))}
           aria-label={t("list")}
-          className={`text-muted-foreground p-2 sm:p-3 rounded-full ${view === "list" ? "bg-primary text-white" : ""
+          className={`p-2 rounded-full transition-colors ${view === "list" ? "bg-primary text-white" : "text-muted-foreground hover:text-primary"
             }`}
         >
           <RowsIcon className="size-4 sm:size-5" weight={view === "list" ? "fill" : "regular"} />
@@ -89,7 +91,7 @@ const AdsToolbar = ({ customFields }) => {
         <button
           onClick={() => dispatch(setAdsView("grid"))}
           aria-label={t("grid")}
-          className={`text-muted-foreground p-2 sm:p-3 rounded-full ${view === "grid" ? "bg-primary text-white" : ""
+          className={`p-2 rounded-full transition-colors ${view === "grid" ? "bg-primary text-white" : "text-muted-foreground hover:text-primary"
             }`}
         >
           <SquaresFourIcon className="size-4 sm:size-5" weight={view === "grid" ? "fill" : "regular"} />

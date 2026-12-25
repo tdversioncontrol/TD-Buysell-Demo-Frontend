@@ -7,6 +7,16 @@ import LandingMobileMenu from "@/features/navigation/landing/LandingMobileMenu";
 import { useState, useEffect } from "react";
 import CustomImage from "@/components/common/CustomImage";
 
+const navItems = [
+  { id: "anythingYouWant", label: "home" },
+  { id: "work_process", label: "whyChooseUs" },
+  { id: "faq", label: "faqs" },
+  { id: "ourBlogs", label: "blog" },
+];
+
+const islandClass =
+  "pointer-events-auto flex items-center h-16 lg:h-18 rounded-full bg-white/95 backdrop-blur-md border border-primary/10 shadow-lg shadow-primary/10";
+
 const LandingHeader = () => {
   const { t } = useTranslation();
   const settings = useSelector(settingsData);
@@ -51,57 +61,42 @@ const LandingHeader = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md">
-        <nav className="border-b border-primary/15">
-          <div className="container py-3 lg:py-4 lg:flex lg:items-center lg:justify-between">
-            <div className="flex w-full lg:w-auto items-center justify-between">
+      {/* Floats over the first section; only the white islands take clicks */}
+      <header className="sticky top-0 z-50 h-24 lg:h-26 -mb-24 lg:-mb-26 pt-3 lg:pt-4 pointer-events-none">
+        <div className="container">
+          <nav className="flex items-center justify-between gap-6">
+            <div className={`${islandClass} px-5 lg:px-6`}>
               <CustomImage
                 src={settings?.header_logo}
-                className="w-full h-13 object-contain ltr:object-left rtl:object-right max-w-48.75"
+                className="w-36 lg:w-40 h-10 lg:h-11 object-contain ltr:object-left rtl:object-right"
                 alt="logo"
                 width={195}
                 height={52}
               />
-
-              <LandingMobileMenu
-                isOpen={isShowMobileMenu}
-                setIsOpen={setIsShowMobileMenu}
-                activeSection={activeSection}
-              />
             </div>
-            <div className="hidden lg:flex">
-              <ul className="flex items-center gap-1 p-1 rounded-full bg-muted">
-                <li
-                  className={`flex items-center h-10 px-4 rounded-full text-sm font-medium cursor-pointer transition-all duration-200 ${activeSection === "anythingYouWant" ? "bg-primary text-white shadow-md shadow-primary/25" : "hover:text-primary"}`}
-                  onClick={() => scrollToSection("anythingYouWant")}
-                >
-                  {t("home")}
-                </li>
-                <li
-                  className={`flex items-center h-10 px-4 rounded-full text-sm font-medium cursor-pointer transition-all duration-200 ${activeSection === "work_process" ? "bg-primary text-white shadow-md shadow-primary/25" : "hover:text-primary"}`}
-                  onClick={() => scrollToSection("work_process")}
-                >
-                  {t("whyChooseUs")}
-                </li>
-                <li
-                  className={`flex items-center h-10 px-4 rounded-full text-sm font-medium cursor-pointer transition-all duration-200 ${activeSection === "faq" ? "bg-primary text-white shadow-md shadow-primary/25" : "hover:text-primary"}`}
-                  onClick={() => scrollToSection("faq")}
-                >
-                  {t("faqs")}
-                </li>
-                <li
-                  className={`flex items-center h-10 px-4 rounded-full text-sm font-medium cursor-pointer transition-all duration-200 ${activeSection === "ourBlogs" ? "bg-primary text-white shadow-md shadow-primary/25" : "hover:text-primary"}`}
-                  onClick={() => scrollToSection("ourBlogs")}
-                >
-                  {t("blog")}
-                </li>
+            <LandingMobileMenu
+              isOpen={isShowMobileMenu}
+              setIsOpen={setIsShowMobileMenu}
+              activeSection={activeSection}
+            />
+            <div className="hidden lg:flex items-center gap-3">
+              <ul className={`${islandClass} gap-1 px-2.5`}>
+                {navItems.map((item) => (
+                  <li
+                    key={item.id}
+                    className={`flex items-center h-13 px-6 rounded-full font-semibold whitespace-nowrap cursor-pointer transition-colors duration-200 ${activeSection === item.id ? "bg-primary text-white" : "text-foreground/70 hover:text-primary hover:bg-primary/10"}`}
+                    onClick={() => scrollToSection(item.id)}
+                  >
+                    {t(item.label)}
+                  </li>
+                ))}
               </ul>
+              <div className={`${islandClass} px-3 empty:hidden`}>
+                <LanguageDropdown />
+              </div>
             </div>
-            <div className="hidden lg:flex">
-              <LanguageDropdown />
-            </div>
-          </div>
-        </nav>
+          </nav>
+        </div>
       </header>
     </>
   );

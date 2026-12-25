@@ -1,19 +1,12 @@
 import { Suspense } from "react";
-import BreadCrumb from "@/components/common/BreadCrumb";
 import CategoriesSection from "@/features/categories/CategoriesSection";
 import { CategoriesHeading } from "@/features/categories/CategoriesList";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const CategoriesListSkeleton = () => (
-  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-    {Array.from({ length: 9 }).map((_, index) => (
-      <div key={index} className="flex items-center gap-3 p-3 border rounded-xl">
-        <Skeleton className="size-10 rounded-lg shrink-0" />
-        <div className="flex-1 flex flex-col gap-2">
-          <Skeleton className="h-4 w-2/3" />
-          <Skeleton className="h-3 w-1/3" />
-        </div>
-      </div>
+  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+    {Array.from({ length: 12 }).map((_, index) => (
+      <Skeleton key={index} className="h-40 sm:h-52 rounded-3xl" />
     ))}
   </div>
 );
@@ -21,9 +14,8 @@ const CategoriesListSkeleton = () => (
 const Categories = ({ langCode, module }) => {
   return (
     <>
-      <BreadCrumb items={[{ nameKey: "categories" }]} />
-      <div className="container mt-8 mb-12">
-        <CategoriesHeading module={module} />
+      <CategoriesHeading module={module} />
+      <div className="container mt-6 mb-12">
         <Suspense fallback={<CategoriesListSkeleton />}>
           <CategoriesSection langCode={langCode} module={module} />
         </Suspense>

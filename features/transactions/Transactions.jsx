@@ -145,10 +145,10 @@ const Transactions = () => {
           </div>
 
           {/* Desktop table */}
-          <div className="hidden md:block overflow-hidden border rounded-2xl">
-            <Table>
-              <TableHeader className="bg-muted">
-                <TableRow className="text-xs sm:text-sm">
+          <div className="hidden md:block">
+            <Table className="border-separate border-spacing-y-3">
+              <TableHeader>
+                <TableRow className="text-xs sm:text-sm border-none hover:bg-transparent">
                   <TableHead>{t("id")}</TableHead>
                   <TableHead>{t("paymentMethod")}</TableHead>
                   <TableHead>{t("transactionId")}</TableHead>
@@ -162,7 +162,7 @@ const Transactions = () => {
                 {transactions.map((transaction) => (
                   <TableRow
                     key={transaction?.id}
-                    className="hover:bg-muted text-center"
+                    className="group border-none hover:bg-transparent text-center [&>td]:bg-primary/5 [&>td]:py-5 [&>td]:transition-colors hover:[&>td]:bg-primary/10 ltr:[&>td:first-child]:rounded-l-2xl ltr:[&>td:last-child]:rounded-r-2xl rtl:[&>td:first-child]:rounded-r-2xl rtl:[&>td:last-child]:rounded-l-2xl"
                   >
                     <TableCell>{transaction?.id}</TableCell>
                     <TableCell>{transaction?.payment_gateway}</TableCell>

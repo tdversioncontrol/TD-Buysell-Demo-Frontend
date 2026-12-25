@@ -43,17 +43,17 @@ const BlogCardSkeletonItem = () => (
 export const OurBlogsSkeleton = () => {
   return (
     <section className={landingSectionClass} id="ourBlogs">
-      <div className="container">
-        <div className="flex flex-col gap-5">
+      <div className="container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 lg:items-center">
+        <div className="lg:order-last lg:col-span-4 flex flex-col gap-5">
           <Skeleton className="h-9 w-32 rounded-full" />
           <Skeleton className="h-12 w-100 max-w-full" />
         </div>
-        <div className="w-full mt-8 sm:mt-12 py-2 overflow-hidden">
+        <div className="w-full min-w-0 lg:col-span-8 py-2 overflow-hidden">
           <div className="flex -ml-3 md:-ml-5">
             {Array.from({ length: 6 }).map((_, i) => (
               <div
                 key={i}
-                className="min-w-0 shrink-0 grow-0 sm:basis-1/2 xl:basis-1/3 pl-3 md:pl-5 basis-full"
+                className="min-w-0 shrink-0 grow-0 sm:basis-1/2 pl-3 md:pl-5 basis-full"
               >
                 <BlogCardSkeletonItem />
               </div>

@@ -8,26 +8,24 @@ import CustomImage from "@/components/common/CustomImage";
 const PopularPosts = ({ popularPosts = [] }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col border rounded-2xl">
-      <div className="p-4 border-b">
-        <p className="font-bold">{t("popularPosts")}</p>
-      </div>
-      <div className="flex flex-col gap-2">
+    <section className="flex flex-col gap-5 rounded-3xl bg-primary/5 p-5 sm:p-8">
+      <h2 className="text-2xl font-bold tracking-tight">{t("popularPosts")}</h2>
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {popularPosts.length > 0 ? (
           popularPosts.map((popularBlog) => (
             <CustomLink
               key={popularBlog?.id}
               href={`/blogs/${popularBlog?.slug}`}
-              className="flex gap-3 px-4 py-2 items-center"
+              className="group flex gap-3 items-center rounded-2xl bg-white p-3 transition-shadow hover:shadow-lg hover:shadow-primary/10"
             >
               <CustomImage
                 src={popularBlog?.image}
                 alt={popularBlog?.title}
-                height={48}
-                width={64}
-                className="aspect-64/48 rounded-lg object-cover"
+                height={80}
+                width={80}
+                className="size-20 shrink-0 rounded-xl object-cover"
               />
-              <p className="line-clamp-3 font-medium">
+              <p className="line-clamp-3 font-semibold text-sm transition-colors group-hover:text-primary">
                 {popularBlog?.translated_title || popularBlog?.title}
               </p>
             </CustomLink>
@@ -38,7 +36,7 @@ const PopularPosts = ({ popularPosts = [] }) => {
           </div>
         )}
       </div>
-    </div>
+    </section>
   );
 };
 

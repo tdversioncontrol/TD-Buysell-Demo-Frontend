@@ -2,10 +2,8 @@
 import CustomLink from "@/components/common/CustomLink";
 import { useTranslation } from "@/lang/useTranslation";
 import { getBlogCategoriesApi } from "@/lib/api";
-import { CaretRightIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { useParams } from "next/navigation";
-import NoData from "@/components/empty-states/NoData";
 
 // Page 1 is server-fetched (sections/BlogCategorySection); this owns "view all".
 const BlogCategory = ({
@@ -42,41 +40,35 @@ const BlogCategory = ({
     };
 
     return (
-        <div className="flex flex-col border rounded-2xl">
-            <div className="p-4">
-                <p className="font-bold">{t("category")}</p>
-            </div>
-            <div className="border-b w-full" />
-            <div className="flex flex-col">
-                {categories.length === 0 ? (
-                    <NoData title={t("noCategoryFound")} />
-                ) : (
-                    <div className="flex flex-col gap-3 p-4">
-                        {categories.map((cat) => {
-                            const isActive = activeCategorySlug === cat?.slug;
-                            return (
-                                <CustomLink
-                                    href={`/blogs/category/${cat?.slug}${tag ? `?tag=${tag}` : ""}`}
-                                    key={cat?.id}
-                                    className={`flex items-center justify-between px-2 py-1.5 rounded-md text-sm transition-colors ${isActive ? "bg-primary/10 text-primary font-semibold" : "hover:bg-primary/10"}`}
-                                >
-                                    <span>{cat?.translated_name}</span>
-                                    {!isActive && <CaretRightIcon size={14} weight="bold" className="shrink-0 text-muted-foreground" />}
-                                </CustomLink>
-                            );
-                        })}
-                        {hasMore && (
-                            <button
-                                onClick={handleLoadMore}
-                                disabled={isLoadMore}
-                                className="text-sm text-primary font-medium px-2 text-left hover:underline disabled:opacity-50"
+        <div className="flex flex-wrap items-center gap-2">
+            <p className="text-sm text-white/70 ltr:mr-2 rtl:ml-2">{t("category")}</p>
+            {categories.length === 0 ? (
+                <p className="text-sm">{t("noCategoryFound")}</p>
+            ) : (
+                <>
+                    {categories.map((cat) => {
+                        const isActive = activeCategorySlug === cat?.slug;
+                        return (
+                            <CustomLink
+                                href={`/blogs/category/${cat?.slug}${tag ? `?tag=${tag}` : ""}`}
+                                key={cat?.id}
+                                className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors ${isActive ? "bg-white text-primary" : "bg-white/15 hover:bg-white/25"}`}
                             >
-                                {isLoadMore ? t("loading") : t("viewMore")}
-                            </button>
-                        )}
-                    </div>
-                )}
-            </div>
+                                {cat?.translated_name}
+                            </CustomLink>
+                        );
+                    })}
+                    {hasMore && (
+                        <button
+                            onClick={handleLoadMore}
+                            disabled={isLoadMore}
+                            className="text-sm font-semibold px-2 underline underline-offset-4 disabled:opacity-50"
+                        >
+                            {isLoadMore ? t("loading") : t("viewMore")}
+                        </button>
+                    )}
+                </>
+            )}
         </div>
     );
 };

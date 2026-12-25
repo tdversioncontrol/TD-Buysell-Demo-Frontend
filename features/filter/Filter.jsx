@@ -14,21 +14,23 @@ import ExtraDetailsFilter from "@/features/filter/ExtraDetailsFilter";
 import { cn } from "@/lib/utils";
 import { useAdsFilters } from "@/features/filter/hooks/useAdsFilters";
 
+export const hasFilterableFields = (customFields) =>
+  customFields &&
+  customFields.length > 0 &&
+  customFields.some(
+    (field) =>
+      field.type === "checkbox" ||
+      field.type === "radio" ||
+      field.type === "dropdown"
+  );
+
 const Filter = ({ customFields }) => {
   const { t } = useTranslation();
   // Built here rather than taken as a prop: URLSearchParams isn't serializable
   // across the server/client boundary, and the server shell renders this.
   const { initialExtraDetails, searchParams, query } = useAdsFilters();
   const newSearchParams = new URLSearchParams(searchParams);
-  const isShowCustomfieldFilter =
-    customFields &&
-    customFields.length > 0 &&
-    customFields.some(
-      (field) =>
-        field.type === "checkbox" ||
-        field.type === "radio" ||
-        field.type === "dropdown"
-    );
+  const isShowCustomfieldFilter = hasFilterableFields(customFields);
 
   return (
     <div className="w-full border rounded-2xl overflow-hidden">

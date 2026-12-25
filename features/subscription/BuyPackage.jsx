@@ -1,15 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { assigFreePackageApi, getPackageApi, getPaymentSettingsApi } from "@/lib/api";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
 import { useTranslation } from "@/lang/useTranslation";
-import { getIsRtl } from "@/store/slices/languageSlice";
 import { useSelector } from "react-redux";
 import { getIsLoggedIn } from "@/store/slices/authSlice";
 import { setIsLoginOpen } from "@/store/slices/globalStateSlice";
@@ -26,7 +18,6 @@ import PaymentModal from "@/features/subscription/payment-modal/PaymentModal";
 
 const BuyPackage = ({ categoryId, isFeaturedPlan, listingType }) => {
   const { t } = useTranslation();
-  const isRTL = useSelector(getIsRtl);
   const { navigate } = useNavigate();
   const { lang: langCode } = useParams();
 
@@ -164,37 +155,19 @@ const BuyPackage = ({ categoryId, isFeaturedPlan, listingType }) => {
           <h1 className="text-2xl font-bold tracking-tight">{t("adListingPlan")}</h1>
           {
             listingPackages?.length > 0 ?
-              <div className="relative">
-                <Carousel
-                  key={isRTL ? "rtl" : "ltr"}
-                  opts={{
-                    align: "start",
-                    containScroll: "trim",
-                    direction: isRTL ? "rtl" : "ltr",
-                  }}
-                >
-                  <CarouselPrevious className="hidden disabled:hidden md:flex absolute top-1/2 ltr:left-2 rtl:right-2 rtl:scale-x-[-1] -translate-y-1/2 bg-primary text-white rounded-full z-10" />
-                  <CarouselNext className="hidden disabled:hidden md:flex absolute top-1/2 ltr:right-2 rtl:left-2 rtl:scale-x-[-1] -translate-y-1/2 bg-primary text-white rounded-full z-10" />
-                  <CarouselContent
-                    className={`sm:gap-4 ${hasListingDiscount ? "pt-6" : ""}`}
-                  >
-                    {listingPackages?.map((pckg) => (
-                      <CarouselItem
-                        key={pckg.id}
-                        className="basis-[90%] sm:basis-[75%] md:basis-[55%] lg:basis-[45%] xl:basis-[35%] 2xl:basis-[30%]"
-                      >
-                        {pckg.user_purchased_packages?.length > 0 ? (
-                          <PurchasedPlanCard pckg={pckg} />
-                        ) : (
-                          <BuyPackageCard
-                            pckg={pckg}
-                            handlePurchasePackage={handlePurchasePackage}
-                          />
-                        )}
-                      </CarouselItem>
-                    ))}
-                  </CarouselContent>
-                </Carousel>
+              <div className={`grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-5 ${hasListingDiscount ? "gap-y-10 pt-6" : "gap-y-5"}`}>
+                {listingPackages?.map((pckg) => (
+                  <div key={pckg.id} className="min-w-0">
+                    {pckg.user_purchased_packages?.length > 0 ? (
+                      <PurchasedPlanCard pckg={pckg} />
+                    ) : (
+                      <BuyPackageCard
+                        pckg={pckg}
+                        handlePurchasePackage={handlePurchasePackage}
+                      />
+                    )}
+                  </div>
+                ))}
               </div>
               :
               <NoData title={t("noAdListingPlanFound")} />
@@ -211,39 +184,20 @@ const BuyPackage = ({ categoryId, isFeaturedPlan, listingType }) => {
               <h1 className="text-2xl font-bold tracking-tight">{t("featuredAdPlan")}</h1>
               {
                 adPackages.length > 0 ?
-                  <div className="relative">
-                    <Carousel
-                      key={isRTL ? "rtl" : "ltr"}
-                      opts={{
-                        align: "start",
-                        containScroll: "trim",
-                        direction: isRTL ? "rtl" : "ltr",
-                      }}
-                      className="w-full"
-                    >
-                      <CarouselPrevious className="hidden disabled:hidden md:flex absolute top-1/2 ltr:left-2 rtl:right-2 rtl:scale-x-[-1] -translate-y-1/2 bg-primary text-white rounded-full z-10" />
-                      <CarouselNext className="hidden disabled:hidden md:flex absolute top-1/2 ltr:right-2 rtl:left-2 rtl:scale-x-[-1] -translate-y-1/2 bg-primary text-white rounded-full z-10" />
-                      <CarouselContent
-                        className={`sm:gap-4 ${hasAdDiscount ? "pt-6" : ""}`}
-                      >
-                        {adPackages?.map((pckg) => (
-                          <CarouselItem
-                            key={pckg.id}
-                            className="basis-[90%] sm:basis-[75%] md:basis-[55%] lg:basis-[45%] xl:basis-[35%] 2xl:basis-[30%]"
-                          >
-                            {pckg.user_purchased_packages?.length > 0 ? (
-                              <PurchasedPlanCard pckg={pckg} />
-                            ) : (
-                              <BuyPackageCard
-                                pckg={pckg}
-                                handlePurchasePackage={handlePurchasePackage}
-                              />
-                            )}
-                          </CarouselItem>
-                        ))}
-                      </CarouselContent>
-                    </Carousel>
+                  <div className={`grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-5 ${hasAdDiscount ? "gap-y-10 pt-6" : "gap-y-5"}`}>
+                {adPackages?.map((pckg) => (
+                  <div key={pckg.id} className="min-w-0">
+                    {pckg.user_purchased_packages?.length > 0 ? (
+                      <PurchasedPlanCard pckg={pckg} />
+                    ) : (
+                      <BuyPackageCard
+                        pckg={pckg}
+                        handlePurchasePackage={handlePurchasePackage}
+                      />
+                    )}
                   </div>
+                ))}
+              </div>
                   :
                   <NoData title={t('noFeaturedAdPlanfound')} />
               }

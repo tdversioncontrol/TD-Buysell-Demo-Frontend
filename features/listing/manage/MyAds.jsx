@@ -171,8 +171,8 @@ const MyAds = () => {
 
   return (
     <>
-      <div className="hidden md:flex flex-col gap-2 md:flex-row md:items-center md:justify-between py-2 px-4 bg-muted rounded-2xl">
-        <h1 className="font-semibold">
+      <div className="hidden md:flex flex-col gap-2 md:flex-row md:items-center md:justify-between pb-5 border-b">
+        <h1 className="text-2xl font-bold tracking-tight">
           {t("totalAds")} {totalAdsCount}
         </h1>
 
@@ -182,7 +182,7 @@ const MyAds = () => {
             <span className="whitespace-nowrap">{t("sortBy")}</span>
           </div>
           <Select value={sortValue} onValueChange={handleSortChange}>
-            <SelectTrigger className="bg-transparent border-black/23 whitespace-nowrap">
+            <SelectTrigger className="rounded-full h-11 px-4 bg-primary/5 border-transparent whitespace-nowrap">
               <SelectValue placeholder={t("sortBy")} />
             </SelectTrigger>
             <SelectContent align={isRTL ? "start" : "end"}>
@@ -205,7 +205,7 @@ const MyAds = () => {
           </Select>
 
           <Select value={status} onValueChange={handleStatusChange}>
-            <SelectTrigger className="bg-transparent border-black/23">
+            <SelectTrigger className="rounded-full h-11 px-4 bg-primary/5 border-transparent">
               <SelectValue placeholder={t("status")} />
             </SelectTrigger>
             <SelectContent align={isRTL ? "start" : "end"}>
@@ -256,7 +256,7 @@ const MyAds = () => {
         </div>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 mt-7.5 xl:grid-cols-3 gap-3 sm:gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 mt-7.5 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
         {IsLoading ? (
           [...Array(6)].map((_, index) => (
             <AdCardSkeleton key={index} />

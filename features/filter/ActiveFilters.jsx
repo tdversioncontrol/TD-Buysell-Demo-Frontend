@@ -92,35 +92,35 @@ const ActiveFilters = ({ customFields }) => {
         <div className="flex items-center justify-between gap-2">
             <div className="flex gap-2 flex-wrap">
                 {query && (
-                    <Badge variant="outline" className="px-4 text-base font-normal py-2 rounded-full flex items-center gap-2 bg-muted">
+                    <Badge variant="outline" className="ps-4 pe-2 py-1.5 text-sm font-semibold rounded-full flex items-center gap-2 border-transparent bg-primary/10 text-primary">
                         <span>{t("search")}: {query}</span>
                         <XCircleIcon size={22} weight="fill" className="cursor-pointer" onClick={handleClearQuery} />
                     </Badge>
                 )}
 
                 {location && (
-                    <Badge variant="outline" className="px-4 text-base font-normal py-2 rounded-full flex items-center gap-2 bg-muted">
+                    <Badge variant="outline" className="ps-4 pe-2 py-1.5 text-sm font-semibold rounded-full flex items-center gap-2 border-transparent bg-primary/10 text-primary">
                         <span>{t("location")}: {location}</span>
                         <XCircleIcon size={22} weight="fill" className="cursor-pointer" onClick={handleClearLocation} />
                     </Badge>
                 )}
 
                 {Number(km_range) > 0 && (
-                    <Badge variant="outline" className="px-4 text-base font-normal py-2 rounded-full flex items-center gap-2 bg-muted">
+                    <Badge variant="outline" className="ps-4 pe-2 py-1.5 text-sm font-semibold rounded-full flex items-center gap-2 border-transparent bg-primary/10 text-primary">
                         <span>{t("nearByRange")}: {km_range} KM</span>
                         <XCircleIcon size={22} weight="fill" className="cursor-pointer" onClick={handleClearRange} />
                     </Badge>
                 )}
 
                 {date_posted && (
-                    <Badge variant="outline" className="px-4 text-base font-normal py-2 rounded-full flex items-center gap-2 bg-muted">
+                    <Badge variant="outline" className="ps-4 pe-2 py-1.5 text-sm font-semibold rounded-full flex items-center gap-2 border-transparent bg-primary/10 text-primary">
                         <span>{t("datePosted")}: {postedSince}</span>
                         <XCircleIcon size={22} weight="fill" className="cursor-pointer" onClick={handleClearDatePosted} />
                     </Badge>
                 )}
 
                 {isMinPrice && max_price && (
-                    <Badge variant="outline" className="px-4 text-base font-normal py-2 rounded-full flex items-center gap-2 bg-muted">
+                    <Badge variant="outline" className="ps-4 pe-2 py-1.5 text-sm font-semibold rounded-full flex items-center gap-2 border-transparent bg-primary/10 text-primary">
                         <span>{t("budget")}: {min_price}-{max_price}</span>
                         <XCircleIcon size={22} weight="fill" className="cursor-pointer" onClick={handleClearBudget} />
                     </Badge>
@@ -139,7 +139,7 @@ const ActiveFilters = ({ customFields }) => {
                         : getTranslatedValue(value);
 
                     return (
-                        <Badge key={key} variant="outline" className="px-4 text-base font-normal py-2 rounded-full flex items-center gap-2 bg-muted">
+                        <Badge key={key} variant="outline" className="ps-4 pe-2 py-1.5 text-sm font-semibold rounded-full flex items-center gap-2 border-transparent bg-primary/10 text-primary">
                             <span>{fieldName}: {displayValue}</span>
                             <XCircleIcon size={22} weight="fill" className="cursor-pointer" onClick={() => handleClearExtraDetail(key)} />
                         </Badge>
@@ -148,7 +148,7 @@ const ActiveFilters = ({ customFields }) => {
             </div>
 
             {activeFilterCount > 1 && (
-                <button className="text-primary whitespace-nowrap" onClick={handleClearAll}>
+                <button className="text-primary text-sm font-semibold whitespace-nowrap hover:underline" onClick={handleClearAll}>
                     {t("clearAll")}
                 </button>
             )}

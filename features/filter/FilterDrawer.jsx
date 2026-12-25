@@ -22,7 +22,7 @@ const FilterDrawer = ({ customFields }) => {
   return (
     <Drawer open={isOpen} onOpenChange={setIsOpen}>
       <DrawerTrigger asChild>
-        <button className="lg:hidden flex items-center gap-1.5 shrink-0 border rounded-full px-3 py-2 text-sm">
+        <button className="lg:hidden flex items-center gap-1.5 shrink-0 h-11 rounded-full px-4 text-sm font-semibold bg-primary text-white">
           {t("filters")}
           <FunnelIcon size={16} />
         </button>

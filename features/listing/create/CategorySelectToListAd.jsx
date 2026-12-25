@@ -21,9 +21,9 @@ const CategorySelectToListAd = ({
   const { t } = useTranslation();
   return (
     <>
-      <div className=" grid grid-cols-1 md:grid-cols-3 gap-0 sm:gap-6">
+      <div className=" grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-0 sm:gap-4">
         {categoriesLoading ? (
-          <div className="col-span-12 py-28">
+          <div className="col-span-full py-28">
             <Loader className="flex justify-center" />
           </div>
         ) : categories?.length > 0 ? (
@@ -32,16 +32,16 @@ const CategorySelectToListAd = ({
             return (
               <Fragment key={category?.id}>
                 <div
-                  className={cn("flex justify-between items-center cursor-pointer px-2 py-4 sm:p-0")}
+                  className={cn("flex justify-between items-center cursor-pointer px-2 py-4 sm:p-4 sm:rounded-2xl sm:border sm:border-primary/10 sm:bg-white transition sm:hover:border-primary/40 sm:hover:shadow-lg sm:hover:shadow-primary/10")}
                   onClick={() => handleCategoryTabClick(category)}
                 >
-                  <div className="flex items-center gap-2 ">
+                  <div className="flex items-center gap-3">
                     <CustomImage
                       src={category?.image}
                       alt={category?.translated_name || category?.name}
                       height={48}
                       width={48}
-                      className="h-12 w-12 rounded-full"
+                      className="size-14 rounded-xl bg-primary/5 p-2 object-contain"
                     />
                     <span className="ltr:text-left rtl:text-right wrap-anywhere">
                       {category?.translated_name || category?.name}

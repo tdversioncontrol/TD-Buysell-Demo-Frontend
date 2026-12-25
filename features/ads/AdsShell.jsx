@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import BreadCrumb from "@/components/common/BreadCrumb";
 import AdUnit from "@/components/adsense/AdUnit";
 import SectionBanners from "@/components/custom-banners/SectionBanners";
-import Filter from "@/features/filter/Filter";
 import ActiveFilters from "@/features/filter/ActiveFilters";
 import AdsCategoryCarousel from "@/features/ads/AdsCategoryCarousel";
 import AdsToolbar from "@/features/ads/AdsToolbar";
@@ -57,40 +56,49 @@ const AdsShell = async ({
   return (
     <>
       <BreadCrumb items={breadcrumbItems} />
-      <div className="container mt-8">
+      <div className="container mt-6">
         <div className="flex flex-col">
           <SectionBanners banners={bannerMap["category_list_above"]} className="mb-6" />
           <AdUnit type="banner" className="mb-6" />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="hidden lg:block xl:col-span-3 lg:col-span-4 col-span-1">
-              <Filter customFields={customFields} />
-              <div className="hidden lg:block sticky top-4 mt-8">
-                <SectionBanners banners={bannerMap["listing_data_side"]} />
+          <div className="flex flex-col gap-5 sm:gap-6">
+            <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-5 sm:p-8 text-white bg-linear-to-br from-[color-mix(in_srgb,var(--primary)_28%,#020617)] to-primary">
+              {/* decorative rings */}
+              <span
+                aria-hidden="true"
+                className="absolute -top-24 ltr:-right-16 rtl:-left-16 size-72 rounded-full border-36 border-white/5"
+              />
+              <div className="relative">
+                {featuredSlug ? (
+                  <h1 className="text-2xl sm:text-4xl font-bold tracking-tight wrap-anywhere">{title || featuredSlug}</h1>
+                ) : (
+                  <AdsCategoryCarousel
+                    // Remount per category — useState(initialItems) would
+                    // otherwise keep the previous category's subcategories when
+                    // navigating between two category pages.
+                    key={leafSlug || "root"}
+                    leafSlug={leafSlug}
+                    categoryTrail={categoryTrail}
+                    initialItems={subcategories}
+                    initialCurrentPage={subCurrentPage}
+                    initialLastPage={subLastPage}
+                  />
+                )}
               </div>
-              <AdUnit type="square" className="mt-8 aspect-square" />
             </div>
-            <div className="xl:col-span-9 lg:col-span-8 col-span-1 flex flex-col gap-6">
-              {featuredSlug ? (
-                <h1 className="text-2xl font-bold tracking-tight wrap-anywhere">{title || featuredSlug}</h1>
-              ) : (
-                <AdsCategoryCarousel
-                  // Remount per category — useState(initialItems) would
-                  // otherwise keep the previous category's subcategories when
-                  // navigating between two category pages.
-                  key={leafSlug || "root"}
-                  leafSlug={leafSlug}
-                  categoryTrail={categoryTrail}
-                  initialItems={subcategories}
-                  initialCurrentPage={subCurrentPage}
-                  initialLastPage={subLastPage}
-                />
-              )}
-              <SectionBanners banners={bannerMap["category_list_below"]} />
-              <AdsToolbar customFields={customFields} />
-              <ActiveFilters customFields={customFields} />
-              <Suspense key={paramsKey(listParams)} fallback={<AdsListingSkeleton />}>
-                <AdsListingSection langCode={langCode} module={module} listParams={listParams} />
-              </Suspense>
+            <SectionBanners banners={bannerMap["category_list_below"]} />
+            <AdsToolbar customFields={customFields} />
+            <ActiveFilters customFields={customFields} />
+            <div className="flex items-start gap-6">
+              <div className="@container grow min-w-0">
+                <Suspense key={paramsKey(listParams)} fallback={<AdsListingSkeleton />}>
+                  <AdsListingSection langCode={langCode} module={module} listParams={listParams} />
+                </Suspense>
+              </div>
+              {/* takes no space unless a side banner or ad is configured */}
+              <aside className="hidden lg:not-empty:flex flex-col gap-8 w-72 shrink-0 sticky top-4">
+                <SectionBanners banners={bannerMap["listing_data_side"]} />
+                <AdUnit type="square" className="aspect-square" />
+              </aside>
             </div>
           </div>
           <SectionBanners banners={bannerMap["listing_data_below"]} className="mt-6 sm:mt-12" />

@@ -22,7 +22,7 @@ const BuyPackageCard = ({ pckg, handlePurchasePackage }) => {
                     }`}
             >
                 <div
-                    className={`h-full backface-hidden rounded-3xl relative p-4 sm:p-8 shadow-xs border bg-white flex flex-col ${isFlipped ? "pointer-events-none" : ""}`}
+                    className={`h-full backface-hidden rounded-3xl relative p-5 sm:p-7 border border-primary/15 shadow-lg shadow-primary/5 bg-white flex flex-col ${isFlipped ? "pointer-events-none" : ""}`}
                 >
                     {/* Sale Badge */}
                     {pckg?.discount_in_percentage > 0 && (
@@ -34,35 +34,14 @@ const BuyPackageCard = ({ pckg, handlePurchasePackage }) => {
                     )}
 
                     {/* Card Header */}
-                    <div className="flex items-start gap-4">
-                        <CustomImage
-                            height={80}
-                            width={80}
-                            src={pckg.icon}
-                            alt="Bronze medal"
-                            className="aspect-square rounded-2xl"
-                        />
-                        <div className="flex flex-col gap-2 overflow-hidden">
-                            <h2 className="text-xl font-bold mb-1 line-clamp-2 overflow-hidden">
+                    <div className="flex items-start justify-between gap-4">
+                        <div className="flex flex-col gap-2 min-w-0">
+                            <h2 className="text-lg font-bold line-clamp-2 overflow-hidden">
                                 {pckg?.translated_name || pckg?.name}
                             </h2>
-                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                                {pckg?.final_price !== 0 ? (
-                                    <p className="text-xl font-bold whitespace-nowrap">
-                                        {formatPriceAbbreviated(pckg?.final_price, t, settings)}
-                                    </p>
-                                ) : (
-                                    t("free")
-                                )}
-                                {pckg?.price > pckg?.final_price && (
-                                    <p className="text-xl font-bold line-through text-gray-500 whitespace-nowrap">
-                                        {formatPriceAbbreviated(pckg?.price, t, settings)}
-                                    </p>
-                                )}
-                            </div>
                             {
                                 pckg.is_reel_allowed == 1 &&
-                                <div className="bg-muted py-1 px-3 rounded-full text-xs w-fit flex items-center gap-1">
+                                <div className="bg-primary/10 text-primary py-1 px-3 rounded-full text-xs w-fit flex items-center gap-1">
                                     <PlayCircleIcon size={16} />
                                     <span>
                                         {t('videoAdsSupported')}
@@ -70,23 +49,50 @@ const BuyPackageCard = ({ pckg, handlePurchasePackage }) => {
                                 </div>
                             }
                         </div>
+                        <CustomImage
+                            height={56}
+                            width={56}
+                            src={pckg.icon}
+                            alt="Bronze medal"
+                            className="size-14 shrink-0 rounded-2xl object-cover"
+                        />
                     </div>
 
-                    {/* Divider */}
-                    <div className="border-t border-b py-4 my-4 flex items-center justify-between gap-2">
-                        <span className="font-bold">
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 my-5 text-4xl font-bold tracking-tight">
+                        {pckg?.final_price !== 0 ? (
+                            <p className="text-primary whitespace-nowrap">
+                                {formatPriceAbbreviated(pckg?.final_price, t, settings)}
+                            </p>
+                        ) : (
+                            <p className="text-primary">{t("free")}</p>
+                        )}
+                        {pckg?.price > pckg?.final_price && (
+                            <p className="text-lg line-through text-muted-foreground whitespace-nowrap">
+                                {formatPriceAbbreviated(pckg?.price, t, settings)}
+                            </p>
+                        )}
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 mb-5 text-center">
+                        <span className="rounded-2xl bg-primary/5 px-3 py-3 font-bold">
                             {totalItems === "unlimited"
                                 ? t("unlimited")
                                 : totalItems}{" "}
                             {t("ads")}
                         </span>
-
-                        <span className="text-xs rounded-full text-muted-foreground capitalize px-2 py-1 bg-muted">
+                        <span className="rounded-2xl bg-primary/5 px-3 py-3 font-bold capitalize">
                             {totalDays} {t("days")}
                         </span>
                     </div>
 
-                    <div className="overflow-y-auto max-h-56 mb-3">
+                    <button
+                        onClick={() => handlePurchasePackage(pckg)}
+                        className="w-full h-12 px-4 mb-6 flex items-center justify-center gap-2 rounded-full bg-primary text-white text-base font-semibold transition-opacity hover:opacity-90"
+                    >
+                        {t("choosePlan")}
+                        <ArrowRightIcon size={18} className="rtl:scale-x-[-1]" weight="bold" />
+                    </button>
+                    <div className="overflow-y-auto max-h-56 border-t pt-5">
                         <h6 className="text-base font-medium">{t('featuresList')}</h6>
                         {/* Feature List */}
                         <div className="flex flex-col gap-2 p-3 text-sm">
@@ -148,17 +154,6 @@ const BuyPackageCard = ({ pckg, handlePurchasePackage }) => {
                                 )}
                             </>
                         )}
-                    </div>
-                    <div className="flex items-center justify-center h-12 max-h-12 p-4 md:p-0 mt-auto">
-                        <button
-                            onClick={() => handlePurchasePackage(pckg)}
-                            className="w-full flex py-1 px-3 md:py-2 md:px-4 lg:py-3 lg:px-6 rounded-full  items-center text-primary  justify-center hover:bg-primary border hover:text-white transition-all duration-300"
-                        >
-                            <span className="font-light text-lg">{t("choosePlan")}</span>
-                            <span className="ml-2">
-                                <ArrowRightIcon size={20} className="rtl:scale-x-[-1]" weight="bold" />
-                            </span>
-                        </button>
                     </div>
                 </div>
                 <div className={`absolute inset-0 rotate-y-180 backface-hidden rounded-3xl p-4 sm:p-8 shadow-xs border bg-white flex flex-col ${!isFlipped ? "pointer-events-none" : ""}`}>

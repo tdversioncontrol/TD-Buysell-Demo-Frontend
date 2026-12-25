@@ -101,9 +101,9 @@ const AdsCategoryCarousel = ({
         items.map((item) => (
             <CarouselItem
                 key={item?.id}
-                className="basis-1/3 sm:basis-1/4 md:basis-1/5 lg:basis-1/4 xl:basis-[16.66%] 2xl:basis-[12.5%] md:pl-7.5"
+                className="basis-auto pl-3"
             >
-                <PopularCategoryCard item={item} useHeaderLocation={false} slugPrefix={slugPrefix} />
+                <PopularCategoryCard item={item} useHeaderLocation={false} slugPrefix={slugPrefix} chip />
             </CarouselItem>
         )),
         [items]
@@ -114,24 +114,24 @@ const AdsCategoryCarousel = ({
     return (
         <>
             <div className="space-between">
-                <h1 className="text-2xl font-bold tracking-tight wrap-anywhere">{heading}</h1>
+                <h1 className="text-2xl sm:text-4xl font-bold tracking-tight wrap-anywhere">{heading}</h1>
                 {items.length > 0 && (
-                    <div className="flex items-center justify-center gap-2 sm:gap-4">
+                    <div className="flex items-center justify-center gap-2 shrink-0">
                         <button
                             onClick={() => api?.scrollPrev()}
-                            className={`bg-primary p-1 sm:p-2 rounded-full ${!api?.canScrollPrev() ? "opacity-65 cursor-default" : ""}`}
+                            className={`flex items-center justify-center size-9 sm:size-11 rounded-full text-white bg-white/15 transition-colors hover:bg-white/30 ${!api?.canScrollPrev() ? "opacity-40 cursor-default" : ""}`}
                             disabled={!api?.canScrollPrev() ?? true}
                         >
-                            <ArrowLeftIcon size={24} color="white" className={isRTL ? "rotate-180" : ""} />
+                            <ArrowLeftIcon size={20} color="white" className={isRTL ? "rotate-180" : ""} />
                         </button>
                         <button
                             onClick={handleNext}
-                            className={`bg-primary p-1 sm:p-2 rounded-full ${isNextDisabled ? "opacity-65 cursor-default" : ""}`}
+                            className={`flex items-center justify-center size-9 sm:size-11 rounded-full text-white bg-white/15 transition-colors hover:bg-white/30 ${isNextDisabled ? "opacity-40 cursor-default" : ""}`}
                             disabled={isNextDisabled}
                         >
                             {isLoadMore
-                                ? <CircleNotchIcon size={24} className="animate-spin" weight="bold" />
-                                : <ArrowRightIcon size={24} color="white" className={isRTL ? "rotate-180" : ""} />
+                                ? <CircleNotchIcon size={20} className="animate-spin" weight="bold" />
+                                : <ArrowRightIcon size={20} color="white" className={isRTL ? "rotate-180" : ""} />
                             }
                         </button>
                     </div>
@@ -144,7 +144,7 @@ const AdsCategoryCarousel = ({
                     setApi={setApi}
                     opts={{ align: "start", containScroll: "trim", direction: isRTL ? "rtl" : "ltr" }}
                 >
-                    <CarouselContent className="-ml-3 md:-ml-7.5">
+                    <CarouselContent className="-ml-3">
                         {carouselItems}
                     </CarouselContent>
                 </Carousel>

@@ -9,34 +9,24 @@ const PopularBlogCategories = ({ categories = [], isLoading = false }) => {
     if (!isLoading && !categories.length) return null;
 
     return (
-        <div className="flex flex-col border rounded-2xl">
-            <div className="p-4">
-                <p className="font-bold">{t("popularCategory")}</p>
-            </div>
-            <div className="border-b w-full" />
-            <div className="flex flex-col">
+        <div className="flex flex-col gap-4">
+            <p className="text-xl font-bold tracking-tight">{t("popularCategory")}</p>
+            <div className="flex flex-wrap gap-2">
                 {isLoading ? (
-                    <div className="flex flex-col gap-3 p-4">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                            <div key={i} className="flex items-center justify-between py-1">
-                                <Skeleton className="h-4 w-36" />
-                                <Skeleton className="h-4 w-4 rounded-full" />
-                            </div>
-                        ))}
-                    </div>
+                    Array.from({ length: 5 }).map((_, i) => (
+                        <Skeleton key={i} className="h-9 w-32 rounded-full" />
+                    ))
                 ) : (
-                    <div className="flex flex-col gap-3 p-4">
-                        {categories.map((cat) => (
-                            <CustomLink
-                                key={cat?.id}
-                                href={`/blogs/category/${cat?.slug}`}
-                                className="flex items-center justify-between px-2 py-1.5 rounded-md text-sm hover:bg-primary/10 transition-colors"
-                            >
-                                <span>{cat?.translated_name}</span>
-                                <CaretRightIcon size={14} weight="bold" className="shrink-0 text-muted-foreground" />
-                            </CustomLink>
-                        ))}
-                    </div>
+                    categories.map((cat) => (
+                        <CustomLink
+                            key={cat?.id}
+                            href={`/blogs/category/${cat?.slug}`}
+                            className="flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 text-primary text-sm font-semibold hover:bg-primary hover:text-white transition-colors"
+                        >
+                            <span>{cat?.translated_name}</span>
+                            <CaretRightIcon size={14} weight="bold" className="shrink-0 rtl:rotate-180" />
+                        </CustomLink>
+                    ))
                 )}
             </div>
         </div>

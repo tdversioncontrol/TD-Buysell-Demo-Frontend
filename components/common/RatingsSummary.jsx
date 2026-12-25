@@ -13,18 +13,18 @@ const RatingsSummary = ({ averageRating, ratings_count }) => {
         : 0;
 
     return (
-        <div className="grid grid-cols-1 md:grid-cols-12 p-4 rounded-2xl border">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 p-4 rounded-3xl bg-primary/5">
             {/* Average Rating Section */}
-            <div className="col-span-4 border-b md:border-b-0 md:ltr:border-r md:rtl:border-l pb-4 md:pb-0 md:ltr:pr-4 md:rtl:pl-4">
-                <h1 className="font-bold text-6xl text-center">{averageRating}</h1>
+            <div className="md:col-span-4 md:order-last flex flex-col justify-center rounded-2xl bg-white p-6">
+                <h1 className="font-bold text-6xl text-center text-primary tracking-tight">{averageRating}</h1>
                 <div className="mt-4 flex flex-col items-center justify-center gap-1">
-                    <StarRating rating={Number(averageRating)} className="size-10" />
+                    <StarRating rating={Number(averageRating)} className="size-7" />
                     <p className="text-sm">{totalRatings} {t('ratings')}</p>
                 </div>
             </div>
 
             {/* Rating Progress Bars Section */}
-            <div className="col-span-8 pt-4 md:pt-0 md:ltr:pl-8 md:rtl:pr-8">
+            <div className="md:col-span-8 flex flex-col justify-center md:px-4">
                 <div className="flex flex-col gap-2">
                     {[5, 4, 3, 2, 1].map((rating) => {
                         const count = ratings_count?.[rating] || 0;
@@ -33,7 +33,7 @@ const RatingsSummary = ({ averageRating, ratings_count }) => {
                             <div className="flex items-center gap-2" key={`rating-${rating}`}>
                                 <div className="flex items-center gap-1">
                                     {rating}
-                                    <StarIcon size={24} color='black' weight="fill" />
+                                    <StarIcon size={24} className='text-primary' weight="fill" />
                                 </div>
                                 <Progress value={percentage} className='h-3' />
                                 <span>{count}</span>

@@ -8,6 +8,7 @@ import { useSelector } from "react-redux";
 import { getItemListApi } from "@/lib/api";
 import { getAdsView } from "@/store/slices/globalStateSlice";
 import { useTranslation } from "@/lang/useTranslation";
+import { adsGridClass } from "@/features/ads/adsStyles";
 
 // Page 1 is server-rendered and arrives as props; this component only owns
 // "load more" and the optimistic like toggle. Filter and sort changes are URL
@@ -58,27 +59,24 @@ const AdsGrid = ({
 
   return (
     <>
-      <div className="grid grid-cols-12 gap-4">
+      <div className={view === "list" ? "grid grid-cols-1 @4xl:grid-cols-2 gap-4" : adsGridClass}>
         {items.map((item) =>
           view === "list" ? (
-            <div className="col-span-12" key={item.id}>
+            <div className="min-w-0" key={item.id}>
               <AdHorizontalCard item={item} handleLike={handleLike} />
             </div>
           ) : (
-            <div
-              className="col-span-6 md:col-span-4 lg:col-span-6 xl:col-span-4 2xl:col-span-3"
-              key={item.id}
-            >
+            <div className="min-w-0" key={item.id}>
               <AdCard item={item} handleLike={handleLike} />
             </div>
           )
         )}
       </div>
       {hasMore && (
-        <div className="text-center mt-6">
+        <div className="text-center mt-8 sm:mt-10">
           <Button
             variant="outline"
-            className="text-sm sm:text-base text-primary w-[256px]"
+            className="h-12 w-64 rounded-full border-primary text-primary text-sm sm:text-base font-semibold transition-colors hover:bg-primary hover:text-white"
             disabled={isLoadMore}
             onClick={handleLoadMore}
           >

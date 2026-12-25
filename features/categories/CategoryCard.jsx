@@ -10,22 +10,22 @@ const CategoryCard = ({ slug, translatedName, image, adsCount }) => {
   return (
     <CustomLink
       href={generateAdsUrl({ category: slug }, true)}
-      className="group flex items-center gap-4 p-4 rounded-2xl border border-primary/10 bg-primary/5 transition duration-300 hover:-translate-y-1 hover:bg-white hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10"
+      className="group relative overflow-hidden flex flex-col justify-between h-40 sm:h-52 p-4 sm:p-6 rounded-3xl bg-primary/5 transition duration-300 hover:bg-primary hover:text-white"
     >
-      <span className="size-14 shrink-0 bg-white rounded-xl flex items-center justify-center">
-        <CustomImage
-          src={image}
-          alt={translatedName}
-          width={40}
-          height={40}
-          className="size-10 object-contain"
-        />
-      </span>
-      <div className="flex-1 min-w-0">
-        <p className="font-bold truncate transition-colors group-hover:text-primary">{translatedName}</p>
-        <p className="text-sm text-muted-foreground">{adsCount ?? 0} Ads</p>
+      <CustomImage
+        src={image}
+        alt={translatedName}
+        width={112}
+        height={112}
+        className="size-20 sm:size-28 object-contain self-end transition-transform duration-300 group-hover:scale-110 group-hover:brightness-0 group-hover:invert"
+      />
+      <div className="flex items-end justify-between gap-2">
+        <div className="min-w-0">
+          <p className="text-base sm:text-xl font-bold tracking-tight line-clamp-2">{translatedName}</p>
+          <p className="text-sm text-muted-foreground group-hover:text-white/80">{adsCount ?? 0} Ads</p>
+        </div>
+        <ArrowRightIcon size={20} weight="bold" className="hidden sm:block text-primary shrink-0 rtl:rotate-180 group-hover:text-white" />
       </div>
-      <ArrowRightIcon size={18} weight="bold" className="text-primary shrink-0 rtl:rotate-180" />
     </CustomLink>
   );
 };

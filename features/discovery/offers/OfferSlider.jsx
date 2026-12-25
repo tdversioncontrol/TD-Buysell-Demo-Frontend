@@ -78,10 +78,10 @@ const OfferSlider = ({ Slider, aboveBanners, belowBanners }) => {
   }, [api, isRTL]);
 
   return (
-    <>
-      <SectionBanners banners={aboveBanners} className="container my-6 sm:my-12" isPriority />
-      <section className="pt-5 pb-4 sm:pt-8 sm:pb-6 bg-linear-to-b from-primary/10 to-transparent">
-        <div className="container">
+    <div className="min-w-0 xl:order-2 xl:basis-2/3 xl:grow xl:self-center">
+      <SectionBanners banners={aboveBanners} className="mb-4 sm:mb-6" isPriority />
+      <section>
+        <div>
           <Carousel
             className="w-full max-w-6xl mx-auto rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl shadow-primary/15 ring-1 ring-primary/10"
             setApi={setApi}
@@ -132,22 +132,22 @@ const OfferSlider = ({ Slider, aboveBanners, belowBanners }) => {
                 </button>
               </>
             )}
+            {/* Visual position indicator only */}
+            {Slider?.length > 1 && (
+              <div className="absolute z-10 bottom-2 sm:bottom-4 inset-x-0 mx-auto w-fit flex items-center gap-1.5 p-1.5 sm:p-2 rounded-full bg-white/80 backdrop-blur-sm pointer-events-none" aria-hidden="true">
+                {Slider.map((ele, index) => (
+                  <span
+                    key={ele?.id}
+                    className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 ${index === current ? "w-5 sm:w-7 bg-primary" : "w-1.5 sm:w-2 bg-primary/25"}`}
+                  />
+                ))}
+              </div>
+            )}
           </Carousel>
-          {/* Visual position indicator only */}
-          {Slider?.length > 1 && (
-            <div className="flex items-center justify-center gap-1.5 h-2 mt-5" aria-hidden="true">
-              {Slider.map((ele, index) => (
-                <span
-                  key={ele?.id}
-                  className={`h-2 rounded-full transition-all duration-300 ${index === current ? "w-7 bg-primary" : "w-2 bg-primary/25"}`}
-                />
-              ))}
-            </div>
-          )}
         </div>
       </section>
-      <SectionBanners banners={belowBanners} className="container mt-6 sm:mt-12" />
-    </>
+      <SectionBanners banners={belowBanners} className="mt-4 sm:mt-6" />
+    </div>
   );
 };
 
@@ -180,7 +180,7 @@ const SliderItem = memo(({ ele, userData, isPriorityImage, isLCP }) => {
               alt={ele?.name || "slider image"}
               width={983}
               height={493}
-              sizes="(max-width: 1200px) 100vw, 1152px"
+              sizes="(max-width: 1200px) 100vw, 920px"
               className="h-full max-w-none flex-[0_0_100%] object-cover"
               loading={isPriorityImage ? "eager" : "lazy"}
               fetchPriority={isLCP ? "high" : undefined}

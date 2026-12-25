@@ -1,6 +1,6 @@
 "use client";
 import ProfileSidebar from "@/features/profile/ProfileSidebar";
-import BreadCrumb from "@/components/common/BreadCrumb";
+import PageHero from "@/components/common/PageHero";
 import BlockedUsersMenu from "@/features/chat/list/BlockedUsersMenu";
 import Checkauth from "@/features/auth/Checkauth";
 import ShareDropdown from "@/components/common/ShareDropdown";
@@ -40,39 +40,37 @@ const ProfileLayout = ({ children }) => {
 
   return (
     <>
-      <BreadCrumb items={[{ name: heading }]} />
-      <div className="container mt-8">
-        <div className="flex items-center justify-between">
-          <h1 className={cn("sectionTitle", segment === "user-subscription" && "hidden lg:block")}>{heading}</h1>
-          {isChat && (
-            <div className="xl:hidden">
-              <BlockedUsersMenu />
-            </div>
-          )}
-          {showProfileShare && (
-            <ShareDropdown
-              url={profileShareUrl}
-              title={profileShareTitle}
-              headline={profileShareTitle}
-              companyName={companyName}
-              className="rounded-full p-2.5 border bg-white text-primary transition-colors hover:bg-primary/10"
-            />
-          )}
+      <PageHero
+        items={[{ name: heading }]}
+        title={heading}
+        className="lg:pb-24"
+        action={
+          <>
+            {isChat && (
+              <div className="xl:hidden size-11 flex items-center justify-center rounded-full bg-white/15">
+                <BlockedUsersMenu />
+              </div>
+            )}
+            {showProfileShare && (
+              <ShareDropdown
+                url={profileShareUrl}
+                title={profileShareTitle}
+                headline={profileShareTitle}
+                companyName={companyName}
+                className="size-11 flex items-center justify-center rounded-full bg-white text-primary transition-colors hover:bg-white/90"
+              />
+            )}
+          </>
+        }
+      />
+      <div className="container">
+        {/* Section tabs, overlapping the header panel */}
+        <div className="hidden lg:block relative -mt-14 mx-6 rounded-3xl border border-primary/10 bg-white shadow-xl shadow-primary/10">
+          <ProfileSidebar />
         </div>
 
-        <div
-          className={cn(
-            "grid grid-cols-1 lg:grid-cols-4 lg:gap-6 mt-6",
-            isChat && "border rounded-2xl overflow-hidden lg:border-0 lg:overflow-visible"
-          )}
-        >
-          <div className="hidden lg:block max-h-fit lg:col-span-1 rounded-3xl border border-primary/10 bg-primary/5">
-            <ProfileSidebar />
-          </div>
-
-          <div className={cn("min-w-0 lg:col-span-3 lg:rounded-3xl lg:border lg:border-primary/10", isChat ? "lg:overflow-hidden" : "lg:p-7")}>
-            {children}
-          </div>
+        <div className={cn("min-w-0 mt-6 lg:mt-8", isChat && "border border-primary/10 rounded-3xl overflow-hidden")}>
+          {children}
         </div>
       </div>
     </>

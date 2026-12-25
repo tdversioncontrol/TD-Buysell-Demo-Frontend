@@ -118,7 +118,7 @@ const Reviews = () => {
 
   return (
     <Tabs defaultValue="received">
-      <TabsList className="grid w-full grid-cols-2 h-auto">
+      <TabsList className="mx-auto grid w-full max-w-md grid-cols-2 h-auto rounded-full p-1.5 bg-primary/5 [&>button]:rounded-full [&>button]:py-2.5">
         <TabsTrigger value="received" className="w-full text-sm sm:text-base">
           {t("received")}
         </TabsTrigger>

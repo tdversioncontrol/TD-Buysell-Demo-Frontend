@@ -2,16 +2,8 @@
 import { useEffect, useState } from "react";
 import PurchasedPlanCard from "@/features/subscription/PurchasedPlanCard";
 import { getUserPurchasedPackagesApi } from "@/lib/api";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
 import { useTranslation } from "@/lang/useTranslation";
 import AddListingPlanCardSkeleton from "@/features/subscription/AddListingPlanCardSkeleton";
-import { getIsRtl } from "@/store/slices/languageSlice";
 import { getModuleBySlug } from "@/store/slices/settingSlice";
 import { useSelector } from "react-redux";
 import { useNavigate } from "@/hooks/useNavigate";
@@ -22,7 +14,6 @@ import { PlusCircleIcon } from "@phosphor-icons/react";
 
 const ProfileSubscription = () => {
   const { t } = useTranslation();
-  const isRTL = useSelector(getIsRtl);
   const { navigate } = useNavigate();
   const [listingPackages, setListingPackages] = useState([]);
   const { lang: langCode, module: routeModule } = useParams();
@@ -89,34 +80,14 @@ const ProfileSubscription = () => {
             </div>
             {
               listingPackages.length > 0 ?
-                <div className="relative">
-                  <Carousel
-                    key={isRTL ? "rtl" : "ltr"}
-                    opts={{
-                      align: "start",
-                      containScroll: "trim",
-                      direction: isRTL ? "rtl" : "ltr",
-                    }}
-                    className="w-full"
-                  >
-                    <CarouselPrevious className="disabled:hidden flex absolute top-1/2 ltr:left-2 rtl:right-2 rtl:scale-x-[-1] -translate-y-1/2 bg-primary text-white rounded-full z-10" />
-                    <CarouselNext className="disabled:hidden flex absolute top-1/2 ltr:right-2 rtl:left-2 rtl:scale-x-[-1] -translate-y-1/2 bg-primary text-white rounded-full z-10" />
-                    <CarouselContent
-                      className="sm:gap-4"
-                    >
-                      {listingPackages?.map((pckg) => (
-                        <CarouselItem
-                          key={pckg.id}
-                          className="basis-[90%] sm:basis-[75%] md:basis-[50%] lg:basis-[66.66%] xl:basis-[50%] 2xl:basis-[45%]"
-                        >
-                          <PurchasedPlanCard
-                            pckg={pckg}
-                          />
-                        </CarouselItem>
-                      ))}
-                    </CarouselContent>
-                  </Carousel>
-                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                {listingPackages?.map((pckg) => (
+                  <PurchasedPlanCard
+                    key={pckg.id}
+                    pckg={pckg}
+                  />
+                ))}
+              </div>
                 :
                 <NoData title={t('noPurchasedPlanFound')} />
             }
@@ -141,34 +112,13 @@ const ProfileSubscription = () => {
           </div>
           {
             adPackages?.length > 0 ?
-              <div className="relative">
-                <Carousel
-                  key={isRTL ? "rtl" : "ltr"}
-                  opts={{
-                    align: "start",
-                    containScroll: "trim",
-                    direction: isRTL ? "rtl" : "ltr",
-                  }}
-                  className="w-full"
-                >
-                  <CarouselPrevious className="flex absolute top-1/2 ltr:left-2 rtl:right-2 rtl:scale-x-[-1] -translate-y-1/2 bg-primary text-white rounded-full z-10" />
-                  <CarouselNext className="flex absolute top-1/2 ltr:right-2 rtl:left-2 rtl:scale-x-[-1] -translate-y-1/2 bg-primary text-white rounded-full z-10" />
-
-                  <CarouselContent
-                    className="sm:gap-4"
-                  >
-                    {adPackages?.map((pckg) => (
-                      <CarouselItem
-                        key={pckg.id}
-                        className="basis-[90%] sm:basis-[75%] md:basis-[50%] lg:basis-[66.66%] xl:basis-[50%] 2xl:basis-[45%]"
-                      >
-                        <PurchasedPlanCard
-                          pckg={pckg}
-                        />
-                      </CarouselItem>
-                    ))}
-                  </CarouselContent>
-                </Carousel>
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                {adPackages?.map((pckg) => (
+                  <PurchasedPlanCard
+                    key={pckg.id}
+                    pckg={pckg}
+                  />
+                ))}
               </div>
               :
               <NoData title={t('noPurchasedPlanFound')} />

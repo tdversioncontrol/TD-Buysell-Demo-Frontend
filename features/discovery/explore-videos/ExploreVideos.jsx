@@ -13,6 +13,7 @@ import { useTranslation } from "@/lang/useTranslation";
 import { getIsRtl } from "@/store/slices/languageSlice.js";
 import { getReelsApi } from "@/lib/api";
 import { CircleNotchIcon } from "@phosphor-icons/react";
+import { cn } from "@/lib/utils";
 import ReelCard from "@/components/common/ReelCard";
 import { sectionArrowClass, sectionTitleClass } from "@/features/discovery/sectionStyles";
 import { EXPLORE_VIDEOS_PER_PAGE as PER_PAGE } from "@/lib/constants";
@@ -21,7 +22,7 @@ const SKELETON_COUNT = 8;
 
 export const ExploreVideosSkeleton = () => (
     <section className="mt-10 sm:mt-14 p-4 sm:p-8 rounded-3xl bg-[color-mix(in_srgb,var(--primary)_30%,#020617)] text-white">
-        <Skeleton className="w-1/4 h-9 bg-white/20" />
+        <Skeleton className="w-1/4 h-9 mx-auto bg-white/20" />
         <Carousel
             className="w-full mt-6"
             opts={{ align: "start", containScroll: "trim" }}
@@ -116,33 +117,31 @@ const ExploreVideos = ({
                     direction: isRTL ? "rtl" : "ltr",
                 }}
             >
-                <div className="space-between gap-4">
-                    <h5 className={sectionTitleClass}>
-                        {t("exploreVideos")}
-                    </h5>
-                    {/* no loop, so each arrow disables at its end */}
-                    <div className="flex items-center gap-2">
-                        <CarouselPrevious className={sectionArrowClass} />
-                        {/* stands in for the next arrow while the next page loads */}
-                        {isFetchingMore ? (
-                            <div className="hidden lg:flex items-center justify-center size-10 shrink-0 rounded-full bg-white text-primary">
-                                <CircleNotchIcon size={20} className="animate-spin" />
-                            </div>
-                        ) : (
-                            <CarouselNext className={sectionArrowClass} />
-                        )}
-                    </div>
-                </div>
+                <h5 className={cn(sectionTitleClass, "text-center")}>
+                    {t("exploreVideos")}
+                </h5>
                 <CarouselContent className="-ml-3 md:-ml-4 pt-6 pb-1">
                     {videosData.map((item, i) => (
                         <CarouselItem
                             key={item?.id ?? i}
-                            className="basis-3/5 sm:basis-2/5 md:basis-1/3 lg:basis-1/4 xl:basis-1/5 pl-3 md:pl-4"
+                            className="basis-3/5 sm:basis-2/5 md:basis-1/3 lg:basis-1/4 pl-3 md:pl-4 odd:pb-8 even:pt-8 sm:odd:pb-14 sm:even:pt-14"
                         >
                             <ReelCard item={item} />
                         </CarouselItem>
                     ))}
                 </CarouselContent>
+                {/* no loop, so each arrow disables at its end */}
+                <div className="flex items-center justify-center gap-2 lg:mt-6">
+                    <CarouselPrevious className={sectionArrowClass} />
+                    {/* stands in for the next arrow while the next page loads */}
+                    {isFetchingMore ? (
+                        <div className="hidden lg:flex items-center justify-center size-10 shrink-0 rounded-full bg-white text-primary">
+                            <CircleNotchIcon size={20} className="animate-spin" />
+                        </div>
+                    ) : (
+                        <CarouselNext className={sectionArrowClass} />
+                    )}
+                </div>
             </Carousel>
         </section>
     );

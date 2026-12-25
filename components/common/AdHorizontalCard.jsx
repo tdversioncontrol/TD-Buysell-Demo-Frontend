@@ -5,13 +5,14 @@ import { manageFavouriteApi } from "@/lib/api";
 import { useSelector } from "react-redux";
 import { getIsLoggedIn } from "@/store/slices/authSlice";
 import { toast } from "sonner";
+import { cn } from "@/lib/utils";
 import CustomLink from "@/components/common/CustomLink";
 import { setIsLoginOpen } from "@/store/slices/globalStateSlice";
 import CustomImage from "./CustomImage";
 import { useDebouncedToggle } from "@/hooks/useDebouncedToggle";
 import { useTranslation, useLocale } from "@/lang/useTranslation";
 
-const AdHorizontalCard = ({ item, handleLike }) => {
+const AdHorizontalCard = ({ item, handleLike, compact = false }) => {
   const { t } = useTranslation();
   const locale = useLocale();
   const isLoggedIn = useSelector(getIsLoggedIn)
@@ -54,16 +55,16 @@ const AdHorizontalCard = ({ item, handleLike }) => {
       prefetch={false}
       className="group flex gap-3 sm:gap-5 w-full relative p-2 sm:p-3 rounded-2xl border border-primary/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10"
     >
-      <div className="w-25 sm:w-54.75 shrink-0 overflow-hidden rounded-xl">
+      <div className={cn("w-25 shrink-0 overflow-hidden rounded-xl", compact ? "sm:w-32" : "sm:w-54.75")}>
         <CustomImage
           src={item?.image}
           width={219}
           height={190}
           alt={item?.translation?.name || "Product"}
-          className="w-full h-auto aspect-square sm:aspect-219/190 object-cover transition-transform duration-300 group-hover:scale-105"
+          className={cn("w-full h-auto aspect-square object-cover transition-transform duration-300 group-hover:scale-105", !compact && "sm:aspect-219/190")}
         />
       </div>
-      <div className="flex flex-col gap-1 sm:gap-2 justify-between flex-1 relative min-w-0">
+      <div className={cn("flex flex-col gap-1 justify-between flex-1 relative min-w-0", !compact && "sm:gap-2")}>
         <div className="flex items-center gap-1">
           {item?.is_feature && (
             <div className="flex items-center gap-1 rounded-full py-1 px-2 bg-primary w-fit">
@@ -82,7 +83,7 @@ const AdHorizontalCard = ({ item, handleLike }) => {
           </div>
         </div>
 
-        <div className="flex flex-col gap-1 sm:gap-2">
+        <div className={cn("flex flex-col gap-1", !compact && "sm:gap-2")}>
           {!isHidePrice && (
             <p className="text-base sm:text-xl font-bold text-primary truncate" title={price}>
               {price}

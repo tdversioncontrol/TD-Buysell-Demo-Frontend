@@ -6,7 +6,7 @@ import NoData from "@/components/empty-states/NoData"
 import { Button } from "@/components/ui/button"
 import { useTranslation } from "@/lang/useTranslation";
 import { categoryApi, getParentCategoriesApi } from "@/lib/api";
-import BreadCrumb from "@/components/common/BreadCrumb"
+import PageHero from "@/components/common/PageHero"
 import BuyPackage from "@/features/subscription/BuyPackage"
 import TypeSelect from "@/components/common/TypeSelect"
 import { getModuleBySlug } from "@/store/slices/settingSlice"
@@ -21,9 +21,9 @@ const CategoryRow = ({ image, name, packagesCount, hasChildren, onClick }) => {
     const { t } = useTranslation();
     return (
         <div>
-            <button className="flex justify-between items-center w-full" onClick={onClick}>
+            <button className="flex justify-between items-center gap-2 w-full h-full p-4 rounded-2xl border border-primary/10 bg-white transition hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10" onClick={onClick}>
                 <div className="flex items-center gap-2">
-                    <CustomImage src={image} alt={name} height={48} width={48} className="h-12 w-12 rounded-full" />
+                    <CustomImage src={image} alt={name} height={48} width={48} className="size-14 rounded-xl bg-primary/5 p-2 object-contain" />
                     <div className="flex flex-col gap-1 ltr:text-left rtl:text-right">
                         <span className="wrap-anywhere">{name}</span>
                         <span className="text-sm text-muted-foreground">
@@ -41,8 +41,8 @@ const SelectedCategoryCard = ({ category, onEdit }) => {
     const { t } = useTranslation();
     return (
         <div className="container">
-            <h1 className="mt-8 sectionTitle">{t('selectSubscriptionPlan')}</h1>
-            <div className="p-4 border rounded-2xl mt-8">
+            <h2 className="mt-8 sectionTitle">{t('selectSubscriptionPlan')}</h2>
+            <div className="p-4 rounded-2xl mt-6 bg-primary/5">
                 <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                         <div className="size-11.25 bg-muted flex items-center justify-center rounded-full">
@@ -76,8 +76,8 @@ const CategoryList = ({ catState, categoryPath, onCategoryClick, onSelect, onBac
 
     return (
         <div className="container mt-8">
-            <h1 className="sectionTitle">{t('selectACategory')}</h1>
-            <div className="p-4 border mt-8 rounded-2xl">
+            <h2 className="sectionTitle">{t('selectACategory')}</h2>
+            <div className="mt-6">
                 {currentParent ? (
                     <div className="flex items-center gap-3 mb-6">
                         <button
@@ -99,12 +99,12 @@ const CategoryList = ({ catState, categoryPath, onCategoryClick, onSelect, onBac
                     </div>
                 ) : (
                     <button
-                        className="sm:bg-muted sm:p-3 rounded-2xl mb-6 border-primary w-full text-left"
+                        className="bg-primary/5 p-4 sm:p-5 rounded-2xl mb-4 w-full ltr:text-left rtl:text-right transition-colors hover:bg-primary/10"
                         onClick={() => onSelect(null)}
                     >
                         <div className="flex items-center justify-between gap-3">
                             <div className="flex items-center gap-3">
-                                <div className="bg-muted sm:bg-white shrink-0 size-12 rounded-full flex items-center justify-center">
+                                <div className="bg-white shrink-0 size-12 rounded-full flex items-center justify-center">
                                     <GlobeIcon className="text-primary size-6" />
                                 </div>
                                 <div className="flex flex-col gap-1">
@@ -119,9 +119,9 @@ const CategoryList = ({ catState, categoryPath, onCategoryClick, onSelect, onBac
                     </button>
                 )}
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                     {isLoading ? (
-                        <div className="col-span-12 py-28">
+                        <div className="col-span-full py-28">
                             <Loader className="flex justify-center" />
                         </div>
                     ) : categories.length > 0 ? (
@@ -146,7 +146,7 @@ const CategoryList = ({ catState, categoryPath, onCategoryClick, onSelect, onBac
                             ))}
                         </>
                     ) : (
-                        <div className="col-span-12">
+                        <div className="col-span-full">
                             <NoData title={t('noCategoryFound')} />
                         </div>
                     )}
@@ -281,11 +281,10 @@ const CategorySelectionSubscription = () => {
 
     return (
         <>
-            <BreadCrumb items={[{ name: t("subscription") }]} />
+            <PageHero items={[{ name: t("subscription") }]} title={t("subscription")} />
             {isPlanStep ? (
                 <div className="container mt-8">
-                    <h1 className="sectionTitle">{t("subscription")}</h1>
-                    <div className="p-4 border mt-8 rounded-2xl">
+                    <div className="max-w-4xl mx-auto">
                         <TypeSelect
                             label={t("selectSubscriptionType")}
                             types={planTypes}

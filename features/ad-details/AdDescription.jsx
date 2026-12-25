@@ -14,7 +14,7 @@ const AdDescription = ({ productDetails }) => {
   const isOverflowing = plainText.length > 300;
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 rounded-3xl border border-primary/10 bg-white p-5 sm:p-8 shadow-lg shadow-primary/5">
       <span className="text-2xl font-bold tracking-tight">{t("description")}</span>
       <div className="relative">
         <div
@@ -29,10 +29,10 @@ const AdDescription = ({ productDetails }) => {
         )}
       </div>
       {isOverflowing && (
-        <div className="flex justify-center items-center">
+        <div className="flex">
           <button
             onClick={() => setShowFullDescription((prev) => !prev)}
-            className="text-primary font-bold text-base"
+            className="rounded-full bg-primary/10 px-5 py-2 text-primary font-semibold text-sm transition-colors hover:bg-primary hover:text-white"
           >
             {showFullDescription ? t("seeLess") : t("seeMore")}
           </button>

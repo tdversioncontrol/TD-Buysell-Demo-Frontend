@@ -17,10 +17,10 @@ const getBlogTags = async (langCode) => {
   }
 };
 
-const TagsSection = async ({ langCode, tag, categorySlug }) => {
+const TagsSection = async ({ langCode, tag, categorySlug, bar }) => {
   const blogTags = await getBlogTags(langCode);
 
-  return <Tags key={langCode} tag={tag} blogTags={blogTags} categorySlug={categorySlug} />;
+  return <Tags key={langCode} tag={tag} blogTags={blogTags} categorySlug={categorySlug} bar={bar} />;
 };
 
 export default TagsSection;

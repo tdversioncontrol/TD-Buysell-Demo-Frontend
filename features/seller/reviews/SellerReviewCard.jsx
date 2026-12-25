@@ -24,21 +24,21 @@ const SellerReviewCard = ({ rating }) => {
   }, []);
 
   return (
-    <div className="bg-white p-4 rounded-xl flex flex-col gap-4">
-      <div className="flex sm:items-center gap-4 flex-col sm:flex-row">
+    <div className="bg-white border border-primary/10 p-5 rounded-2xl flex flex-col gap-4 shadow-lg shadow-primary/5">
+      <div className="flex items-center gap-4">
         <CustomImage
           src={rating?.buyer?.profile}
-          width={72}
-          height={72}
+          width={56}
+          height={56}
           alt="Reviewer"
-          className="aspect-square rounded-full object-cover"
+          className="size-14 shrink-0 rounded-full object-cover"
         />
         <div className="flex flex-col gap-1 w-full">
           <p className="font-semibold">{rating?.buyer?.name}</p>
 
           <div className="flex items-center justify-between flex-wrap gap-1 w-full">
             <div className="flex items-center gap-1">
-              <StarRating rating={Number(rating?.ratings)} className="size-6" />
+              <StarRating rating={Number(rating?.ratings)} className="size-5" />
               <span className="text-sm text-muted-foreground">
                 {rating?.ratings}
               </span>
@@ -49,14 +49,12 @@ const SellerReviewCard = ({ rating }) => {
           </div>
         </div>
       </div>
-      <div className="border-b"></div>
-
       <div>
         <p ref={textRef} className={`${!isExpanded ? "line-clamp-2" : ""}`}>
           {rating?.review}
         </p>
         {isTextOverflowing && (
-          <div className="flex justify-center mt-1">
+          <div className="flex mt-1">
             <button
               onClick={() => setIsExpanded(!isExpanded)}
               className="text-primary text-sm hover:underline"

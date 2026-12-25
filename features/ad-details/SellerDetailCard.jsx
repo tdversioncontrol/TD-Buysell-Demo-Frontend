@@ -3,7 +3,8 @@ import { Badge } from "@/components/ui/badge";
 import { useSelector } from "react-redux";
 import { useTranslation } from "@/lang/useTranslation";
 import { extractYear, getDefaultCountryCode } from "@/lib/format";
-import { getOfferInfo } from "@/lib/utils";
+import { cn, getOfferInfo } from "@/lib/utils";
+import { heroPanelClass, HeroRings } from "@/components/common/PageHero";
 import CustomLink from "@/components/common/CustomLink";
 import { chatListApi, itemOfferApi } from "@/lib/api";
 import { toast } from "sonner";
@@ -17,6 +18,9 @@ import Link from "next/link";
 import { useNavigate } from "@/hooks/useNavigate";
 import { ArrowRightIcon, CaretDownIcon, ChatTeardropDotsIcon, GiftIcon, PaperPlaneTiltIcon, PhoneCallIcon, ShieldCheckIcon, StarIcon, WhatsappLogoIcon } from "@phosphor-icons/react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+
+const actionClass =
+  "w-full h-12 px-4 rounded-full flex items-center gap-2 text-base font-semibold justify-center whitespace-nowrap transition-colors";
 
 const SellerDetailCard = ({ productDetails, setProductDetails }) => {
 
@@ -111,79 +115,60 @@ const SellerDetailCard = ({ productDetails, setProductDetails }) => {
 
   return (
     <>
-      <div className="flex items-center rounded-2xl border flex-col">
-        {(productDetails?.user?.is_verified == 1 || memberSinceYear) && (
-          <>
-            <div className="p-4 flex justify-between items-center w-full">
-              {productDetails?.user?.is_verified == 1 && (
-                <Badge
-                  variant="outline"
-                  className="p-1 bg-[#FA6E53] flex items-center gap-1 rounded-full pe-3 text-white text-sm"
-                >
-                  <ShieldCheckIcon size={20} weight="fill" />
-                  {t("verified")}
-                </Badge>
-              )}
-              {memberSinceYear && (
-                <p className="ltr:ml-auto rtl:mr-auto text-sm text-muted-foreground">
-                  {t("memberSince")}: {memberSinceYear}
-                </p>
-              )}
-            </div>
-            <div className="border-b w-full"></div>
-          </>
-        )}
-
-        <div className="flex gap-2 justify-between w-full items-center p-4">
-          <div className="flex gap-2.5 items-center max-w-[90%]">
-            <UserAvatar
-              onClick={() => navigate(`/seller/${productDetails?.user?.id}`)}
-              src={productDetails?.user?.profile}
-              initial={productDetails?.user?.initial}
-              avatarColor={productDetails?.user?.avatar_color}
-              alt="Seller Image"
-              size={80}
-              className="w-20 h-20 rounded-2xl cursor-pointer"
-            />
-            <div className="flex flex-col gap-1 min-w-0">
-              <CustomLink
-                href={`/seller/${productDetails?.user?.id}`}
-                className="font-bold text-lg truncate"
-              >
-                {productDetails?.user?.name}
-              </CustomLink>
-              <div className="flex items-center gap-1 text-sm">
-                <StarIcon size={16} className="text-black" weight="fill" />
-                <p className="flex">
-                  {Number(productDetails?.user?.average_rating).toFixed(1)}
-                </p>{" "}
-                |{" "}
-                <p className="flex text-sm ">
-                  {productDetails?.user?.reviews_count}
-                </p>{" "}
-                {t("ratings")}
-              </div>
-              {productDetails?.user?.show_personal_details == 1 &&
-                productDetails?.user?.email && (
-                  <Link
-                    href={`mailto:${productDetails?.user?.email}`}
-                    className="text-sm truncate"
-                  >
-                    {productDetails?.user?.email}
-                  </Link>
-                )}
-            </div>
-          </div>
-          <CustomLink href={`/seller/${productDetails?.user?.id}`}>
-            <ArrowRightIcon size={20} className="text-black rtl:scale-x-[-1]" />
+      <div className={cn(heroPanelClass, "flex flex-col gap-5 p-5 sm:p-6")}>
+        <HeroRings />
+        <div className="relative flex flex-col items-center gap-3 text-center">
+          <UserAvatar
+            onClick={() => navigate(`/seller/${productDetails?.user?.id}`)}
+            src={productDetails?.user?.profile}
+            initial={productDetails?.user?.initial}
+            avatarColor={productDetails?.user?.avatar_color}
+            alt="Seller Image"
+            size={96}
+            className="w-24 h-24 rounded-full cursor-pointer ring-4 ring-white/20"
+          />
+          {productDetails?.user?.is_verified == 1 && (
+            <Badge
+              variant="outline"
+              className="-mt-6 p-1 bg-[#FA6E53] flex items-center gap-1 rounded-full pe-3 text-white text-sm border-none"
+            >
+              <ShieldCheckIcon size={20} weight="fill" />
+              {t("verified")}
+            </Badge>
+          )}
+          <CustomLink
+            href={`/seller/${productDetails?.user?.id}`}
+            className="group flex items-center gap-2 max-w-full font-bold text-xl"
+          >
+            <span className="truncate">{productDetails?.user?.name}</span>
+            <ArrowRightIcon size={18} weight="bold" className="shrink-0 rtl:scale-x-[-1] transition-transform ltr:group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
           </CustomLink>
+          {productDetails?.user?.show_personal_details == 1 &&
+            productDetails?.user?.email && (
+              <Link
+                href={`mailto:${productDetails?.user?.email}`}
+                className="text-sm text-white/75 truncate max-w-full"
+              >
+                {productDetails?.user?.email}
+              </Link>
+            )}
+          <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5">
+              <StarIcon size={16} weight="fill" />
+              {Number(productDetails?.user?.average_rating).toFixed(1)} | {productDetails?.user?.reviews_count} {t("ratings")}
+            </span>
+            {memberSinceYear && (
+              <span className="rounded-full bg-white/10 px-3 py-1.5">
+                {t("memberSince")}: {memberSinceYear}
+              </span>
+            )}
+          </div>
         </div>
-        <div className="border-b w-full"></div>
-        <div className="flex flex-wrap items-center gap-4 p-4 w-full">
+        <div className="relative flex flex-col gap-3 w-full">
           <button
             onClick={handleChat}
             disabled={IsStartingChat}
-            className="bg-primary/10 text-primary p-4 rounded-full flex items-center gap-2 text-base font-semibold justify-center whitespace-nowrap flex-[1_1_47%]"
+            className={cn(actionClass, "bg-white/15 hover:bg-white/25")}
           >
             <ChatTeardropDotsIcon size={22} />
             {IsStartingChat ? (
@@ -196,7 +181,7 @@ const SellerDetailCard = ({ productDetails, setProductDetails }) => {
           {(mobile || whatsappUrl) && (
             <Popover dir={isRTL ? "rtl" : "ltr"}>
               <PopoverTrigger asChild>
-                <button className="group bg-primary/10 text-primary p-4 rounded-full flex items-center gap-2 text-base font-semibold justify-center whitespace-nowrap flex-[1_1_47%]">
+                <button className={cn(actionClass, "group bg-white/15 hover:bg-white/25")}>
                   <PhoneCallIcon size={21} />
                   <span>{t("contact")}</span>
                   <CaretDownIcon
@@ -255,7 +240,7 @@ const SellerDetailCard = ({ productDetails, setProductDetails }) => {
           {isAllowedToMakeOffer && (
             <button
               onClick={handleMakeOffer}
-              className="bg-primary text-white p-4 rounded-full flex items-center gap-2 text-base font-semibold justify-center whitespace-nowrap flex-[1_1_47%]"
+              className={cn(actionClass, "order-first bg-white text-primary hover:bg-white/90")}
             >
               <GiftIcon size={21} />
               {t("makeOffer")}
@@ -263,8 +248,7 @@ const SellerDetailCard = ({ productDetails, setProductDetails }) => {
           )}
           {isJobCategory && (
             <button
-              className={`text-white p-4 rounded-full flex items-center gap-2 text-base font-medium justify-center whitespace-nowrap flex-[1_1_47%] ${isApplied ? "bg-primary/60" : "bg-primary"
-                }`}
+              className={cn(actionClass, "order-first bg-white text-primary", isApplied && "opacity-60")}
               disabled={isApplied}
               onClick={handleApplyJob}
             >

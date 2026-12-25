@@ -12,28 +12,30 @@ const WorkProcess = () => {
   return (
     <section className={landingSectionClass} id="work_process">
       <div className="container">
-        <div className="flex flex-col items-center gap-5 text-center">
-          <p className={landingEyebrowClass}>
-            {t("how")} {settings?.company_name} {t("getsYouResults")}
-          </p>
-          <h1 className={landingTitleClass}>
-            {t("unravelingThe")} {settings?.company_name} <br />{" "}
-            {t("workProcess")}
-          </h1>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-10 sm:mt-14">
-          {workProcessSteps.map((step) => (
-            <div
-              key={step.id}
-              className="group flex flex-col gap-3 p-6 xl:p-8 rounded-3xl border border-primary/10 bg-primary/5 transition duration-300 hover:-translate-y-1 hover:bg-white hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10"
-            >
-              <span className="flex items-center justify-center size-12 mb-3 rounded-2xl bg-primary text-white text-xl font-bold shadow-md shadow-primary/25">
-                {step.id}
-              </span>
-              <h5 className="text-lg font-bold">{t(step.title)}</h5>
-              <p className="text-muted-foreground leading-relaxed">{t(step.description)}</p>
-            </div>
-          ))}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+          <div className="lg:col-span-5 flex flex-col gap-5 lg:justify-center">
+            <p className={landingEyebrowClass}>
+              {t("how")} {settings?.company_name} {t("getsYouResults")}
+            </p>
+            <h1 className={landingTitleClass}>
+              {t("unravelingThe")} {settings?.company_name} <br />{" "}
+              {t("workProcess")}
+            </h1>
+          </div>
+          <div className="lg:col-span-7 flex flex-col">
+            {workProcessSteps.map((step) => (
+              <div key={step.id} className="group relative flex gap-4 sm:gap-6 pb-5 last:pb-0">
+                <span aria-hidden="true" className="absolute top-5 -bottom-5 ltr:left-6 sm:ltr:left-7 rtl:right-6 sm:rtl:right-7 w-0.5 bg-primary/15 group-last:hidden" />
+                <span className="relative flex items-center justify-center size-12 sm:size-14 mt-5 shrink-0 rounded-full border-4 border-white bg-primary text-white text-lg sm:text-xl font-bold shadow-md shadow-primary/20">
+                  {step.id}
+                </span>
+                <div className="flex-1 min-w-0 flex flex-col gap-1.5 p-5 sm:p-6 rounded-3xl border border-primary/10 bg-white shadow-lg shadow-primary/5 transition-colors group-hover:border-primary/40">
+                  <h5 className="text-xl sm:text-2xl font-bold tracking-tight">{t(step.title)}</h5>
+                  <p className="text-muted-foreground leading-relaxed">{t(step.description)}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 "use client";
-import BreadCrumb from "@/components/common/BreadCrumb";
+import PageHero from "@/components/common/PageHero";
 import { useTranslation } from "@/lang/useTranslation";
 import { handleKeyDown, inpNum } from "@/lib/form";
 import { getVerificationFiledsApi, getVerificationStatusApi, sendVerificationReqApi } from "@/lib/api";
@@ -358,23 +358,18 @@ const UserVerification = () => {
 
   return (
     <>
-      <BreadCrumb items={[{ name: t("userVerification") }]} />
+      <PageHero items={[{ name: t("userVerification") }]} title={t("userVerification")} />
 
       {verificationLoading ? (
         <PageLoader />
       ) : (
         <div className="container mt-8">
-          <div className="flex flex-col gap-6">
-            <div className="flex items-center gap-3 justify-between">
-              <h1 className="text-2xl font-bold tracking-tight">
-                {t("userVerification")}
-              </h1>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 ">
+          <div className="max-w-3xl mx-auto flex flex-col gap-8 rounded-3xl border border-primary/10 bg-white p-5 sm:p-10 shadow-lg shadow-primary/5">
+            <div className="flex flex-col gap-6">
               {UserVeriFields?.map((field) => {
                 return (
                   <div
-                    className="col-span-1 md:col-span-6 flex flex-col gap-2"
+                    className="flex flex-col gap-2"
                     key={field?.id}
                   >
                     <Label
@@ -390,7 +385,7 @@ const UserVerification = () => {
             </div>
             <div className="flex justify-end">
               <button
-                className="px-6 py-2.5 bg-primary/10 text-primary text-base rounded-full disabled:opacity-60"
+                className="w-full h-12 px-6 bg-primary text-white font-semibold text-base rounded-full disabled:opacity-60"
                 disabled={isVerifying}
                 onClick={handleVerify}
               >

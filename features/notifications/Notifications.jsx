@@ -2,14 +2,6 @@
 import { getReduxCurrentLangCode } from "@/store/slices/languageSlice";
 import { useTranslation } from "@/lang/useTranslation";
 import { formatDateMonthYear } from "@/lib/format";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { getNotificationList } from "@/lib/api";
@@ -110,53 +102,35 @@ const Notifications = () => {
           ))}
         </div>
       </div>
-      {/* Desktop table */}
-      <div className="hidden sm:block overflow-hidden border rounded-2xl">
-        <Table>
-          <TableHeader className="bg-muted">
-            <TableRow className="text-xs sm:text-sm">
-              <TableHead className="text-black font-bold ltr:text-left rtl:text-right">
-                {t("notification")}
-              </TableHead>
-              <TableHead className="text-black font-bold text-center">
-                {t("date")}
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody className="text-xs sm:text-sm">
-            {notifications.map((notification, index) => (
-              <TableRow
-                key={index}
-                className={cn(
-                  "hover:bg-muted",
-                  notification?.item?.slug && "cursor-pointer"
-                )}
-                onClick={() => handleNotificationClick(notification)}
-              >
-                <TableCell>
-                  <div className="flex items-center gap-3">
-                    <CustomImage
-                      src={notification?.image}
-                      width={48}
-                      height={48}
-                      alt="notification icon"
-                      className="size-12 object-cover rounded-xl"
-                    />
-                    <div className="flex flex-col gap-1">
-                      <p className="font-medium">{notification.title}</p>
-                      <p className="text-sm text-muted-foreground">
-                        {notification.message}
-                      </p>
-                    </div>
-                  </div>
-                </TableCell>
-                <TableCell className="text-center">
-                  {formatDateMonthYear(notification.created_at, langCode)}
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+      {/* Desktop: one card per notification */}
+      <div className="hidden sm:flex flex-col gap-3 max-w-4xl mx-auto">
+        {notifications.map((notification, index) => (
+          <div
+            key={index}
+            className={cn(
+              "flex items-center gap-5 rounded-2xl border border-primary/10 bg-white p-4 transition hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10",
+              notification?.item?.slug && "cursor-pointer"
+            )}
+            onClick={() => handleNotificationClick(notification)}
+          >
+            <CustomImage
+              src={notification?.image}
+              width={64}
+              height={64}
+              alt="notification icon"
+              className="size-16 shrink-0 object-cover rounded-xl"
+            />
+            <div className="flex flex-1 flex-col gap-1 min-w-0">
+              <p className="font-bold wrap-break-word">{notification.title}</p>
+              <p className="text-sm text-muted-foreground wrap-break-word">
+                {notification.message}
+              </p>
+            </div>
+            <span className="shrink-0 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary whitespace-nowrap">
+              {formatDateMonthYear(notification.created_at, langCode)}
+            </span>
+          </div>
+        ))}
       </div>
       <Pagination
         className="mt-7"

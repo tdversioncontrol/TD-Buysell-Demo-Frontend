@@ -46,9 +46,9 @@ const BlogsList = ({
 
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         {blogs?.length > 0 ? (
-          blogs.map((blog) => <BlogCard key={blog?.id} blog={blog} />)
+          blogs.map((blog, index) => <BlogCard key={blog?.id} blog={blog} featured={index === 0} />)
         ) : (
           <div className="col-span-full">
             <NoData title={t("noBlogFound")} />

@@ -1,5 +1,5 @@
 "use client";
-import BreadCrumb from "@/components/common/BreadCrumb";
+import PageHero from "@/components/common/PageHero";
 import parse from "html-react-parser";
 import { useTranslation } from "@/lang/useTranslation";
 
@@ -9,10 +9,12 @@ const PrivacyPolicy = ({ content }) => {
   const { t } = useTranslation();
   return (
     <>
-      <BreadCrumb items={[{ name: t("privacyPolicy") }]} />
+      <PageHero as="p" items={[{ name: t("privacyPolicy") }]} title={t("privacyPolicy")} className="pb-24 sm:pb-32" />
       <div className="container">
-        <div className="max-w-4xl mx-auto prose lg:prose-lg prose-headings:tracking-tight prose-a:text-primary py-8 sm:py-12">
+        <div className="relative -mt-16 sm:-mt-24 mx-3 sm:mx-10 rounded-3xl border border-primary/10 bg-white p-5 sm:p-10 lg:p-14 shadow-xl shadow-primary/5">
+        <div className="max-w-4xl mx-auto prose lg:prose-lg prose-headings:tracking-tight prose-a:text-primary">
           {parse(content || "")}
+        </div>
         </div>
       </div>
     </>

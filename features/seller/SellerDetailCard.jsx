@@ -2,6 +2,8 @@
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "@/lang/useTranslation";
 import { extractYear } from "@/lib/format";
+import { cn } from "@/lib/utils";
+import { heroPanelClass, HeroRings } from "@/components/common/PageHero";
 import { useNavigate } from "@/hooks/useNavigate";
 import { useSelector } from "react-redux";
 import { getCompanyName } from "@/store/slices/settingSlice";
@@ -16,6 +18,9 @@ import FollowersFollowingModal from "@/components/common/FollowersFollowingModal
 import { getIsLoggedIn } from "@/store/slices/authSlice";
 import { setIsLoginOpen } from "@/store/slices/globalStateSlice";
 import { EnvelopeIcon, PhoneCallIcon, ShieldCheckIcon, StarIcon } from "@phosphor-icons/react";
+
+const contactClass =
+  "inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm transition-colors hover:bg-white/20";
 
 // Seller comes from the server; this component owns it after mount only so
 // follow/unfollow can update the counts without a refetch.
@@ -95,52 +100,32 @@ const SellerDetailCard = ({ initialSeller, ratingCount }) => {
   }
 
   return (
-    <div className="rounded-2xl border overflow-hidden">
-      <div className="flex justify-between items-center p-4 bg-muted">
-        <h1 className="text-lg font-bold">{t("seller_info")}</h1>
-        <ShareDropdown
-          url={currentUrl}
-          title={FbTitle}
-          headline={FbTitle}
-          companyName={CompanyName}
-          className="rounded-md p-2 border bg-white"
-        />
-      </div>
-
-      {(seller?.is_verified === 1 || memberSinceYear) && (
-        <div className="border-t p-4">
-          <div className="flex items-center">
-            {seller?.is_verified === 1 && (
-              <Badge className="p-1 bg-[#FA6E53] flex items-center gap-1 rounded-md text-white text-sm">
-                <ShieldCheckIcon size={22} weight="fill" />
-                {t("verified")}
-              </Badge>
-            )}
-
-            {memberSinceYear && (
-              <div className="ltr:ml-auto rtl:mr-auto text-sm text-muted-foreground">
-                {t("memberSince")}: {memberSinceYear}
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      <div className="border-t flex flex-col justify-center items-center p-4 gap-4">
+    <div className={cn(heroPanelClass, "p-5 sm:p-8 lg:p-10")}>
+      <HeroRings />
+      <div className="relative flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-8">
         <CustomImage
           src={seller?.profile}
           alt="Seller Image"
-          width={120}
-          height={120}
-          className="aspect-square rounded-xl object-cover"
+          width={160}
+          height={160}
+          className="size-28 lg:size-40 shrink-0 rounded-full object-cover ring-4 ring-white/20 bg-white"
         />
 
-        <div className="flex flex-col gap-3 text-center w-full">
-          <h3 className="text-xl font-bold">{seller?.name}</h3>
-          <div className="flex items-center gap-3 justify-center">
+        <div className="flex flex-col gap-3 min-w-0 flex-1">
+          <p className="text-sm text-white/70">{t("seller_info")}</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight wrap-anywhere">{seller?.name}</h1>
+            {seller?.is_verified === 1 && (
+              <Badge className="p-1 pe-3 bg-[#FA6E53] flex items-center gap-1 rounded-full text-white text-sm">
+                <ShieldCheckIcon size={20} weight="fill" />
+                {t("verified")}
+              </Badge>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-white/90">
             <button
               type="button"
-              className="hover:underline"
+              className="font-semibold hover:underline"
               onClick={() => {
                 setModalInitialTab("followers");
                 setShowFollowersModal(true);
@@ -148,10 +133,9 @@ const SellerDetailCard = ({ initialSeller, ratingCount }) => {
             >
               {seller?.followers_count} {t("followers")}
             </button>
-            <div className="w-0.5 h-4 bg-border" />
             <button
               type="button"
-              className="hover:underline"
+              className="font-semibold hover:underline"
               onClick={() => {
                 setModalInitialTab("following");
                 setShowFollowersModal(true);
@@ -159,14 +143,55 @@ const SellerDetailCard = ({ initialSeller, ratingCount }) => {
             >
               {seller?.following_count} {t("following")}
             </button>
-          </div>
-          <div className="flex items-center justify-center gap-1 text-sm">
-            <StarIcon weight="fill" />
-            <span>
+            <span className="flex items-center gap-1">
+              <StarIcon weight="fill" />
               {Number(seller?.average_rating).toFixed(1)} |{" "}
               {ratingCount} {t("ratings")}
             </span>
+            {memberSinceYear && (
+              <span className="text-white/70">
+                {t("memberSince")}: {memberSinceYear}
+              </span>
+            )}
           </div>
+          {seller?.show_personal_details == 1 &&
+            (seller?.email || seller?.mobile) && (
+              <div className="flex flex-wrap gap-2 pt-1">
+                {seller?.email && (
+                  <Link href={`mailto:${seller?.email}`} className={contactClass}>
+                    <EnvelopeIcon size={18} weight="regular" className="shrink-0" />
+                    <span className="break-all">{seller?.email}</span>
+                  </Link>
+                )}
+                {seller?.mobile && (
+                  <Link href={`tel:${mobilePrefix}${seller?.mobile}`} className={contactClass}>
+                    <PhoneCallIcon size={18} className="shrink-0" />
+                    <span className="break-all">{mobilePrefix}{seller?.mobile}</span>
+                  </Link>
+                )}
+              </div>
+            )}
+        </div>
+
+        <div className="flex items-center gap-3 shrink-0">
+        <Button disabled={isUnFollowing || isFollowing} variant="outline" className='h-11 px-8 border-white bg-white font-semibold text-primary hover:bg-white/90 hover:text-primary' onClick={seller?.is_following == 1 ? handleUnfollow : handleFollow} >
+          {
+            isUnFollowing || isFollowing ?
+              t("loading")
+              :
+              seller?.is_following == 1 ?
+                t('unfollow')
+                :
+                t('follow')
+          }
+        </Button>
+          <ShareDropdown
+            url={currentUrl}
+            title={FbTitle}
+            headline={FbTitle}
+            companyName={CompanyName}
+            className="size-11 flex items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25"
+          />
         </div>
       </div>
       <FollowersFollowingModal
@@ -178,54 +203,6 @@ const SellerDetailCard = ({ initialSeller, ratingCount }) => {
         userId={seller?.id}
         isSellerPage={true}
       />
-
-      {seller?.show_personal_details == 1 &&
-        (seller?.email || seller?.mobile) && (
-          <div className="border-t p-4 flex flex-col gap-4">
-            {seller?.email && (
-              <div className="flex items-center gap-2">
-                <div className="p-3 bg-muted rounded-md border">
-                  <EnvelopeIcon size={18} weight="regular" />
-                </div>
-                <Link
-                  href={`mailto:${seller?.email}`}
-                  className="break-all"
-                >
-                  {seller?.email}
-                </Link>
-              </div>
-            )}
-
-            {seller?.mobile && (
-              <div className="flex items-center gap-2">
-                <div className="p-3 bg-muted rounded-md border">
-                  <PhoneCallIcon size={18} />
-                </div>
-
-                <Link
-                  href={`tel:${mobilePrefix}${seller?.mobile}`}
-                  className="break-all"
-                >
-                  {mobilePrefix}{seller?.mobile}
-                </Link>
-              </div>
-            )}
-          </div>
-        )}
-
-      <div className="border-t p-4 flex items-center gap-4">
-        <Button disabled={isUnFollowing || isFollowing} variant="outline" className='p-4 flex-1 border-primary text-primary hover:text-primary' onClick={seller?.is_following == 1 ? handleUnfollow : handleFollow} >
-          {
-            isUnFollowing || isFollowing ?
-              t("loading")
-              :
-              seller?.is_following == 1 ?
-                t('unfollow')
-                :
-                t('follow')
-          }
-        </Button>
-      </div>
     </div>
   );
 };
