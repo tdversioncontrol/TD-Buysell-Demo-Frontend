@@ -135,16 +135,20 @@ const ContactUs = () => {
                 </Link>
               </div>
             )}
-            {settings?.company_tel1 && settings?.company_tel2 && (
+            {(settings?.company_tel1 || settings?.company_tel2) && (
               <div className={infoCardClass}>
                 <span className={infoIconClass}><PhoneCallIcon size={24} /></span>
                 <div className="flex flex-col gap-1">
-                  <Link href={`tel:${settings?.company_tel1}`} className="font-semibold hover:text-primary">
-                    {settings?.company_tel1}
-                  </Link>
-                  <Link href={`tel:${settings?.company_tel2}`} className="font-semibold hover:text-primary">
-                    {settings?.company_tel2}
-                  </Link>
+                  {settings?.company_tel1 && (
+                    <Link href={`tel:${settings?.company_tel1}`} className="font-semibold hover:text-primary">
+                      {settings?.company_tel1}
+                    </Link>
+                  )}
+                  {settings?.company_tel2 && (
+                    <Link href={`tel:${settings?.company_tel2}`} className="font-semibold hover:text-primary">
+                      {settings?.company_tel2}
+                    </Link>
+                  )}
                 </div>
               </div>
             )}
